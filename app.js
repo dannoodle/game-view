@@ -518,11 +518,6 @@ function reveal() {
   let t = 0;
   for (const block of narr.querySelectorAll('h1, h2, h3, p, li, blockquote > p')) {
     if (block.closest('li') && block.tagName === 'P') continue;           // loose list items: count once
-    const at = t;
-    revealTimers.push(setTimeout(() => {                                   // keep the block being revealed in view
-      const r = block.getBoundingClientRect(), box = scrollEl.getBoundingClientRect();
-      if (r.bottom > box.bottom - 40) scrollEl.scrollBy({ top: r.top - box.top - box.height / 3, behavior: 'smooth' });
-    }, at));
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
     const texts = []; for (let n; (n = walker.nextNode());) texts.push(n);
     for (const n of texts) {
