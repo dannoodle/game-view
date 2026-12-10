@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 2,
- "time": "07:49",
+ "turn": 3,
+ "time": "07:51",
  "players": [
   {
    "id": "kit",
@@ -55,6 +55,15 @@
    "pos": {
     "x": -340.0,
     "y": -40.0
+   }
+  },
+  {
+   "id": "tern-one",
+   "type": "location",
+   "name": "Tern One",
+   "pos": {
+    "x": 0.0,
+    "y": -360.0
    }
   },
   {
@@ -119,6 +128,11 @@
    "source": "main-hut",
    "target": "cold-lab",
    "label": "snow trench"
+  },
+  {
+   "source": "main-hut",
+   "target": "tern-one",
+   "label": "guide rope 400 m"
   }
  ],
  "playerState": {
@@ -150,7 +164,8 @@
     "radio-room",
     "rasmus-holt",
     "sam-okoye",
-    "teddy-vance"
+    "teddy-vance",
+    "tern-one"
    ],
    "last_at": {
     "marit-engel": "engel-office",
@@ -471,6 +486,48 @@
     "engel-office"
    ],
    "from": []
+  },
+  {
+   "turn": 3,
+   "text": "@[[engel-office|Engel's office]] has a floor safe with a dial, a filing cabinet with the bottom drawer not quite shut, and a 1971 site map on the wall.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "The 1971 map shows a guide rope running north from the main hut's north door, 400 m, to [[tern-one|Tern One]] (\"TERN I\"). A radio mast symbol has been added to it in pencil.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[marit-engel|Engel]] saw [[kit|Kit]] looking at the map and shifted a half-step toward it. She again asked what Kit thinks needs sorting, and who Kit means to tell.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "kit"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -502,11 +559,20 @@
   {
    "turn": 3,
    "moves": {
-    "kit": "# Move: tom, Turn 003\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 003\n\nScan office\n"
+   },
+   "narrations": {
+    "kit": "# Turn 003: The Map on the Wall\n\nYou don't answer her. You let your eyes go round the room instead, the way you'd look over an engine before you put a hand on it.\n\nThe desk: the blotter, the squared pencils, the field notebook under her palm. A brass lamp turned low. The safe lid in the floor is dull steel with a dial, and the boards around it are scuffed pale where her chair has rolled over them all season.\n\nBehind the desk is a filing cabinet with the bottom drawer not quite shut. On its top sits a thermos and a stack of core logs tied with string.\n\nOn the wall beside the rig photo is something you've never bothered to look at: a site map behind dusty glass, dated *1971*. The camp is drawn in neat ink, though the huts aren't where they stand now. A dotted line runs north from where the main hut's north door would be, marked in a draughtsman's hand: *GUIDE ROPE*. It ends at a square labelled **TERN I**, with *400 m* written beside the line. Someone has drawn a small radio mast symbol on the square in pencil, more recently than the ink.\n\nThe radiator under the window ticks and gives almost nothing. Your breath shows faintly. So does hers.\n\nEngel has followed your eyes to the map. She takes a half-step sideways, not quite in front of it, and her hand doesn't leave the notebook.\n\n\"If you're done taking inventory,\" she says, \"I asked you a question. What exactly do you think needs sorting, Moran? And who do you imagine you're going to tell?\"\n"
+   }
+  },
+  {
+   "turn": 4,
+   "moves": {
+    "kit": "# Move: tom, Turn 004\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "1c584b4733e2",
- "generated": "2026-12-10T20:16:38"
+ "version": "57caa3e1f044",
+ "generated": "2026-12-10T21:01:18"
 }
