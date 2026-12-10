@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 5,
- "time": "07:57",
+ "turn": 6,
+ "time": "08:00",
  "players": [
   {
    "id": "kit",
@@ -97,6 +97,11 @@
    "name": "Main HF set"
   },
   {
+   "id": "logbook",
+   "type": "item",
+   "name": "Station logbook"
+  },
+  {
    "id": "field-notebook",
    "type": "item",
    "name": "Engel's field notebook"
@@ -139,7 +144,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "engel-office",
+   "location": "radio-room",
    "inventory": [
     "Parka",
     "Gloves",
@@ -158,6 +163,7 @@
     "field-notebook",
     "generator-shed",
     "kit",
+    "logbook",
     "main-hut",
     "main-set",
     "marit-engel",
@@ -170,13 +176,14 @@
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "engel-office",
+    "kit": "radio-room",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut",
+    "sam-okoye": "radio-room",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
-    "radio-room": "main-hut"
+    "radio-room": "main-hut",
+    "logbook": "radio-room"
    },
    "visited": [
     "cold-lab",
@@ -188,13 +195,13 @@
    "last_seen": {
     "marit-engel": 2,
     "aki-lindqvist": 1,
-    "kit": 2,
-    "rasmus-holt": 5,
-    "teddy-vance": 2,
-    "sam-okoye": 5
+    "kit": 6,
+    "rasmus-holt": 6,
+    "teddy-vance": 6,
+    "sam-okoye": 6
    },
    "present": [
-    "marit-engel"
+    "sam-okoye"
    ]
   }
  },
@@ -620,6 +627,75 @@
     "engel-office"
    ],
    "from": []
+  },
+  {
+   "turn": 6,
+   "text": "Leaving @[[engel-office|Engel's office]], [[kit|Kit]] heard through the door a dial turning, as if [[marit-engel|Engel]] were opening her safe.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "engel-office",
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": [
+    "engel-office"
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "[[sam-okoye|Okoye]] was by the north door @[[main-hut|in the mess]] in windproofs with a head torch. He agreed at once to check the radio with Kit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[kit|Kit]] and [[sam-okoye|Okoye]] are @[[radio-room|in the radio room]]. The [[main-set|main set]] has its case off; the wiring loom behind the front panel is blackened. The bench has been tidied, with snipped wire ends swept into a heap at the back. The [[logbook|station logbook]] lies open on the desk.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "radio-room",
+    "main-set",
+    "logbook"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[teddy-vance|Vance]] and [[rasmus-holt|Holt]] stayed @[[main-hut|in the mess]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -678,11 +754,20 @@
   {
    "turn": 6,
    "moves": {
-    "kit": "# Move: tom, Turn 006\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 006\n\nSay \"loud and clear\" and give a casual salute.\nHead out the office and say \"Hey Sam, before you go, let's check out the radio together\" walk to radio room and indicate for him to follow\n"
+   },
+   "narrations": {
+    "kit": "# Turn 006: Two Heads\n\n\"Loud and clear.\" You touch two fingers to your brow.\n\nEngel doesn't return it. \"Shut the door behind you.\"\n\nYou do. As the latch clicks you hear her chair roll back, and a moment later, faint through the plywood, a dial ticking round. Click, click, click, a pause, then the other way.\n\nThe mess smells of eggs and wet wool. Okoye is by the north door in his windproofs, the hood down, a head torch dangling from one hand. Holt stands at the galley with the thermos he hasn't filled yet. Vance watches from the table, arms folded.\n\n\"Hey Sam. Before you go, let's check out the radio together.\"\n\nThere's no gap at all before he answers. \"Sure, man. Two heads.\" He hangs the head torch on the locker door and comes, still zipped to the chin. \"Told you, though. She's cooked.\"\n\nYou lead him into the radio room. It's a narrow box, its window gone black with the storm, and it stinks of burnt insulation. The main set sits on the bench with its case off and the chassis tilted toward you. The wiring loom behind the front panel is a blackened tangle. The logbook lies open on the desk beside the headset, a pencil in the gutter.\n\nThe bench has been tidied. There's a neat pile of screws, and the soldering iron is coiled on its stand. A few snipped ends of wire are swept into a little heap at the back.\n\nOkoye leans in the doorway, filling it, easy and smiling.\n\n\"Well,\" he says. \"Go on, doc. Tell me she's dead.\"\n"
+   }
+  },
+  {
+   "turn": 7,
+   "moves": {
+    "kit": "# Move: tom, Turn 007\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "28f40d975da5",
- "generated": "2026-12-10T21:29:33"
+ "version": "4c747014ecc9",
+ "generated": "2026-12-10T21:58:38"
 }
