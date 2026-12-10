@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+<title>Game Viewer</title>
+<link rel="stylesheet" href="../../style.css?v=8aefc0f95c">
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<header>
+  <h1 id="title">Game Viewer</h1>
+  <nav id="tabs" role="tablist" aria-label="View">
+    <button role="tab" data-view="map">Map</button>
+    <button role="tab" data-view="story">Story</button>
+    <button role="tab" data-view="info" class="mobile-only">Info</button>
+  </nav>
+  <span id="meta"></span>
+  <button id="theme" class="icon-btn" title="Light / dark" aria-label="Toggle light or dark mode"></button>
+  <div class="controls">
+  <select id="player" hidden title="Whose knowledge to show"></select>
+  <label><input type="checkbox" id="items"> Items</label>
+  <label title="Show the ledger facts in the detail panel"><input type="checkbox" id="facts"> Facts</label>
+  <label id="gm-wrap"><input type="checkbox" id="gm"> GM view</label>
+  </div>
+</header>
+<main>
+  <section id="map-panel">
+    <div id="map"></div>
+    <div id="legend"></div>
+  </section>
+  <section id="story-panel">
+    <div class="story-bar">
+      <div class="seg-ctl" role="group" aria-label="Transcript length">
+        <button data-story="full">Full<span class="long"> transcript</span></button>
+        <button data-story="latest">Latest</button>
+      </div>
+      <div class="reveal-ctl">
+        <button id="reveal" title="Replay the latest narration, word by word (tap the text to skip)">Reveal</button>
+        <select id="reveal-fx" title="Reveal effect" aria-label="Reveal effect">
+          <option value="redact">Redact</option>
+          <option value="scramble">Scramble</option>
+          <option value="blur">Blur</option>
+        </select>
+      </div>
+      <div class="font-ctl" role="group" aria-label="Text size">
+        <button id="font-down" title="Smaller text" aria-label="Smaller text">A−</button>
+        <button id="font-up" title="Larger text" aria-label="Larger text">A+</button>
+      </div>
+    </div>
+    <div id="story-scroll"><article id="story"></article></div>
+  </section>
+  <aside>
+    <section><h2>Detail</h2><div id="detail"></div></section>
+    <section><h2>Inventory</h2><div id="inventory"></div></section>
+    <section id="paths-panel" hidden><h2>Paths <span class="gm-tag">GM</span></h2><div id="paths"></div></section>
+    <section id="warn-panel" hidden><h2>Warnings</h2><ul id="warnings"></ul></section>
+  </aside>
+</main>
+<script>window.VIEWER_PUBLISHED = {"game": "ice_core_tom_g1", "player": "kit", "root": "../../"};</script>
+<script src="../../app.js?v=ee85494170"></script>
+</body>
+</html>
