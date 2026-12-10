@@ -1,7 +1,7 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 3,
+ "turn": 4,
  "time": "07:51",
  "players": [
   {
@@ -528,6 +528,35 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[kit|Kit]] recalls that on 11 Feb [[marit-engel|Engel]] went out alone along the guide rope and came back within the hour with a small tin box under her arm, without saying where she had been.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[kit|Kit]] registers that [[sam-okoye|Okoye]] moved his chair away from the stove this morning, and that Kit hasn't yet inspected the [[main-set|main set]] himself.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "main-set"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -568,11 +597,20 @@
   {
    "turn": 4,
    "moves": {
-    "kit": "# Move: tom, Turn 004\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 004\n\nThink: examine my own thoughts\n"
+   },
+   "narrations": {
+    "kit": "# Turn 004: Taking Stock\n\n**Think:** *Aki went back to the cold lab after dinner, talking about calling Sondrestrom about the core. By morning Aki's gone and the set's dead. Sam says the storm took the mast, and he says it like there's nothing more to it. I haven't looked at that set myself yet, and fixing it is my job.*\n\n*Engel. On the eleventh she went out along the guide rope alone and came back inside the hour with a little tin box under her arm. She never said where she'd been. An hour is about right for four hundred metres out and back in that weather. Now there's a map on her wall with a radio mast pencilled onto Tern One, and she stepped in front of it the moment I looked.*\n\n*Small things: Sam dragged his chair halfway down the table, away from the stove, on a morning like this. Teddy's angry and looking for someone to blame, and he's started on Engel.*\n\n*Plane comes after midday. Whatever I'm going to do, it has to be done by then.*\n"
+   }
+  },
+  {
+   "turn": 5,
+   "moves": {
+    "kit": "# Move: tom, Turn 005\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "57caa3e1f044",
- "generated": "2026-12-10T21:01:18"
+ "version": "ada08d696a95",
+ "generated": "2026-12-10T21:06:57"
 }
