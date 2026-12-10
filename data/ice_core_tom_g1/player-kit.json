@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 1,
- "time": "07:46",
+ "turn": 2,
+ "time": "07:49",
  "players": [
   {
    "id": "kit",
@@ -88,6 +88,11 @@
    "name": "Main HF set"
   },
   {
+   "id": "field-notebook",
+   "type": "item",
+   "name": "Engel's field notebook"
+  },
+  {
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
@@ -120,7 +125,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut",
+   "location": "engel-office",
    "inventory": [
     "Parka",
     "Gloves",
@@ -136,6 +141,7 @@
     "aki-lindqvist",
     "cold-lab",
     "engel-office",
+    "field-notebook",
     "generator-shed",
     "kit",
     "main-hut",
@@ -149,10 +155,12 @@
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
+    "kit": "engel-office",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut"
+    "sam-okoye": "radio-room",
+    "main-set": "radio-room",
+    "field-notebook": "engel-office"
    },
    "visited": [
     "cold-lab",
@@ -162,17 +170,15 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 0,
+    "marit-engel": 2,
     "aki-lindqvist": 1,
-    "kit": 1,
-    "rasmus-holt": 1,
-    "teddy-vance": 1,
-    "sam-okoye": 1
+    "kit": 2,
+    "rasmus-holt": 2,
+    "teddy-vance": 2,
+    "sam-okoye": 2
    },
    "present": [
-    "rasmus-holt",
-    "sam-okoye",
-    "teddy-vance"
+    "marit-engel"
    ]
   }
  },
@@ -399,6 +405,72 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[kit|Kit]] told the crew he would get this sorted, then asked [[marit-engel|Engel]] for a word.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[sam-okoye|Okoye]] said he would see what was left of the [[main-set|main set]], and went alone into @[[radio-room|the radio room]], shutting the door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-set",
+    "radio-room"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[teddy-vance|Vance]] and [[rasmus-holt|Holt]] stayed @[[main-hut|in the mess]]. Holt hums the same tune he always cooks to.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[kit|Kit]] and [[marit-engel|Engel]] are alone @[[engel-office|in her office]], door shut. She keeps a hand on her [[field-notebook|field notebook]]. There is a floor safe by her chair.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "engel-office",
+    "field-notebook"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -421,11 +493,20 @@
   {
    "turn": 2,
    "moves": {
-    "kit": "# Move: tom, Turn 002\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 002\n\nFinish the coffee\nSay reassuringly to the room \"I will get this sorted\"\nSay to Engel \"Engel, a word please\" and gesture to her office\n"
+   },
+   "narrations": {
+    "kit": "# Turn 002: A Word\n\nThe coffee is cold and bitter, with grounds at the bottom. You drink it anyway.\n\n\"I'll get this sorted,\" you tell the room.\n\nVance grunts. It isn't agreement, but he picks the fork back up. Holt gives you a slow nod over the pan, and the humming starts again, the same old tune he always cooks to.\n\n\"That's the spirit.\" Okoye is already on his feet, slapping the table. \"I'll go see what's left of her, man. Pull the board, see what's worth saving.\" He's through the radio room door before anyone answers. It bangs shut behind him, and a moment later you hear a chassis screw squeal.\n\nEngel watches you cross the mess. She doesn't move out of the doorway until you're close enough that she has to, and then she steps back just far enough to let you in.\n\n\"A word,\" she repeats. She shuts the door behind you.\n\nThe office is colder than the mess, and too tidy. The pencils lie squared beside the blotter. A framed photo of the drill rig in summer sunshine hangs over the desk. The steel lid of the floor safe is set flush into the boards by her chair. Her field notebook lies closed on the desk, under her hand now. She hasn't sat down, and she doesn't offer you a seat.\n\nThrough the wall you can hear the wind, and under it, faintly, the radio room: something metal set down on a bench, then a drawer.\n\n\"Well, Moran?\" Engel folds her arms again. \"You told them you'd sort it out. I'd like to know what you think needs sorting, before you go promising things in my name.\"\n"
+   }
+  },
+  {
+   "turn": 3,
+   "moves": {
+    "kit": "# Move: tom, Turn 003\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "389dd3b64931",
- "generated": "2026-12-10T19:19:19"
+ "version": "1c584b4733e2",
+ "generated": "2026-12-10T20:16:38"
 }
