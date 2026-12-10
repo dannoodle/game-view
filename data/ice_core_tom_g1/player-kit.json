@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 4,
- "time": "07:51",
+ "turn": 5,
+ "time": "07:57",
  "players": [
   {
    "id": "kit",
@@ -173,9 +173,10 @@
     "kit": "engel-office",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "radio-room",
+    "sam-okoye": "main-hut",
     "main-set": "radio-room",
-    "field-notebook": "engel-office"
+    "field-notebook": "engel-office",
+    "radio-room": "main-hut"
    },
    "visited": [
     "cold-lab",
@@ -188,9 +189,9 @@
     "marit-engel": 2,
     "aki-lindqvist": 1,
     "kit": 2,
-    "rasmus-holt": 2,
+    "rasmus-holt": 5,
     "teddy-vance": 2,
-    "sam-okoye": 2
+    "sam-okoye": 5
    },
    "present": [
     "marit-engel"
@@ -557,6 +558,68 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[kit|Kit]] told [[marit-engel|Engel]] he would look at the radio and later inspect the mast, and that the crew needs her reassurance.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[marit-engel|Engel]] agreed to speak to the crew at noon, before the plane. She told Kit that when the radio works he must bring the handset to her before anyone speaks on it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[sam-okoye|Okoye]] came out of @[[radio-room|the radio room]] into @[[main-hut|the mess]], asked [[rasmus-holt|Holt]] to fill a thermos, and said he would look at the mast as soon as it's grey out. A locker by the north door was opened.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "radio-room",
+    "main-hut",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": [
+    "radio-room"
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "Sounds from the mess and the radio room carry through the wall of @[[engel-office|Engel's office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -606,11 +669,20 @@
   {
    "turn": 5,
    "moves": {
-    "kit": "# Move: tom, Turn 005\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 005\n\nSay \"look I will take a look at the radio and later inspect the mast, and I hope to get it fixed. What I am concerned about is the morale of our team. They are getting edgy since the 7th if Feb and now with Aki gone it is getting worse. They respect you and just need some reassurance\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 005: Reassurance\n\nEngel hears you out without moving. At *since the 7th* something tightens at the corner of her mouth, and then it's gone.\n\n\"Since the seventh,\" she repeats. \"You mean since the core.\"\n\nShe lets that sit, then sits down at last, squaring the notebook to the edge of the blotter.\n\n\"Morale.\" She says the word as if checking it for faults. \"Vance has decided I'm hiding Aki in a cupboard. Holt cooks for six because he can't bear not to. And Okoye jokes.\" She looks up at you. \"Do you think a speech fixes that, Moran? Or do you think a working radio does?\"\n\nShe doesn't wait for an answer.\n\n\"I'll talk to them. Not now, when Vance is looking for a fight, but at noon, before the plane, when there's something to say.\" She taps the desk once with a fingertip. \"You look at the radio. And when it works, *when*, you bring the handset to me before anyone says a word on it. Anyone. Is that understood?\"\n\nThrough the wall behind her, the noises in the radio room have stopped. You didn't notice when. Then a door bangs, and Okoye's voice carries into the mess, bright and easy:\n\n\"Ras, you got a thermos going? Fill her up for me, would you. Soon as it's grey out, I'm going to look at that mast.\"\n\nA locker squeals open by the north door. Vance says something you can't make out. Holt laughs, short, the way he does when he isn't amused.\n\nEngel's eyes have gone to the door. Then back to you.\n\n\"Well?\" she says. \"Is that understood?\"\n"
+   }
+  },
+  {
+   "turn": 6,
+   "moves": {
+    "kit": "# Move: tom, Turn 006\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "ada08d696a95",
- "generated": "2026-12-10T21:06:57"
+ "version": "28f40d975da5",
+ "generated": "2026-12-10T21:29:33"
 }
