@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 0,
- "time": "07:40",
+ "turn": 1,
+ "time": "07:46",
  "players": [
   {
    "id": "kit",
@@ -163,11 +163,11 @@
    ],
    "last_seen": {
     "marit-engel": 0,
-    "aki-lindqvist": 0,
-    "kit": 0,
-    "rasmus-holt": 0,
-    "teddy-vance": 0,
-    "sam-okoye": 0
+    "aki-lindqvist": 1,
+    "kit": 1,
+    "rasmus-holt": 1,
+    "teddy-vance": 1,
+    "sam-okoye": 1
    },
    "present": [
     "rasmus-holt",
@@ -322,6 +322,83 @@
     "engel-office"
    ],
    "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[kit|Kit]] asked [[teddy-vance|Vance]] why he wasn't eating. Vance said Aki's bunk blanket is still folded.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[teddy-vance|Vance]] said that after dinner he passed the trench and heard [[aki-lindqvist|Aki]], heading back to @[[cold-lab|the cold lab]], muttering about calling Sondrestrom about the core. He pointed out that the radio died the same night.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "aki-lindqvist",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[sam-okoye|Okoye]] said the storm brought the mast down and he heard it go. He moved his chair down the table, away from the galley stove.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[marit-engel|Engel]] asked what Aki would have called Sondrestrom about. [[teddy-vance|Vance]] answered: \"Your lab. Your rock. Your key.\"",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "@[[main-hut|The main hut]]: [[kit|Kit]], [[teddy-vance|Vance]], [[sam-okoye|Okoye]], [[rasmus-holt|Holt]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "teddy-vance",
+    "sam-okoye",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -335,11 +412,20 @@
   {
    "turn": 1,
    "moves": {
-    "kit": "# Move: Tom, Turn 001\n\n"
+    "kit": "# Move: Tom, Turn 001\n\nask Vance why he isn't eating\n"
+   },
+   "narrations": {
+    "kit": "# Turn 001: The Empty Plate\n\nVance looks at you as if you've asked him something stupid. Then he looks at the plate: two eggs gone stiff, a slab of bread.\n\n\"Because I'm not hungry, Moran.\" He pushes the plate an inch away with one knuckle. \"Because there's a bunk back there with the blanket still folded, and everybody's sitting here eating eggs.\"\n\nHolt stops humming. The pan hisses on without him.\n\n\"Aki went back to the cold lab after dinner,\" Vance says. He's louder now, talking to the room. \"I passed the trench. Aki was muttering about calling Sondrestrom. About the core.\" He jabs a thick finger at the tabletop. \"Same night, the radio dies. Funny, huh?\"\n\n\"Storm, Teddy,\" Okoye says gently. \"Mast came down. I heard it go.\" He's sliding his chair back as he says it, away from the galley end where the stove ticks and glows. He scrapes it half a metre down the table, then settles, and smiles at you. \"Nobody's calling anybody till we rig a new wire.\"\n\nIn the office doorway, Engel hasn't moved, but her arms have tightened. \"Calling Sondrestrom about *what*, exactly?\"\n\n\"You tell me.\" Vance doesn't turn to look at her. \"Your lab. Your rock. Your key.\"\n\nNobody answers. The wind finds a seam in the wall and whistles through it, thin and high. Your breath hangs in front of you for a second. The stove can't keep up with this storm, even in here.\n\nVance picks up his fork, looks at it, and puts it down again. Then he looks straight at you.\n\n\"You're the one who fixes things. So what are you going to do?\"\n"
+   }
+  },
+  {
+   "turn": 2,
+   "moves": {
+    "kit": "# Move: tom, Turn 002\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "94cd34fbd961",
- "generated": "2026-12-10T17:03:51"
+ "version": "389dd3b64931",
+ "generated": "2026-12-10T19:19:19"
 }
