@@ -1,9 +1,11 @@
 // Dev viewer: renders data/<game>/{gm,player-<id>}.json (built by build.py into Game/<game>/.viewer/; the server maps the URL). Read-only.
 // Player view loads only player-<id>.json, which holds nothing the player doesn't know.
 const params = new URLSearchParams(location.search);
-// Published copy (publish.py): player view only, no GM file exists; game and player default to the published ones.
+// Published page (publish.py, one per game and player): player view only, no GM file exists, game and player fixed;
+// `root` is the path from the page to the site root, where the code and data/ live.
 const PUB = window.VIEWER_PUBLISHED || null;
-const GAME = params.get('game') || PUB?.game;
+const GAME = PUB?.game || params.get('game');
+const ROOT = PUB?.root || '';
 if (!GAME) document.body.innerHTML = '<p style="padding:2em">No game given: open the page with <code>?game=&lt;game&gt;</code> (build.py --serve does this).</p>';
 if (!GAME) throw new Error('no ?game= given');
 const PLAYER_ONLY = !!PUB || params.get('mode') === 'player';
@@ -17,7 +19,7 @@ itemsBox.checked = params.get('items') === '1';
 factsBox.checked = params.get('facts') !== '0';
 
 let data = null, loaded = null, cy = null, selected = params.get('select'), fitted = false;
-let players = null, pid = params.get('player') || PUB?.player, byId = new Map();
+let players = null, pid = PUB?.player || params.get('player'), byId = new Map();
 const isGM = () => gmBox.checked && !PLAYER_ONLY;
 const file = () => isGM() ? 'gm.json' : `player-${pid}.json`;
 gmBox.addEventListener('change', () => { fitted = false; poll(); });
@@ -27,7 +29,7 @@ picker.addEventListener('change', () => { pid = picker.value; fitted = false; po
 
 async function getJSON(name) {
   // no-cache: the browser revalidates with the ETag, and unchanged snapshots come back as 304s.
-  const r = await fetch(`data/${GAME}/${name}`, { cache: 'no-cache' });
+  const r = await fetch(`${ROOT}data/${GAME}/${name}`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(PUB ? `not published yet (${r.status})` : `${r.status}: run python Tools/viewer/build.py ${GAME}`);
   return r.json();
 }
