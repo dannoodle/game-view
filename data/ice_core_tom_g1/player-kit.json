@@ -199,19 +199,20 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "engel-office",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
-    "kit": "engel-office",
-    "rasmus-holt": "engel-office",
-    "teddy-vance": "engel-office",
-    "sam-okoye": "engel-office",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
+    "teddy-vance": "main-hut",
+    "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
     "logbook": "engel-office",
     "sled": "generator-shed",
     "flare-gun": "generator-shed",
-    "snowcat-batteries": "generator-shed"
+    "snowcat-batteries": "generator-shed",
+    "engel-office": "main-hut"
    },
    "visited": [
     "cold-lab",
@@ -1427,7 +1428,7 @@
   },
   {
    "turn": 18,
-   "text": "[[kit|Kit]] took the brass lamp from @[[engel-office|Engel's office]] and sat in @[[main-hut|the mess]] watching everyone: [[kit|Kit]], [[marit-engel|Engel]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]].",
+   "text": "[[kit|Kit]] took the brass lamp from [[engel-office|Engel's office]] and sat in @[[main-hut|the mess]] watching everyone: [[kit|Kit]], [[marit-engel|Engel]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]].",
    "belief": false,
    "thought": false,
    "dormant": false,
@@ -1443,7 +1444,6 @@
     "rasmus-holt"
    ],
    "at": [
-    "engel-office",
     "main-hut"
    ],
    "from": []
@@ -1668,6 +1668,6 @@
    "narrations": {}
   }
  ],
- "version": "0f330de6aeb3",
- "generated": "2026-12-11T20:38:03"
+ "version": "1c345583cc8f",
+ "generated": "2026-12-11T20:38:09"
 }
