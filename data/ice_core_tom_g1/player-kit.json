@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 7,
- "time": "08:15",
+ "turn": 8,
+ "time": "08:19",
  "players": [
   {
    "id": "kit",
@@ -107,6 +107,11 @@
    "name": "Engel's field notebook"
   },
   {
+   "id": "backup-set",
+   "type": "item",
+   "name": "Backup HF set"
+  },
+  {
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
@@ -144,7 +149,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "radio-room",
+   "location": "main-hut",
    "inventory": [
     "Parka",
     "Gloves",
@@ -158,6 +163,7 @@
   "kit": {
    "known": [
     "aki-lindqvist",
+    "backup-set",
     "cold-lab",
     "engel-office",
     "field-notebook",
@@ -176,10 +182,10 @@
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "radio-room",
+    "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "radio-room",
+    "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
@@ -195,13 +201,15 @@
    "last_seen": {
     "marit-engel": 2,
     "aki-lindqvist": 1,
-    "kit": 6,
-    "rasmus-holt": 6,
-    "teddy-vance": 6,
-    "sam-okoye": 6
+    "kit": 8,
+    "rasmus-holt": 8,
+    "teddy-vance": 8,
+    "sam-okoye": 8
    },
    "present": [
-    "sam-okoye"
+    "rasmus-holt",
+    "sam-okoye",
+    "teddy-vance"
    ]
   }
  },
@@ -752,6 +760,87 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[kit|Kit]] told [[sam-okoye|Okoye]] the storm looks to blame and suggested they look at the mast together. Okoye took his hand off the [[logbook|logbook]], left it in @[[radio-room|the radio room]], and followed Kit to @[[main-hut|the mess]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "logbook",
+    "radio-room",
+    "main-hut"
+   ],
+   "at": [
+    "radio-room",
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[rasmus-holt|Holt]] filled thermoses and warned it is dark until ten and that [[marit-engel|Engel]] forbade going out.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[rasmus-holt|Holt]] said that in 1971, when the camp was at [[tern-one|Tern One]], a small army radio set there worked all week when the main set failed in a storm. He thinks it is still there under the drift.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[sam-okoye|Okoye]] said he checks the [[backup-set|Tern One set]] monthly and it's in the log, but its battery is flat. He took the second thermos and proposed that Kit do the mast while he runs out the rope to Tern One alone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "backup-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "@[[main-hut|The mess]]: [[kit|Kit]], [[sam-okoye|Okoye]], [[rasmus-holt|Holt]], [[teddy-vance|Vance]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "sam-okoye",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -828,11 +917,20 @@
   {
    "turn": 8,
    "moves": {
-    "kit": "# Move: tom, Turn 008\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 008\n\nSay \"sure looks like it. Let's go take a look at the mast together\"\nHead into the main hall and ask Holt to fill a thermos for me as well\n"
+   },
+   "narrations": {
+    "kit": "# Turn 008: Two Thermoses\n\n\"Sure looks like it,\" you say. \"Let's go take a look at the mast together.\"\n\nOkoye's smile widens a fraction. \"That's my man.\" His hand comes off the logbook at last, and he follows you out, close enough that you can hear his windproofs creak.\n\nThe mess is warmer and brighter, and it stinks of fried eggs. Holt is wiping down the stove. Vance hasn't moved.\n\n\"Ras, fill one for me too, would you?\"\n\nHolt looks from you to Okoye and back. He takes a second thermos off the hook without a word and starts pouring. Then he says, to the coffee pot more than to you: \"Out in that? It's black as a boot till ten. Engel said.\"\n\n\"Engel said a lot of things,\" Vance mutters.\n\n\"Mast's down and the set's cooked,\" Okoye says. \"Somebody's got to do something, right?\"\n\nHolt screws the cap on the first thermos and holds it out to you. Then he stops with it halfway across.\n\n\"In seventy-one,\" he says slowly, \"when the old camp was out at Tern One, the main set packed up in a storm like this one. We worked a whole week on the little army set in the back hut. Damn thing never quit.\" He tilts his head north, toward the door. \"It's still out there, I'd think. Under the drift.\"\n\n\"It's there,\" Okoye says at once, lightly. \"I check it once a month, it's in the log. Battery's flat as a pancake, though.\" He takes the second thermos out of Holt's hand himself. \"Tell you what, Kit. You do the mast, I'll run out the rope and give the old girl a look. Save us both a trip.\"\n\nVance has gone very still.\n\nHolt's hand is still out, empty, where the thermos was. He looks at Okoye, then at you.\n"
+   }
+  },
+  {
+   "turn": 9,
+   "moves": {
+    "kit": "# Move: tom, Turn 009\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "c3198652c777",
- "generated": "2026-12-11T10:25:07"
+ "version": "aaa01cfa1478",
+ "generated": "2026-12-11T11:02:51"
 }
