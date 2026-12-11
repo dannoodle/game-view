@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 12,
- "time": "08:35",
+ "turn": 13,
+ "time": "08:43",
  "players": [
   {
    "id": "kit",
@@ -223,10 +223,10 @@
    "last_seen": {
     "marit-engel": 11,
     "aki-lindqvist": 1,
-    "kit": 11,
+    "kit": 13,
     "rasmus-holt": 11,
     "teddy-vance": 11,
-    "sam-okoye": 11
+    "sam-okoye": 13
    },
    "present": [
     "sam-okoye",
@@ -1133,6 +1133,51 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[teddy-vance|Vance]] loaded the [[sled|cargo sled]] with two coils of rope, a shovel, a box of torch batteries, a bundle of bamboo marker wands and a tarp.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sled"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[kit|Kit]] stayed with [[sam-okoye|Okoye]] in @[[generator-shed|the shed doorway]]. Okoye told old card-game stories, all told right. In the lamplight Kit's breath showed white; Okoye's still didn't.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "generator-shed"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[teddy-vance|Vance]] reported both [[snowcat-batteries|snowcat batteries]] fully charged with clean terminals, about 30 kg each, and asked whether to put them on the sled; the snowcat won't run without them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -1254,11 +1299,20 @@
   {
    "turn": 13,
    "moves": {
-    "kit": "# Move: tom, Turn 013\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 013\n\nSay to Sam \"I did, you handsome devil\" and flash him a smile.\nShout to Vance \"Okay, Thanks Vance, let's load up and get out of here\"\nStay with Sam\n"
+   },
+   "narrations": {
+    "kit": "# Turn 013: Loading Up\n\n\"I did, you handsome devil.\" You give him the grin he's had across a card table a hundred nights.\n\nOkoye's grin comes back just as fast. It's the same grin as always, and a perfect fit. \"Flattery, man. Gets you nowhere. Gets you one free hand, maybe.\"\n\n\"Okay, thanks Vance,\" you shout over the genset. \"Let's load up and get out of here!\"\n\nBehind you the work goes on in clanks and thumps. Vance drags the cargo sled across the concrete with a screech. Two coils of rope go onto it, then a shovel, a box of torch batteries from the locker, a bundle of bamboo marker wands, and a tarp. He's quick, and he doesn't waste a movement or say a word.\n\nYou stay in the doorway. Okoye talks: the mast, the drift, a card game in November when Holt bet his socks. You've heard the stories before, and they're told right, every word where it should be. Each time he laughs the lamplight lies across his face, and your own breath goes up white between you. Nothing comes out with his.\n\nDown the trench toward the hut it's quiet now. The footsteps have stopped somewhere you can't see.\n\nVance comes up behind you, dragging the loaded sled, and wipes his hands down his thighs.\n\n\"Snowcat batteries are good,\" he says. \"Both of them, full charge, terminals clean.\" He jerks a thumb back at the bay. \"You want them on the sled too? Thirty kilos apiece. And the cat won't go anywhere without them.\"\n\nOkoye's eyes move to the battery box, then to you.\n"
+   }
+  },
+  {
+   "turn": 14,
+   "moves": {
+    "kit": "# Move: tom, Turn 014\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "5b2271862f33",
- "generated": "2026-12-11T15:15:52"
+ "version": "8b658d11ddb2",
+ "generated": "2026-12-11T16:19:44"
 }
