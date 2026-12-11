@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 18,
- "time": "09:18",
+ "turn": 19,
+ "time": "09:21",
  "players": [
   {
    "id": "kit",
@@ -222,12 +222,12 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 18,
+    "marit-engel": 19,
     "aki-lindqvist": 1,
-    "kit": 18,
-    "rasmus-holt": 18,
-    "teddy-vance": 18,
-    "sam-okoye": 18
+    "kit": 19,
+    "rasmus-holt": 19,
+    "teddy-vance": 19,
+    "sam-okoye": 19
    },
    "present": []
   }
@@ -1488,6 +1488,81 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[kit|Kit]] told the crew there is an impostor among them, changed by the core, that Kit can show who it is, that everyone must stay in the room and do as Kit says, and that Kit will test himself first.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[marit-engel|Engel]] said that an hour ago she would have confined Kit for saying it, but now she has seen the core. She demands to know exactly what the test is: hard evidence, and she'll listen.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[sam-okoye|Okoye]] pushed back: Kit has carried the [[flare-gun|flare gun]] all morning, took the [[snowcat-batteries|snowcat batteries]] so nobody can drive, and went through Engel's office, so maybe Kit is the one acting strange.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "flare-gun",
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[teddy-vance|Vance]] told Okoye to shut up. [[rasmus-holt|Holt]] glanced at the flare gun in Kit's pocket.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "@[[main-hut|The mess]]: [[kit|Kit]], [[marit-engel|Engel]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]]. Okoye sits at the far end of the table, nearest the cold lab trench door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -1663,11 +1738,20 @@
   {
    "turn": 19,
    "moves": {
-    "kit": "# Move: tom, Turn 019\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 019\n\nSay \"It needed doing. There is an impostor in our midst, someone isn't who they seem, the core has changed them somehow. What happened to Aki could happen to us here right now and I didn't want to take any chances. I have a way of showing who the real impostor is. Perhaps there is even more than one and I can demonstrate it right now. Everyone has to stay in this room and do exactly as I say. I will test myself first so that you will know the impostor when you see it\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 019: The Test\n\nThe word *impostor* lands in the warm room. Nobody laughs, not even Okoye.\n\nHolt's hand stays on Engel's shoulder. Vance has turned all the way round from the trench door. He looks at you, then, very briefly, down the table, and then back at you.\n\nEngel pushes her hood back. Her face is still grey, but her eyes have come back into it, sharp and measuring. \"Changed them.\" She says it slowly, as if testing the weight. \"An hour ago I'd have had you confined to your bunk for saying that.\" She looks at the trench door. \"Now I've seen the core.\"\n\n\"Whoa, whoa.\" Okoye holds up both hands, palms out, and his laugh is soft and a little hurt. \"Kit, man. Listen to yourself. You've had the flare gun in your pocket all morning. You took the batteries out of the cat, so nobody can drive anywhere. You went through the boss's office. Now everybody does exactly what you say?\" He looks round the table, inviting them in. \"I'm just saying. If somebody was acting strange today...\"\n\nHe lets it hang. Holt's eyes go to the bulge of the flare gun in your thigh pocket, and stay there a moment.\n\n\"Shut up, Sam,\" Vance says. It's quiet and flat, and it isn't a joke.\n\nOkoye shrugs and sits back, easy, his windproofs zipped to the chin. His chair is at the far end of the table now, nearest the cold lab trench door.\n\nEngel sets the mug down.\n\n\"What test?\" she says. \"Not *a way*, Moran. What, exactly. Show me. You first, as you said, and then whoever you like.\" She folds her hands on the table. \"Hard evidence, and I'll listen. Anything less and Sam's right, and you're the one we watch.\"\n"
+   }
+  },
+  {
+   "turn": 20,
+   "moves": {
+    "kit": "# Move: tom, Turn 020\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "1c345583cc8f",
- "generated": "2026-12-11T20:38:09"
+ "version": "178b0deebff1",
+ "generated": "2026-12-11T22:13:18"
 }
