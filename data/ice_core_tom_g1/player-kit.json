@@ -1,7 +1,7 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 14,
+ "turn": 15,
  "time": "08:55",
  "players": [
   {
@@ -201,7 +201,7 @@
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
+    "kit": "generator-shed",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
     "sam-okoye": "main-hut",
@@ -223,7 +223,7 @@
    "last_seen": {
     "marit-engel": 11,
     "aki-lindqvist": 1,
-    "kit": 14,
+    "kit": 15,
     "rasmus-holt": 14,
     "teddy-vance": 14,
     "sam-okoye": 14
@@ -1271,6 +1271,23 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 15,
+   "text": "[[kit|Kit]] recalls: the [[flare-gun|flare gun]] is the only gun Kit knows of on station; no explosives. Kit's paraffin blowlamp and a can of paraffin are on the tool bench in @[[generator-shed|the generator shed]], with diesel in the day tank, a rack of jerrycans and drums outside.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "flare-gun",
+    "generator-shed"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -1410,11 +1427,20 @@
   {
    "turn": 15,
    "moves": {
-    "kit": "# Move: tom, Turn 015\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 015\n\nThink: Check memory for weapons and their locations. In particular flame throwers, blow torches, ignitable fuels or explosives\n"
+   },
+   "narrations": {
+    "kit": "# Turn 015: Inventory\n\n**Think:** *Weapons. The flare gun's in my thigh pocket, with the cartridges in my chest pocket. That's the only gun I know of on station. There's no flamethrower, obviously. No explosives either, as far as I know. We drill, we don't blast.*\n\n*Fire, though. There's plenty of fire if you want it. My paraffin blowlamp is on the tool bench in the generator shed. I use it to thaw the fuel lines, and there's a can of paraffin next to it. There's diesel everywhere: the day tank on the genset, a rack of jerrycans in the shed, and drums under the drift outside. Diesel's slow to catch in this cold, but once it's going it doesn't stop. And there's the galley stove, right here.*\n"
+   }
+  },
+  {
+   "turn": 16,
+   "moves": {
+    "kit": "# Move: tom, Turn 016\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "90e62f66c4ec",
- "generated": "2026-12-11T17:25:10"
+ "version": "0d17f9951988",
+ "generated": "2026-12-11T18:38:22"
 }
