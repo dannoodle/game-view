@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 13,
- "time": "08:43",
+ "turn": 14,
+ "time": "08:55",
  "players": [
   {
    "id": "kit",
@@ -164,7 +164,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "generator-shed",
+   "location": "main-hut",
    "inventory": [
     "Parka",
     "Gloves",
@@ -201,10 +201,10 @@
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "generator-shed",
-    "rasmus-holt": "engel-office",
-    "teddy-vance": "generator-shed",
-    "sam-okoye": "generator-shed",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
+    "teddy-vance": "main-hut",
+    "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
@@ -223,12 +223,13 @@
    "last_seen": {
     "marit-engel": 11,
     "aki-lindqvist": 1,
-    "kit": 13,
-    "rasmus-holt": 11,
-    "teddy-vance": 11,
-    "sam-okoye": 13
+    "kit": 14,
+    "rasmus-holt": 14,
+    "teddy-vance": 14,
+    "sam-okoye": 14
    },
    "present": [
+    "rasmus-holt",
     "sam-okoye",
     "teddy-vance"
    ]
@@ -1178,6 +1179,98 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[kit|Kit]] and [[teddy-vance|Vance]] loaded both [[snowcat-batteries|snowcat batteries]] onto the [[sled|cargo sled]]. The snowcat is now without batteries.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "snowcat-batteries",
+    "sled"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[sam-okoye|Okoye]] hauled the sled at the front through the trench. Hauling hard in the cold, Kit's and Vance's breath clouded; Okoye's never showed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[kit|Kit]] registers that three times in the cold this morning, no breath has shown from [[sam-okoye|Okoye]].",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "@[[main-hut|The main hut]]: [[kit|Kit]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]], with the loaded sled.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[rasmus-holt|Holt]] said [[marit-engel|Engel]] took the cold lab key and a trench lamp and went alone to the cold lab about 20 minutes ago to 'secure the samples', telling him to stay put.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[rasmus-holt|Holt]] said [[marit-engel|Engel]] told him she never touched the [[logbook|logbook]] and hasn't seen it since Saturday. [[sam-okoye|Okoye]] said it must have walked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel",
+    "logbook",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -1308,11 +1401,20 @@
   {
    "turn": 14,
    "moves": {
-    "kit": "# Move: tom, Turn 014\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 014\n\nSay \"Yeup. Let's take those batteries with us. One person has disappeared. We don't want anyone else disappearing now. We can all help pull the sled. Come on, let's find out how Holt has got on.\"\nHead back to the Main hall, keeping Sam up front.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 014: The Haul\n\n\"Yeup. Let's take those batteries with us. One person's disappeared already. We don't want anyone else disappearing now. We can all pull the sled. Come on, let's see how Holt's got on.\"\n\nVance spits on his gloves. Lifting the batteries out takes the two of you, one block at a time, sliding them up out of the cradle with a grunt each, and then the sled sits low on its runners. Without them the snowcat is just a cold steel box.\n\n\"You lead, Sam,\" you say. \"You know the trench better than me.\"\n\nHe doesn't, and he knows you know it. He takes the haul rope anyway, without a word, puts it over his shoulder and leans into it.\n\nThe trench swallows the shed's roar behind you. It's forty paces of blue dark and squealing runners, with Okoye in front, then the sled, then you and Vance pushing at the back. Hauling that load uphill in this cold, all three of you are working hard. Vance's breath bursts out of him in clouds, and so does yours. Okoye half turns at the bend to check the load and says, \"Easy, easy, she's tipping.\" He's leaning into the rope, chest heaving.\n\nNothing comes from him. The air in front of him stays clear.\n\nYou register it plainly: in the cold this morning, three times now, every word and every breath of his has left no trace.\n\nThe main hut is warm and smells of coffee. Holt is alone at the galley, both mugs back on the counter. One of them is still full.\n\n\"She took the cup, not the hint,\" he says. \"Overboots, the trench lamp, the key ring off her desk. *Securing the samples,* she says. Told me to stay put.\" He nods at the cold lab trench door. \"Twenty minutes ago, near enough. Alone.\" He frowns at Okoye. \"And the logbook, she says she never touched it. Hasn't seen it since Saturday.\"\n\nOkoye unzips his thermos and shrugs, smiling. \"Then it's walked.\"\n"
+   }
+  },
+  {
+   "turn": 15,
+   "moves": {
+    "kit": "# Move: tom, Turn 015\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "8b658d11ddb2",
- "generated": "2026-12-11T16:19:44"
+ "version": "90e62f66c4ec",
+ "generated": "2026-12-11T17:25:10"
 }
