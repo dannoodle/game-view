@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 15,
- "time": "08:55",
+ "turn": 16,
+ "time": "08:57",
  "players": [
   {
    "id": "kit",
@@ -164,7 +164,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut",
+   "location": "engel-office",
    "inventory": [
     "Parka",
     "Gloves",
@@ -201,7 +201,7 @@
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "generator-shed",
+    "kit": "engel-office",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
     "sam-okoye": "main-hut",
@@ -223,16 +223,12 @@
    "last_seen": {
     "marit-engel": 11,
     "aki-lindqvist": 1,
-    "kit": 15,
-    "rasmus-holt": 14,
-    "teddy-vance": 14,
-    "sam-okoye": 14
+    "kit": 16,
+    "rasmus-holt": 16,
+    "teddy-vance": 16,
+    "sam-okoye": 16
    },
-   "present": [
-    "rasmus-holt",
-    "sam-okoye",
-    "teddy-vance"
-   ]
+   "present": []
   }
  },
  "ledger": [
@@ -1288,6 +1284,67 @@
     "generator-shed"
    ],
    "from": []
+  },
+  {
+   "turn": 16,
+   "text": "[[kit|Kit]] told the crew he will get to the bottom of this and to shout if anyone moves or tries to leave.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 16,
+   "text": "[[teddy-vance|Vance]] sat with his back to the north door, watching the room. [[rasmus-holt|Holt]] stayed by the stove. [[sam-okoye|Okoye]], still in windproofs, saluted and stayed at the far end of the table. All three are @[[main-hut|in the mess]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "sam-okoye",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 16,
+   "text": "[[kit|Kit]] went into @[[engel-office|Engel's office]] and left the door open. The key ring and the [[field-notebook|field notebook]] are gone from the desk; the coffee is barely touched; the safe is shut; the filing cabinet's bottom drawer is still ajar; the 1971 map hangs slightly crooked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "engel-office",
+    "field-notebook"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 16,
+   "text": "The ice groaned under the floor. [[sam-okoye|Okoye]] turned his head toward the cold lab trench door and kept it there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -1436,11 +1493,20 @@
   {
    "turn": 16,
    "moves": {
-    "kit": "# Move: tom, Turn 016\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 016\n\nSay to group \"I'm going to get to the bottom of this. If anybody so much as moves or even tries to leave this room, shout and I will be there.\"\nEnter Engels office and leave her door open.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 016: The Empty Office\n\n\"I'm going to get to the bottom of this. If anybody so much as moves, or even tries to leave this room, shout, and I'll be there.\"\n\nFor a moment nobody says anything. The stove ticks.\n\n\"Aye aye, captain.\" Okoye gives you a lazy two-fingered salute from the far end of the table. He's smiling. He doesn't take off his windproofs.\n\nVance doesn't answer. He pulls a chair round, sets it with its back to the north door and sits in it, arms folded, facing the room. Holt looks at the two of them and then at you. He pours himself the full mug of coffee nobody drank and stays where he is, by the stove.\n\nYou cross to the office and push the door wide, so it bangs against the filing cabinet and stays there.\n\nIt's colder in here, the radiator ticking under the window. The brass lamp is still on, turned low. The mug Holt brought her sits on the blotter, a skin on the coffee, barely touched. The key ring is gone from the desk and so is the field notebook. The pencils are still in their neat squared row.\n\nThe safe lid in the floor is shut, its dial turned to zero. Behind the desk the filing cabinet's bottom drawer is still not quite closed, a dark finger's width. On the wall the 1971 map hangs a little crooked now. Someone has brushed it.\n\nFrom the doorway you can see the whole mess behind you: Okoye's hood, Vance's folded arms, Holt's back at the stove.\n\nSomewhere under the floor the ice groans again, long and low. In the mess, Okoye's head turns toward the cold lab trench door, and stays turned.\n"
+   }
+  },
+  {
+   "turn": 17,
+   "moves": {
+    "kit": "# Move: tom, Turn 017\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "0d17f9951988",
- "generated": "2026-12-11T18:38:22"
+ "version": "fb7b53c440d8",
+ "generated": "2026-12-11T19:47:02"
 }
