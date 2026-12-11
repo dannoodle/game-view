@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 9,
- "time": "08:22",
+ "turn": 10,
+ "time": "08:26",
  "players": [
   {
    "id": "kit",
@@ -107,6 +107,16 @@
    "name": "Engel's field notebook"
   },
   {
+   "id": "flare-gun",
+   "type": "item",
+   "name": "Flare gun"
+  },
+  {
+   "id": "sled",
+   "type": "item",
+   "name": "Cargo sled"
+  },
+  {
    "id": "backup-set",
    "type": "item",
    "name": "Backup HF set"
@@ -167,6 +177,7 @@
     "cold-lab",
     "engel-office",
     "field-notebook",
+    "flare-gun",
     "generator-shed",
     "kit",
     "logbook",
@@ -176,6 +187,7 @@
     "radio-room",
     "rasmus-holt",
     "sam-okoye",
+    "sled",
     "teddy-vance",
     "tern-one"
    ],
@@ -185,11 +197,13 @@
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "radio-room",
+    "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
-    "logbook": "radio-room"
+    "logbook": "radio-room",
+    "sled": "generator-shed",
+    "flare-gun": "generator-shed"
    },
    "visited": [
     "cold-lab",
@@ -201,13 +215,14 @@
    "last_seen": {
     "marit-engel": 2,
     "aki-lindqvist": 1,
-    "kit": 8,
-    "rasmus-holt": 8,
-    "teddy-vance": 8,
-    "sam-okoye": 9
+    "kit": 10,
+    "rasmus-holt": 10,
+    "teddy-vance": 10,
+    "sam-okoye": 10
    },
    "present": [
     "rasmus-holt",
+    "sam-okoye",
     "teddy-vance"
    ]
   }
@@ -898,6 +913,77 @@
     "radio-room"
    ],
    "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[kit|Kit]] proposed going to Tern One as three ([[kit|Kit]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]]), asked [[rasmus-holt|Holt]] to mind the kitchen and coax [[marit-engel|Engel]] out with coffee, and asked Vance to search nearby rooms with him for supplies and for news of [[aki-lindqvist|Aki]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "kit",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[teddy-vance|Vance]] listed supplies: rope, the [[sled|cargo sled]] and spare torch batteries in @[[generator-shed|the generator shed]], and the [[flare-gun|flare gun]] in the north door locker. He said Aki's only destination was the cold lab, which is locked, and Engel has the key.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sled",
+    "generator-shed",
+    "flare-gun"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[sam-okoye|Okoye]] went into the radio room alone and came back zipped to the chin, without the [[logbook|logbook]]. He says it was not on the desk or in the drawer, and suggested [[marit-engel|Engel]] has borrowed it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "logbook",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "@[[main-hut|The mess]]: [[kit|Kit]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]]. Okoye sat at the far end of the table from the stove.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -992,11 +1078,20 @@
   {
    "turn": 10,
    "moves": {
-    "kit": "# Move: tom, Turn 010\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 010\n\nSay \"good idea. We'll go as a 3. Holt will you be okay manning the kitchen? Maybe see if you can coax Marit out of her office with a fresh coffee or something, she's been working pretty hard in there. Vance whilst we wait why don't we check the surrounding rooms for supplies for our journey and whilst we're at it maybe we can find out a bit more about Aki's whereabouts\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 010: The Empty Desk\n\n\"Good idea. We'll go as a three.\"\n\nOkoye lifts the thermos in salute without breaking stride, and the radio room door swings shut behind him.\n\nHolt turns the coffee pot handle toward himself. \"Kitchen's mine, it always is.\" He takes down a clean mug, then a second, and looks at the office door with no great hope. \"Coax her out. Ja. I've coaxed a polar bear out of a fuel store, it went easier.\"\n\nVance is already up, his chair scraping. \"Supplies.\" He counts on thick fingers. \"Rope, we've got rope in the generator shed. The sled's there. Spare torch batteries in the shed locker. Flare gun's here by the door.\" He jerks his chin toward the north door locker. Then his voice drops. \"And Aki? Aki went to the cold lab. That's the only place Aki was going. Door's locked.\" He looks at the office. \"Guess who's got the key.\"\n\nThe radio room door opens. Okoye comes back out, zipped to the chin again, the thermos under his arm. His hands are empty.\n\n\"Not on the desk, man.\" He shrugs, rueful. \"Not in the drawer either. I'd have sworn.\" His eyes slide to Engel's door, then back to you, apologetic. \"She's been borrowing everything lately. The core logs, my sked sheets. Ask the boss.\"\n\nVance's jaw works.\n\nHolt sets the second mug down very carefully. \"I'll ask her,\" he says. \"With the coffee.\" Steam rises from the pot between them.\n\nOkoye drops into his chair again, at the far end of the table from the stove, and unscrews his thermos. \"So. Who's coming where?\"\n"
+   }
+  },
+  {
+   "turn": 11,
+   "moves": {
+    "kit": "# Move: tom, Turn 011\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "9ca99c984f79",
- "generated": "2026-12-11T11:37:11"
+ "version": "41958e6037a7",
+ "generated": "2026-12-11T13:43:01"
 }
