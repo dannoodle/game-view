@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 6,
- "time": "08:00",
+ "turn": 7,
+ "time": "08:15",
  "players": [
   {
    "id": "kit",
@@ -696,6 +696,62 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[sam-okoye|Okoye]] kept his windproofs zipped, saying he was dressed for the mast.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[kit|Kit]] found that the [[main-set|main set]]'s finals are intact. All ~30 harness leads behind the front panel were cut square with side cutters, then scorched with a flame to look like a short. The swept heap of snippings is the tidy-up.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "main-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "Repair needs every lead traced and re-soldered: about a day without a schematic. The parts are in @[[radio-room|the radio room]] (soldering iron, hookup wire, a cracked multimeter), but the time isn't.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[sam-okoye|Okoye]] closed the [[logbook|logbook]], set the headset on it, and kept his palm on both.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "logbook"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -763,11 +819,20 @@
   {
    "turn": 7,
    "moves": {
-    "kit": "# Move: tom, Turn 007\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 007\n\nSay \"no problem friend. Are you feeling cold? Let me just check this beauty of a radio out\"\n\nAssess radio to see if it can be repaired quickly and with the materials available in the room. Also assess radio for signs of sabotage\n"
+   },
+   "narrations": {
+    "kit": "# Turn 007: Clean Cuts\n\n\"Cold?\" Okoye laughs and plucks at his zip. \"Dressed for the mast, man. No sense peeling it all off to put it back on.\" He doesn't unzip.\n\nYou pull the chassis out onto the bench, and he watches you do it.\n\nThe finals are fine. The big output valves sit clean in their sockets, and the tuning section isn't even dusty. Whatever happened, it happened behind the front panel, in the harness, where thirty-odd leads run from the switches back to the boards. Every one of them is black.\n\nYou scrape at the char with your thumbnail. It flakes away like burnt toast and leaves bright copper under it.\n\nThat's wrong. A short that hot cooks the wire from the inside, so the insulation bubbles and the copper goes dull and brittle along its length. This copper is bright right up to the end, and the ends are square. You turn one in the headset lamp: flat across, a little pinch on either side. Side cutters do that. The next lead is the same, and so is the next. Someone has snipped through the harness and then put a flame to it until it looked like the storm had done it. The heap of snippings at the back of the bench is the tidy-up.\n\nAs for fixing it, the iron's here, and there's a reel of hookup wire, and a multimeter with a crack across its face that still reads. You have the parts. What you don't have is time. Thirty leads traced and re-soldered one at a time, with no schematic to hand, is a day's work if nothing goes wrong. It won't be done by noon.\n\nBehind you the logbook closes with a soft slap. When you look round, Okoye has the headset in his other hand and is setting it down on the cover, neatly. His palm stays flat on top of both.\n\n\"So?\" he says. \"Storm got her?\"\n"
+   }
+  },
+  {
+   "turn": 8,
+   "moves": {
+    "kit": "# Move: tom, Turn 008\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "4c747014ecc9",
- "generated": "2026-12-10T21:58:38"
+ "version": "c3198652c777",
+ "generated": "2026-12-11T10:25:07"
 }
