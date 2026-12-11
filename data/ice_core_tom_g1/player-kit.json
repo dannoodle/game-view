@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 10,
- "time": "08:26",
+ "turn": 11,
+ "time": "08:32",
  "players": [
   {
    "id": "kit",
@@ -112,6 +112,11 @@
    "name": "Flare gun"
   },
   {
+   "id": "snowcat-batteries",
+   "type": "item",
+   "name": "Snowcat batteries (2 × 24 V)"
+  },
+  {
    "id": "sled",
    "type": "item",
    "name": "Cargo sled"
@@ -125,7 +130,7 @@
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
-   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   }
  ],
  "edges": [
@@ -159,13 +164,14 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut",
+   "location": "generator-shed",
    "inventory": [
     "Parka",
     "Gloves",
     "Headlamp",
     "Multitool",
-    "Wristwatch"
+    "Wristwatch",
+    "[[flare-gun|Flare gun]]"
    ]
   }
  },
@@ -188,22 +194,24 @@
     "rasmus-holt",
     "sam-okoye",
     "sled",
+    "snowcat-batteries",
     "teddy-vance",
     "tern-one"
    ],
    "last_at": {
     "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
-    "rasmus-holt": "main-hut",
-    "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut",
+    "kit": "generator-shed",
+    "rasmus-holt": "engel-office",
+    "teddy-vance": "generator-shed",
+    "sam-okoye": "generator-shed",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
     "logbook": "radio-room",
     "sled": "generator-shed",
-    "flare-gun": "generator-shed"
+    "flare-gun": "generator-shed",
+    "snowcat-batteries": "generator-shed"
    },
    "visited": [
     "cold-lab",
@@ -213,15 +221,14 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 2,
+    "marit-engel": 11,
     "aki-lindqvist": 1,
-    "kit": 10,
-    "rasmus-holt": 10,
-    "teddy-vance": 10,
-    "sam-okoye": 10
+    "kit": 11,
+    "rasmus-holt": 11,
+    "teddy-vance": 11,
+    "sam-okoye": 11
    },
    "present": [
-    "rasmus-holt",
     "sam-okoye",
     "teddy-vance"
    ]
@@ -984,6 +991,103 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[kit|Kit]] took the [[flare-gun|flare gun]] and its cartridges from the north door locker and pocketed them. [[sam-okoye|Okoye]] watched it go into Kit's pocket.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "flare-gun",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[rasmus-holt|Holt]] took coffee to [[marit-engel|Engel]]. She opened her door in her parka and overboots, took the mug, and Holt went into @[[engel-office|her office]] with her.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[kit|Kit]], [[sam-okoye|Okoye]] and [[teddy-vance|Vance]] left @[[main-hut|the main hut]] through the trench.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "teddy-vance",
+    "main-hut"
+   ],
+   "at": [],
+   "from": [
+    "main-hut"
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "@[[generator-shed|The generator shed]] (warm, loud): [[kit|Kit]], [[teddy-vance|Vance]], [[sam-okoye|Okoye]]. The snowcat's battery box is open with two 24 V [[snowcat-batteries|batteries]] in their cradle. The [[sled|cargo sled]], rope and a steel locker are there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed",
+    "kit",
+    "teddy-vance",
+    "sam-okoye",
+    "snowcat-batteries",
+    "sled"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[sam-okoye|Okoye]] stayed in the shed doorway, half in the cold, offering to keep the door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[kit|Kit]] registers that three times this morning [[sam-okoye|Okoye]] has kept away from heat: the chair, the far end of the table from the stove, now the shed doorway.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -1087,11 +1191,20 @@
   {
    "turn": 11,
    "moves": {
-    "kit": "# Move: tom, Turn 011\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 011\n\nTake the Flare Gun. Say \"things have a habit of going missing at the moment\" stash it on myself.\n\nSay \"okay, Sam, Vance let's go to the generator shed and pick up what we can. We'll leave Holt to work his magic on Marit. There isn't anyone I've met who's been able to resist his charm\"\n\nLead the other two to the generator shed\n"
+   },
+   "narrations": {
+    "kit": "# Turn 011: Heat\n\nThe north door locker groans on its hinge. Okoye's head torch still hangs from the door. Behind it, in its webbing clip, is the flare gun: stubby and orange, with a bandolier of fat cartridges. You unclip both.\n\n\"Things have a habit of going missing at the moment.\"\n\nYou break the gun, check it's empty, and push it into the big thigh pocket of your windproofs. The cartridges go in the chest pocket. Vance gives a short grunt that might be approval. Okoye watches the orange barrel all the way into the pocket, and then he smiles.\n\n\"Okay, Sam, Vance. Generator shed. We'll leave Holt to work his magic on Marit. I've never met anyone who could resist his charm.\"\n\n\"Many have tried,\" Holt says, and knocks on the office door with a mug in each hand.\n\nAs you pull your hood up at the trench door, the office door opens. Engel is in her parka, zipped to the throat, with overboots on. That's outdoor gear, indoors. She takes the mug without looking at it. Then the door closes on Holt, still talking, inside with her.\n\nThe trench is a blue-white tunnel cut in the snow, roofed with planks and tarp. The cold in it bites at your teeth. Forty paces, and then the generator shed door. The roar hits you before you have it open.\n\nInside it's warm. It's properly warm, the only room on the station that is, with diesel and hot metal in the air. The genset hammers away in its frame. In the bay beyond, the snowcat crouches under a drift of rime, its battery box open, two heavy 24-volt blocks sitting in their cradle. Against the wall is the cargo sled, coils of rope hang on pegs, and there's a steel locker.\n\nVance goes straight to the rope.\n\nOkoye stops in the doorway. He props the door with his shoulder, half in the cold.\n\n\"I'll keep the door, man,\" he calls over the noise. \"Somebody's got to.\"\n\nThat's three times this morning. He pulled his chair away from the stove, sat at the far end of the table from it, and now he's stopped on the threshold of the one warm room on station.\n"
+   }
+  },
+  {
+   "turn": 12,
+   "moves": {
+    "kit": "# Move: tom, Turn 012\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "41958e6037a7",
- "generated": "2026-12-11T13:43:01"
+ "version": "8ee75503240f",
+ "generated": "2026-12-11T14:39:47"
 }
