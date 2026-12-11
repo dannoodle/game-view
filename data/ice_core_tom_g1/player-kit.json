@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 17,
- "time": "09:10",
+ "turn": 18,
+ "time": "09:18",
  "players": [
   {
    "id": "kit",
@@ -199,12 +199,12 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "main-hut",
+    "marit-engel": "engel-office",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
-    "rasmus-holt": "main-hut",
-    "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut",
+    "kit": "engel-office",
+    "rasmus-holt": "engel-office",
+    "teddy-vance": "engel-office",
+    "sam-okoye": "engel-office",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
@@ -221,12 +221,12 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 17,
+    "marit-engel": 18,
     "aki-lindqvist": 1,
-    "kit": 17,
-    "rasmus-holt": 17,
-    "teddy-vance": 17,
-    "sam-okoye": 17
+    "kit": 18,
+    "rasmus-holt": 18,
+    "teddy-vance": 18,
+    "sam-okoye": 18
    },
    "present": []
   }
@@ -1424,6 +1424,70 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[kit|Kit]] took the brass lamp from @[[engel-office|Engel's office]] and sat in @[[main-hut|the mess]] watching everyone: [[kit|Kit]], [[marit-engel|Engel]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "engel-office",
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "engel-office",
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[marit-engel|Engel]] said part of [[aki-lindqvist|Aki]] is behind the core racks in the cold lab, dead in a way no person dies, and that the core is open from the inside.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[sam-okoye|Okoye]] urged that, as soon as anything works, they call Sondrestrom for a medical evacuation of all personnel, and proposed that he and [[teddy-vance|Vance]] seal the cold lab now with planks and the drill.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[marit-engel|Engel]] saw her lamp in front of Kit and asked what Kit was doing in her office.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "transcript": [
@@ -1590,11 +1654,20 @@
   {
    "turn": 18,
    "moves": {
-    "kit": "# Move: tom, Turn 018\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 018\n\nTake the brass lamp. Walk into the main hall. Sit down, assess and wait\n"
+   },
+   "narrations": {
+    "kit": "# Turn 018: What's Behind the Racks\n\nYou unplug the brass lamp, wind the flex round its base and carry it out into the mess. You set it on the table and sit where you can see every face and both doors.\n\nFor a while nobody does anything you can use. Holt puts a mug into Engel's hands and folds her fingers round it with his own. She lets him. Her hood is still up.\n\nVance breaks first. \"Is it Aki?\"\n\nEngel doesn't answer.\n\n\"*Is it Aki?*\" He's on his feet, the chair skidding out behind him.\n\n\"Behind the core racks.\" Her voice is level and very small. \"Some of Aki. It's...\" She stops and starts again. \"It isn't how a person dies. Nothing in that room did that. Nothing that should be in that room.\" She looks down at the mug as if she doesn't know how it got there. \"The core's open. From the inside.\"\n\nVance takes one step toward the cold lab trench door, then another.\n\n\"Teddy.\" Holt doesn't raise his voice. Vance stops.\n\n\"Okay.\" Okoye's chair creaks as he leans forward, elbows on his knees, his face open and grave. \"Okay. Listen. This changes it. We don't fix masts now, we don't go poking about in the snow. Soon as anything works, we call Sondrestrom and say *medical emergency, evacuate all personnel*. Plain and simple. Get every one of us on that plane.\" He looks round the table at each of them in turn. \"And somebody seals that lab till then. Teddy, you and me. Couple of planks and the drill. Ten minutes.\"\n\nVance looks at him, then at the trench door, breathing hard.\n\nEngel lifts her head at last, and her eyes find you. Then the lamp. Her lamp, on the table in front of you.\n\n\"Moran,\" she says. \"What were you doing in my office?\"\n"
+   }
+  },
+  {
+   "turn": 19,
+   "moves": {
+    "kit": "# Move: tom, Turn 019\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "54399fa5d061",
- "generated": "2026-12-11T20:27:09"
+ "version": "0f330de6aeb3",
+ "generated": "2026-12-11T20:38:03"
 }
