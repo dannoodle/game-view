@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 8,
- "time": "08:19",
+ "turn": 9,
+ "time": "08:22",
  "players": [
   {
    "id": "kit",
@@ -185,7 +185,7 @@
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut",
+    "sam-okoye": "radio-room",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
@@ -204,11 +204,10 @@
     "kit": 8,
     "rasmus-holt": 8,
     "teddy-vance": 8,
-    "sam-okoye": 8
+    "sam-okoye": 9
    },
    "present": [
     "rasmus-holt",
-    "sam-okoye",
     "teddy-vance"
    ]
   }
@@ -841,6 +840,64 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[kit|Kit]] told [[sam-okoye|Okoye]] they go to Tern One together and asked to see the log. Okoye agreed, but wants to wait for grey light.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[rasmus-holt|Holt]] said the guide rope runs 400 m north from the north door to [[tern-one|Tern One]], with old flags beside it every 50 m if the drift hasn't buried them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[teddy-vance|Vance]] said he is coming too: nobody goes off in twos any more.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[sam-okoye|Okoye]] said the [[logbook|logbook]] is on the radio room desk, that it only shows monthly 'Tern One set checked, OK' ticks, and turned toward @[[radio-room|the radio room]] door to fetch it himself, tugging his windproofs' zip down.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "logbook",
+    "radio-room"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -926,11 +983,20 @@
   {
    "turn": 9,
    "moves": {
-    "kit": "# Move: tom, Turn 009\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 009\n\nSay to Sam \"not in this weather.  If I lose you, who am I going to play cards with? We go together. Let's check out that radio maybe we can find a way to get the battery up and running. Oh and where is the log? I'd like to see it.\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 009: The Log\n\nOkoye laughs, a big warm laugh, and claps you on the shoulder. Through two layers of glove and parka his hand feels like a weight more than a hand.\n\n\"Who else would let me win? Okay, okay. Together.\" He nods at the black window. \"We wait for grey, though. No sense the two of us walking off the end of the world in the dark.\"\n\nHolt lowers his empty hand at last.\n\n\"Rope runs north from the door,\" he says quietly. \"Four hundred metres, if it's still all there. It was in my day. Old flags beside it, every fifty, if the drift hasn't had them.\"\n\n\"I'm coming too,\" Vance says. He hasn't raised his voice, which is worse. \"Nobody walks off anywhere in twos anymore. Aki walked off.\"\n\n\"Sure, Teddy, the more the merrier.\" Okoye doesn't look at him. He's looking at you, still smiling, when you ask about the log.\n\n\"The log?\" He spreads his hands. \"Radio room desk, man, where it lives. You were just leaning on it.\" The smile doesn't move. \"It's only ticks and times. *Tern One set checked, OK.* Every month the same. I'll grab it for you.\"\n\nHe's already turning, unhurried, toward the radio room door. It's four steps away. The thermos is tucked under his arm, and his other hand is going to the zip of his windproofs, tugging it down a few inches, as if he's finally warm.\n\nBehind you, on the stove, the coffee pot starts to tick as it heats.\n"
+   }
+  },
+  {
+   "turn": 10,
+   "moves": {
+    "kit": "# Move: tom, Turn 010\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "aaa01cfa1478",
- "generated": "2026-12-11T11:02:51"
+ "version": "9ca99c984f79",
+ "generated": "2026-12-11T11:37:11"
 }
