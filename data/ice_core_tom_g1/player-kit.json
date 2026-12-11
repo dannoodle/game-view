@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 16,
- "time": "08:57",
+ "turn": 17,
+ "time": "09:10",
  "players": [
   {
    "id": "kit",
@@ -199,16 +199,16 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "engel-office",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
-    "kit": "engel-office",
+    "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
     "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
-    "logbook": "radio-room",
+    "logbook": "engel-office",
     "sled": "generator-shed",
     "flare-gun": "generator-shed",
     "snowcat-batteries": "generator-shed"
@@ -221,12 +221,12 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 11,
+    "marit-engel": 17,
     "aki-lindqvist": 1,
-    "kit": 16,
-    "rasmus-holt": 16,
-    "teddy-vance": 16,
-    "sam-okoye": 16
+    "kit": 17,
+    "rasmus-holt": 17,
+    "teddy-vance": 17,
+    "sam-okoye": 17
    },
    "present": []
   }
@@ -1345,6 +1345,85 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 17,
+   "text": "@[[engel-office|Engel's office]]: the desk drawers hold stationery and weather sheets; no [[logbook|logbook]] and no sked sheets.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "engel-office",
+    "logbook"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "The filing cabinet's bottom drawer holds Polaroids of the split core with a dark fist-sized inclusion, and a typed draft paper on 'a biological inclusion at 2,040 m' with [[marit-engel|M. Engel]] as author and [[aki-lindqvist|A. Lindqvist]] typed then struck out.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "On the 1971 map, beside [[tern-one|TERN I]], next to the pencilled mast, the same pencil and hand added a tick and the date 11/2.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "[[marit-engel|Engel]] came back from the cold lab through the trench door into @[[main-hut|the mess]], grey-faced, hood up, her glove shaking. She said: \"Nobody goes in there.\"",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "@[[main-hut|The mess]]: [[marit-engel|Engel]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]]. [[kit|Kit]] watches from the office doorway.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt",
+    "kit"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -1502,11 +1581,20 @@
   {
    "turn": 17,
    "moves": {
-    "kit": "# Move: tom, Turn 017\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 017\n\nExamine the room physically, open draws, check the map, look for signs and clues\n"
+   },
+   "narrations": {
+    "kit": "# Turn 017: Sole Author\n\nYou start with the desk. The top drawer holds stationery, a box of pencils sharpened to the same length, and a stack of weather sheets going back to November. The side drawers have more of the same. There's no logbook, and none of Okoye's sked sheets either. Everything is in order, and none of it is what you came for.\n\nThe filing cabinet's bottom drawer is the one she didn't close. It sticks, then rolls out.\n\nPolaroids are on top, a dozen of them, all of the same thing: the core on a lab bench under a flash, split open along its length. In the middle of the clear ice sits a dark knot the size of a fist. In some of them it looks like a stone. In others, taken closer, it doesn't.\n\nUnder the photos is a typed draft, carbon-smudged: *A biological inclusion at 2,040 m: preliminary observations, Camp Tern core 83-7.* The author line reads *M. Engel*. Below it someone typed a second name, *A. Lindqvist*, and then struck it out with a row of x's.\n\nYou take the map off its nail and tilt it to the lamp. Up close, the pencilled mast on TERN I is fresh and sharp. Next to it, in the same pencil and the same hand, there's a small tick and a date: *11/2*.\n\nYou hang it back. Then the cold lab trench door bangs open in the mess.\n\nEngel comes through it with the trench lamp swinging from her hand. She still has her hood up, and her face inside it is the colour of old snow. She doesn't look at anyone. She walks halfway across the mess and stops, as if she's forgotten where she was going.\n\n\"Marit?\" Holt says.\n\nShe sets the lamp down on the table very carefully. Her glove is shaking.\n\n\"Nobody,\" she says, \"goes in there.\"\n\nAt the far end of the table, Okoye puts down his thermos.\n"
+   }
+  },
+  {
+   "turn": 18,
+   "moves": {
+    "kit": "# Move: tom, Turn 018\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "fb7b53c440d8",
- "generated": "2026-12-11T19:47:02"
+ "version": "54399fa5d061",
+ "generated": "2026-12-11T20:27:09"
 }
