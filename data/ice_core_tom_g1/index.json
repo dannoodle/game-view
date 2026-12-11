@@ -1,14 +1,14 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 11,
- "time": "08:32",
+ "turn": 12,
+ "time": "08:35",
  "players": [
   {
    "id": "kit",
    "name": "Kit Moran"
   }
  ],
- "version": "4c42e324363b",
- "generated": "2026-12-11T14:39:47"
+ "version": "adca0a709c47",
+ "generated": "2026-12-11T15:15:52"
 }

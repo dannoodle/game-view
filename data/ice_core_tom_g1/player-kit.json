@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 11,
- "time": "08:32",
+ "turn": 12,
+ "time": "08:35",
  "players": [
   {
    "id": "kit",
@@ -1088,6 +1088,51 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[kit|Kit]] asked [[teddy-vance|Vance]] to check the [[snowcat-batteries|snowcat batteries]] and gather supplies, hinting that he needs to keep an eye on [[sam-okoye|Okoye]]. Vance took it, shouldered a coil of rope and set to the batteries, keeping the door in view.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "snowcat-batteries",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[kit|Kit]] joined [[sam-okoye|Okoye]] at the shed doorway, on the edge of the cold trench. Kit's breath clouded white in the lamplight; when Okoye laughed, close by and in the same light, no breath showed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "Far down the trench toward @[[main-hut|the main hut]] a door banged and boots moved away on packed snow.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "transcript": [
@@ -1200,11 +1245,20 @@
   {
    "turn": 12,
    "moves": {
-    "kit": "# Move: tom, Turn 012\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 012\n\nMove closer to Vance but keep eyes on Sam. Ask Vance to check the snowcat batteries and search and gather any supplies. Say \"I just have to catch up with Sam\" try and intonate in a subtle tone that this is because you need to keep an eye on him\n"
+   },
+   "narrations": {
+    "kit": "# Turn 012: The Doorway\n\nYou cross to Vance with the genset hammering at your back. You keep your face toward the door. Okoye is a dark shape against the blue of the trench, one shoulder on the frame, the thermos under his arm.\n\n\"Teddy. Check the snowcat batteries, would you? Charge, terminals, the lot. Then grab whatever we'll want out there.\" You hold his eye a moment longer than you need to. \"I just have to catch up with Sam.\"\n\nVance's eyebrows come down. He looks past you at the doorway, then back at you, and something in his heavy face shifts and settles.\n\n\"Sure,\" he says, flat. \"Catch up.\" He slings a coil of rope over his shoulder, steps into the bay and gets down on one knee by the battery box. You hear the clank of a spanner on a terminal post. He doesn't look round again, but he's put himself where he can see the door from the corner of his eye.\n\nYou walk to the doorway. The heat falls off your back in a single step. The trench beyond is black and blue and still, and the shed lamp throws your shadow down it a long way. Your own breath rolls out white in the lamplight and climbs into the dark.\n\nOkoye grins at you. \"Miss me?\"\n\nHe laughs at his own joke, an easy, warm laugh, close enough that you could touch his hood. You're standing right in the light, and nothing comes off his laugh at all. The air in front of his mouth stays empty.\n\n\"Cold out here, man,\" he says. \"You sure you want to leave the warm?\"\n\nFar back along the trench, toward the main hut, a door bangs. Then you hear boots on packed snow, moving away from you.\n"
+   }
+  },
+  {
+   "turn": 13,
+   "moves": {
+    "kit": "# Move: tom, Turn 013\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "8ee75503240f",
- "generated": "2026-12-11T14:39:47"
+ "version": "5b2271862f33",
+ "generated": "2026-12-11T15:15:52"
 }
