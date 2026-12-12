@@ -569,16 +569,23 @@ function reveal() {
 revealBtn.addEventListener('click', reveal);
 
 // ---------- chapter index ----------
-// One line per turn: number, the clock after it (data.clock) and the narration's first line (chapterTitle; the opening has
-// none). Picking one switches to Full and scrolls to it. Esc or a click elsewhere closes it.
+// One line per turn: the clock after it (data.clock) and "Turn NNN: <title>" (chapterTitle). Picking one switches to Full and scrolls to it. Esc or a click elsewhere closes it.
 const chapBtn = document.getElementById('chapters-btn');
 const chapEl = document.getElementById('chapters');
-// A chapter is named by its narration: the first sentence of the scene (with the next ones while under 40 characters), after any free answers (Think:/Look:/GM:)
+// A chapter is "Turn NNN: <title>": the narration heading's title, or else the first sentence of the scene (with the next ones while under 40 characters), after any free answers (Think:/Look:/GM:)
 // at the top; a turn that is only free answers takes the first answer instead.
 function chapterTitle(t) {
-  if (t.turn === 0) return 'Opening';
+  const tag = `Turn ${String(t.turn).padStart(3, '0')}`;
   const narr = t.narrations[pid];
-  if (narr === undefined) return 'Awaiting narration';
+  if (narr === undefined) return `${tag}: awaiting narration`;
+  // The narrator's own title, from the heading `# Turn NNN: <title>` (narrator.md "Chapter title").
+  const head = narr.match(/^\s*#\s*Turn\s+\d+\s*[:–—-]\s*(.+?)\s*$/m);
+  if (head) return `${tag}: ${plain(head[1]).trim()}`;
+  if (t.turn === 0) return `${tag}: Opening`;
+  return `${tag}: ${firstLine(narr)}`;
+}
+// Untitled (older) narrations: the first sentence of the scene, as below.
+function firstLine(narr) {
   const paras = plain(narr).split(/\n\s*\n/).map(p => p.replace(/[*_>]/g, '').replace(/\s+/g, ' ').trim()).filter(p => p && !/^-{3,}$/.test(p));
   const free = /^(Think|Look|GM):\s*/i;
   const pick = paras.find(p => !free.test(p)) || (paras[0] || '').replace(free, '');
@@ -596,7 +603,7 @@ function openChapters(open) {
   // the turn whose entry is at the top of the reading pane now
   const shown = [...storyEl.querySelectorAll('.entry')].filter(e => e.offsetTop - storyEl.offsetTop <= scrollEl.scrollTop + 40).pop();
   chapEl.innerHTML = '<ol>' + turns.map(t => `<li><button data-chapter="${t.turn}" class="${shown?.id === 'turn-' + t.turn && storyMode === 'full' ? 'here' : ''}">`
-    + `<span class="c-num">${t.turn === 0 ? '·' : t.turn}</span><span class="c-time">${esc(clock.get(t.turn) || '')}</span>`
+    + `<span class="c-time">${esc(clock.get(t.turn) || '')}</span>`
     + `<span class="c-title${t.narrations[pid] === undefined ? ' muted' : ''}">${esc(chapterTitle(t))}</span></button></li>`).join('') + '</ol>';
   chapEl.querySelector('.here')?.scrollIntoView({ block: 'center' });
 }
