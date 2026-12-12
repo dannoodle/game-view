@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
 <title>Game Viewer</title>
-<link rel="stylesheet" href="../../style.css?v=5af4caa7f0">
+<link rel="stylesheet" href="../../style.css?v=118f37d8fc">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 <script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
 </head>
@@ -41,8 +41,8 @@
       </div>
       <button id="chapters-btn" aria-expanded="false" aria-controls="chapters" title="Jump to a turn">Chapters</button>
       <div class="reveal-ctl">
-        <button id="reveal" title="Replay the latest narration, word by word (tap the text to skip)">Reveal</button>
-        <select id="reveal-fx" title="Reveal effect" aria-label="Reveal effect">
+        <button id="reveal" title="Play the latest narration word by word with the chosen effect; press again to restart (tap the text to skip)">Effect</button>
+        <select id="reveal-fx" title="Which effect" aria-label="Effect">
           <option value="redact">Redact</option>
           <option value="scramble">Scramble</option>
           <option value="blur">Blur</option>
@@ -66,6 +66,6 @@
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <script>window.VIEWER_PUBLISHED = {"game": "ice_core_tom_g1", "player": "kit", "root": "../../"};</script>
-<script src="../../app.js?v=9e8f4ea9bd"></script>
+<script src="../../app.js?v=a6a0e5307a"></script>
 </body>
 </html>

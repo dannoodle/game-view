@@ -507,12 +507,14 @@ function stopReveal() {
   cancelAnimationFrame(revealFrame);
   storyEl.querySelectorAll('.w').forEach(w => { w.classList.add('done'); w.querySelector('.noise')?.remove(); });
   storyEl.classList.remove('revealing');
-  revealBtn.textContent = 'Reveal'; revealBtn.setAttribute('aria-pressed', false);
 }
+// Every press starts the effect again from the first word: the story is re-rendered first, so the words are plain
+// text again (a run leaves them wrapped, and wrapped words are skipped).
 function reveal() {
-  if (storyEl.classList.contains('revealing')) return stopReveal();
+  stopReveal();
   if (view !== 'story') setView('story');
   if (storyMode !== 'latest') setStoryMode('latest');
+  else { storyKey = null; renderStory(true); }
   const narr = [...storyEl.querySelectorAll('.narration')].pop();
   if (!narr || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   toEntry(narr.closest('.entry'));
@@ -542,7 +544,6 @@ function reveal() {
     t += BLOCK_MS;
   }
   storyEl.classList.add('revealing');
-  revealBtn.textContent = 'Skip'; revealBtn.setAttribute('aria-pressed', true);
   revealTimers.push(setTimeout(stopReveal, t + 800));
   if (fx === 'scramble') {
     // Words before their start show still noise; during their window the letters lock in left to right
