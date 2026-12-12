@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 19,
- "time": "09:21",
+ "turn": 20,
+ "time": "09:23",
  "players": [
   {
    "id": "kit",
@@ -1563,6 +1563,58 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[kit|Kit]] took the cold steel stockpot lid from the pan hooks on the north wall, breathed on it, and it fogged white. Kit wiped it clean.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[teddy-vance|Vance]] breathed on the lid at Kit's request; it fogged thickly.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[marit-engel|Engel]] grasped the idea of the test: warm, wet breath fogs cold steel.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[sam-okoye|Okoye]] got up, saying he'd fetch a cleaner pan, and headed for the pan rack, past the cold lab trench door, which stands open a hand's width.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1678,6 +1730,12 @@
    "turn": 19,
    "time": "09:21",
    "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 20,
+   "time": "09:23",
+   "elapsed": 2.0,
    "unit": "min"
   }
  ],
@@ -1863,11 +1921,20 @@
   {
    "turn": 20,
    "moves": {
-    "kit": "# Move: tom, Turn 020\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 020\n\nTake something cold and reflective, a mirror or a kitchen pot. Say \"The test is very simple\" breathe on the object so that it fogs up. Wipe it clean.\nSay \"now Vance\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 020: Steel\n\nThe pans hang from hooks along the north wall, the coldest wall in the hut. Rime grows in the corners there where the boards meet. You take down the big steel lid from the stockpot. It's cold enough to sting through your glove, and polished bright from twenty years of Holt's scouring.\n\n\"The test is very simple.\"\n\nYou hold it up where they can all see it and breathe on it, one long slow breath.\n\nThe steel goes white. A grey bloom of fog spreads across the middle and creeps to the rim, and it holds for a second, two, before it starts shrinking back from the edges. You wipe it clean with your sleeve. The steel shines again, with the lamp in it.\n\n\"Now Vance.\"\n\nVance doesn't hesitate. He takes it in both hands, scowling at it like it's a summons, and huffs on it hard. The fog bursts across the steel, thick and white, and fades.\n\n\"There.\" He shoves it back at you. \"Happy?\"\n\nEngel has gone very still. You can see her working it out, the scientist under the grey face. She looks at the lid, then at the frost in the corner behind the pans, then slowly along the table.\n\n\"Breath,\" she says quietly. \"Warm and wet. Every living...\" She doesn't finish.\n\nHolt's hand has come off her shoulder.\n\nAt the far end of the table, a chair scrapes. Okoye is on his feet, stretching, easy, the zip of his windproofs right up under his chin.\n\n\"Man, I'll go one better. I'll get you a cleaner one, that one's all greasy.\" He's already turning toward the pan rack. To reach it he has to pass the cold lab trench door, which is open a hand's width, black and freezing beyond. \"Hang on.\"\n"
+   }
+  },
+  {
+   "turn": 21,
+   "moves": {
+    "kit": "# Move: tom, Turn 021\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "3190281f3956",
- "generated": "2026-12-12T00:03:01"
+ "version": "d414b8d78da3",
+ "generated": "2026-12-12T09:23:02"
 }
