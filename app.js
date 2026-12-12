@@ -495,6 +495,27 @@ const toEntry = el => { if (el) scrollEl.scrollTop = el.offsetTop - storyEl.offs
 // extra pause between paragraphs. Blur and Redact are pure CSS; Scramble runs a frame loop that turns each word's
 // noise into its letters. Tap the text or the button to skip.
 const WORD_MS = 70, BLOCK_MS = 350, SCRAMBLE_MS = 380;
+// Pixel: each word resolves through a mask of square cells (PIX × PIX per tile, the tile PIX_TILE em so cells scale
+// with the text) that fill in, in one random order, over PIX_FRAMES steps. The frames are SVG masks built once here and
+// stepped through by @keyframes pixel-in; each word gets a random mask offset so neighbours don't flicker in step.
+const PIX = 4, PIX_TILE = 0.6, PIX_FRAMES = 12;
+document.documentElement.style.setProperty('--pix-tile', PIX_TILE + 'em');
+(() => {
+  const order = [...Array(PIX * PIX).keys()].sort(() => Math.random() - 0.5);
+  const rank = []; order.forEach((cell, i) => { rank[cell] = i; });
+  const mask = k => {
+    const n = Math.round(PIX * PIX * k / PIX_FRAMES);
+    let rects = '';
+    for (let c = 0; c < PIX * PIX; c++) if (rank[c] < n) rects += `<rect x="${c % PIX}" y="${(c / PIX) | 0}" width="1.02" height="1.02"/>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${PIX} ${PIX}' shape-rendering='crispEdges'>${rects}</svg>`)}")`;
+  };
+  let css = '@keyframes pixel-in {';
+  for (let k = 0; k <= PIX_FRAMES; k++) {
+    const m = mask(k);
+    css += ` ${(k / PIX_FRAMES * 100).toFixed(2)}% { -webkit-mask-image:${m}; mask-image:${m}; transform:translateY(${(-0.22 * (1 - k / PIX_FRAMES) ** 2).toFixed(3)}em); }`;
+  }
+  const st = document.createElement('style'); st.textContent = css + ' }'; document.head.append(st);
+})();
 const NOISE = '▓▒░█#%&@$*?/<>';
 const revealBtn = document.getElementById('reveal');
 const fxPick = document.getElementById('reveal-fx');
@@ -532,6 +553,7 @@ function reveal() {
         if (/^\s+$/.test(part)) { frag.append(part); continue; }
         const w = document.createElement('span');
         w.className = 'w fx-' + fx; w.textContent = part; w.style.setProperty('--d', t + 'ms');
+        if (fx === 'pixel') w.style.setProperty('--mp', `${(Math.random() * PIX | 0) * PIX_TILE / PIX}em ${(Math.random() * PIX | 0) * PIX_TILE / PIX}em`);
         if (fx === 'scramble') {
           const nz = document.createElement('span');
           nz.className = 'noise'; nz.setAttribute('aria-hidden', 'true'); nz.textContent = noise(part.length);

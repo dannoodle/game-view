@@ -123,7 +123,11 @@ body.view-stats #stats-panel { display:flex; }
 .fx-scramble { position:relative; color:transparent; }
 .fx-scramble .noise { position:absolute; left:0; top:0; right:0; overflow:hidden; white-space:nowrap; color:var(--muted); }
 .fx-scramble.live .noise { color:var(--accent); }
+/* Pixel: the word resolves through a mask of square cells filling in at random, with a slight drop (frames: app.js). */
+.fx-pixel { display:inline-block; -webkit-mask-size:var(--pix-tile) var(--pix-tile); mask-size:var(--pix-tile) var(--pix-tile); -webkit-mask-position:var(--mp, 0 0); mask-position:var(--mp, 0 0);
+  -webkit-mask-repeat:repeat; mask-repeat:repeat; animation:pixel-in .5s linear var(--d) both; }
 .w.done { color:inherit; opacity:1; animation:none; }
+.w.done { -webkit-mask-image:none; mask-image:none; transform:none; }
 .w.done::after { content:none; }
 .changelog { font:13px/1.5 system-ui, sans-serif; color:var(--text); border-left:3px solid var(--gm); padding:4px 10px; margin-top:.6em; }
 .changelog summary { cursor:pointer; color:var(--muted); }
