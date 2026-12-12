@@ -67,7 +67,7 @@ let storyMode = params.get('story') || store('story') || 'full';
 function setView(v) {
   if (v === 'info' && !mobile.matches) v = 'map';
   view = v; store('view', v);
-  document.body.classList.remove('view-map', 'view-story', 'view-info');
+  document.body.classList.remove('view-map', 'view-story', 'view-stats', 'view-info');
   document.body.classList.add('view-' + v);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   if (v === 'map' && cy) { cy.resize(); if (!fitted) { cy.fit(undefined, 50); fitted = true; } }
@@ -569,14 +569,23 @@ function reveal() {
 revealBtn.addEventListener('click', reveal);
 
 // ---------- chapter index ----------
-// One line per turn: number, the clock after it (data.clock) and the start of the player's move (the opening has
+// One line per turn: number, the clock after it (data.clock) and the narration's first line (chapterTitle; the opening has
 // none). Picking one switches to Full and scrolls to it. Esc or a click elsewhere closes it.
 const chapBtn = document.getElementById('chapters-btn');
 const chapEl = document.getElementById('chapters');
+// A chapter is named by its narration: the first sentence of the scene (with the next ones while under 40 characters), after any free answers (Think:/Look:/GM:)
+// at the top; a turn that is only free answers takes the first answer instead.
 function chapterTitle(t) {
   if (t.turn === 0) return 'Opening';
-  const move = plain(moveBody(t.moves[pid] || '')).replace(/\s+/g, ' ').trim();
-  return move ? (move.length > 70 ? move.slice(0, 68).replace(/\s+\S*$/, '') + '…' : move) : t.narrations[pid] === undefined ? 'Your move' : '(no move)';
+  const narr = t.narrations[pid];
+  if (narr === undefined) return 'Awaiting narration';
+  const paras = plain(narr).split(/\n\s*\n/).map(p => p.replace(/[*_>]/g, '').replace(/\s+/g, ' ').trim()).filter(p => p && !/^-{3,}$/.test(p));
+  const free = /^(Think|Look|GM):\s*/i;
+  const pick = paras.find(p => !free.test(p)) || (paras[0] || '').replace(free, '');
+  const sentences = pick.match(/.+?(?:[.!?…]["”’)]?(?=\s|$)|$)/g) || [pick];
+  let first = '';
+  for (const x of sentences) { first = (first + ' ' + x.trim()).trim(); if (first.length >= 40) break; }   // run short openings on
+  return first.length > 80 ? first.slice(0, 78).replace(/\s+\S*$/, '') + '…' : first || '(empty)';
 }
 function openChapters(open) {
   chapEl.hidden = !open; chapBtn.setAttribute('aria-expanded', open);
@@ -588,7 +597,7 @@ function openChapters(open) {
   const shown = [...storyEl.querySelectorAll('.entry')].filter(e => e.offsetTop - storyEl.offsetTop <= scrollEl.scrollTop + 40).pop();
   chapEl.innerHTML = '<ol>' + turns.map(t => `<li><button data-chapter="${t.turn}" class="${shown?.id === 'turn-' + t.turn && storyMode === 'full' ? 'here' : ''}">`
     + `<span class="c-num">${t.turn === 0 ? '·' : t.turn}</span><span class="c-time">${esc(clock.get(t.turn) || '')}</span>`
-    + `<span class="c-title">${esc(chapterTitle(t))}${t.narrations[pid] === undefined ? ' <em class="muted">(awaiting)</em>' : ''}</span></button></li>`).join('') + '</ol>';
+    + `<span class="c-title${t.narrations[pid] === undefined ? ' muted' : ''}">${esc(chapterTitle(t))}</span></button></li>`).join('') + '</ol>';
   chapEl.querySelector('.here')?.scrollIntoView({ block: 'center' });
 }
 chapBtn.addEventListener('click', e => { e.stopPropagation(); openChapters(chapEl.hidden); });
