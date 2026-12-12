@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 27,
- "time": "09:52",
+ "turn": 28,
+ "time": "10:02",
  "players": [
   {
    "id": "kit",
@@ -145,7 +145,7 @@
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
-   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Paraffin blowlamp\n- Storm matches\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   }
  ],
  "edges": [
@@ -179,13 +179,15 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "engel-office",
+   "location": "generator-shed",
    "inventory": [
     "Parka",
     "Gloves",
     "Headlamp",
     "Multitool",
     "Wristwatch",
+    "Paraffin blowlamp",
+    "Storm matches",
     "[[flare-gun|Flare gun]]"
    ]
   }
@@ -217,11 +219,11 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "main-hut",
+    "marit-engel": "generator-shed",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
-    "rasmus-holt": "main-hut",
-    "teddy-vance": "main-hut",
+    "kit": "generator-shed",
+    "rasmus-holt": "generator-shed",
+    "teddy-vance": "generator-shed",
     "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
@@ -244,14 +246,18 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 23,
+    "marit-engel": 28,
     "aki-lindqvist": 1,
-    "kit": 22,
-    "rasmus-holt": 22,
-    "teddy-vance": 24,
+    "kit": 28,
+    "rasmus-holt": 28,
+    "teddy-vance": 28,
     "sam-okoye": 21
    },
-   "present": []
+   "present": [
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ]
   }
  },
  "ledger": [
@@ -2073,6 +2079,80 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[kit|Kit]] recalls repair parts: soldering iron, hookup wire and a cracked multimeter in @[[radio-room|the radio room]], spare valves and fuses in its bench drawers, Kit's multitool, and tools in the shed. Kit has never opened the Tern One set.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "radio-room"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[kit|Kit]] set the plan: leave for [[tern-one|Tern One]] at 11:00 with the station alight, keep some fuel for Tern One. [[marit-engel|Engel]] agreed: 11:00, not a minute after.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "tern-one",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "The four went as a chain through the trench to @[[generator-shed|the generator shed]]: [[kit|Kit]], [[teddy-vance|Vance]], [[marit-engel|Engel]], [[rasmus-holt|Holt]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed",
+    "kit",
+    "teddy-vance",
+    "marit-engel",
+    "rasmus-holt"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "In the shed they gathered Kit's paraffin blowlamp (pressurised, working), the paraffin can, three 20-litre jerrycans of diesel (one chalked T for Tern One), a funnel, rags and storm matches.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[teddy-vance|Vance]] wants to burn the cold lab first and asked who is going in.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2236,6 +2316,12 @@
    "turn": 27,
    "time": "09:52",
    "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 28,
+   "time": "10:02",
+   "elapsed": 10.0,
    "unit": "min"
   }
  ],
@@ -2493,11 +2579,20 @@
   {
    "turn": 28,
    "moves": {
-    "kit": "# Move: tom, Turn 028\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 028\n\nSay \"we leave at eleven, with this place alight. Until then we stay as a team and carry out the plan. Let's save some fuel to take to Tern 1, it might be our only weapon, or failing that we have a heat source until the plane arrives\"\nCheck Memory: are there parts in the building that might help with repairing the back up radio?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 028: Fuel\n\n**Think:** *Radio room: the soldering iron, a reel of hookup wire, that multimeter with the cracked face that still reads. Odd valves and fuses in the bench drawers, if the army set even takes the same. My multitool. The rest of the tools are on the bench in the shed. I've never had the back off the Tern One set, so I don't know what it'll need till I see it. Whatever I want from the radio room, I'll have to fetch it through the cold that's pouring in that window.*\n\n---\n\n\"We leave at eleven, with this place alight. Until then we stay as a team and carry out the plan. And we save some fuel for Tern One. It might be our only weapon. If not, it's heat till the plane comes.\"\n\nEngel looks at her figures a moment longer. Then she folds the sheet into her pocket. \"Eleven,\" she says. \"Not a minute after.\"\n\nYou go as a chain: you in front, then Vance, then Engel, with Holt last carrying the head torch, each of you within arm's reach of the next. The trench is black and squeaking underfoot. Nobody speaks. Every time the tarp roof cracks in the wind, four heads turn.\n\nThe shed is as you left it: the roar, the heat, the snowcat sitting dead without its batteries. Holt and Engel stand together just inside the door, where they can see both ways.\n\nYour blowlamp is where it always is on the bench, brass and blackened, with the paraffin can beside it, half full. You check the pump and pressure it, and it holds. Vance hauls jerrycans off the rack, two, then a third, sloshing. \"Twenty litres each,\" he says. \"Two for here. One for the road.\" He chalks a big *T* on the third.\n\nYou find a funnel and rags, and a box of storm matches in the drawer under the bench. There's a hand-pump for the drums outside.\n\nAt 10:02 by your watch everything is stacked by the door. You've got the blowlamp, the paraffin, three jerrycans, matches and rags.\n\nVance wipes his hands and looks back toward the trench, toward the hut and the cold lab beyond it.\n\n\"Lab first,\" he says. \"That's where it came from. That's where Aki is.\" He swallows. \"Who's going in?\"\n"
+   }
+  },
+  {
+   "turn": 29,
+   "moves": {
+    "kit": "# Move: tom, Turn 029\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "952c30fc1d69",
- "generated": "2026-12-12T19:53:18"
+ "version": "52c1d8eba1b9",
+ "generated": "2026-12-12T22:32:12"
 }
