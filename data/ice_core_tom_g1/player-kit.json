@@ -1565,6 +1565,122 @@
    "from": []
   }
  ],
+ "clock": [
+  {
+   "turn": 1,
+   "time": "07:46",
+   "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 2,
+   "time": "07:49",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 3,
+   "time": "07:51",
+   "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 4,
+   "time": "07:51",
+   "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 5,
+   "time": "07:57",
+   "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 6,
+   "time": "08:00",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 7,
+   "time": "08:15",
+   "elapsed": 15.0,
+   "unit": "min"
+  },
+  {
+   "turn": 8,
+   "time": "08:19",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 9,
+   "time": "08:22",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 10,
+   "time": "08:26",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 11,
+   "time": "08:32",
+   "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 12,
+   "time": "08:35",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 13,
+   "time": "08:43",
+   "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 14,
+   "time": "08:55",
+   "elapsed": 12.0,
+   "unit": "min"
+  },
+  {
+   "turn": 15,
+   "time": "08:55",
+   "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 16,
+   "time": "08:57",
+   "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 17,
+   "time": "09:10",
+   "elapsed": 13.0,
+   "unit": "min"
+  },
+  {
+   "turn": 18,
+   "time": "09:18",
+   "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 19,
+   "time": "09:21",
+   "elapsed": 3.0,
+   "unit": "min"
+  }
+ ],
  "transcript": [
   {
    "turn": 0,
@@ -1752,6 +1868,6 @@
    "narrations": {}
   }
  ],
- "version": "178b0deebff1",
- "generated": "2026-12-11T22:13:18"
+ "version": "3190281f3956",
+ "generated": "2026-12-12T00:03:01"
 }

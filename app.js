@@ -72,6 +72,7 @@ function setView(v) {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   if (v === 'map' && cy) { cy.resize(); if (!fitted) { cy.fit(undefined, 50); fitted = true; } }
   if (v === 'story') renderStory(true);
+  if (v === 'stats') renderStats(true);
 }
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 mobile.addEventListener('change', () => setView(view === 'info' ? 'map' : view));
@@ -140,6 +141,7 @@ function render() {
   showInventory(gm, k);
   showPaths(gm);
   renderStory();
+  renderStats();
   const w = gm ? data.warnings : [];
   document.getElementById('warn-panel').hidden = !w.length;
   document.getElementById('warnings').innerHTML = w.map(x => `<li>${esc(x)}</li>`).join('');
@@ -565,6 +567,40 @@ function reveal() {
   }
 }
 revealBtn.addEventListener('click', reveal);
+
+// ---------- chapter index ----------
+// One line per turn: number, the clock after it (data.clock) and the start of the player's move (the opening has
+// none). Picking one switches to Full and scrolls to it. Esc or a click elsewhere closes it.
+const chapBtn = document.getElementById('chapters-btn');
+const chapEl = document.getElementById('chapters');
+function chapterTitle(t) {
+  if (t.turn === 0) return 'Opening';
+  const move = plain(moveBody(t.moves[pid] || '')).replace(/\s+/g, ' ').trim();
+  return move ? (move.length > 70 ? move.slice(0, 68).replace(/\s+\S*$/, '') + '…' : move) : t.narrations[pid] === undefined ? 'Your move' : '(no move)';
+}
+function openChapters(open) {
+  chapEl.hidden = !open; chapBtn.setAttribute('aria-expanded', open);
+  if (!open) return;
+  chapEl.style.top = document.querySelector('.story-bar').offsetHeight + 4 + 'px';   // the bar wraps on a phone
+  const clock = new Map((data.clock || []).map(c => [c.turn, c.time]));
+  const turns = (data.transcript || []).filter(t => t.moves[pid] !== undefined || t.narrations[pid] !== undefined);
+  // the turn whose entry is at the top of the reading pane now
+  const shown = [...storyEl.querySelectorAll('.entry')].filter(e => e.offsetTop - storyEl.offsetTop <= scrollEl.scrollTop + 40).pop();
+  chapEl.innerHTML = '<ol>' + turns.map(t => `<li><button data-chapter="${t.turn}" class="${shown?.id === 'turn-' + t.turn && storyMode === 'full' ? 'here' : ''}">`
+    + `<span class="c-num">${t.turn === 0 ? '·' : t.turn}</span><span class="c-time">${esc(clock.get(t.turn) || '')}</span>`
+    + `<span class="c-title">${esc(chapterTitle(t))}${t.narrations[pid] === undefined ? ' <em class="muted">(awaiting)</em>' : ''}</span></button></li>`).join('') + '</ol>';
+  chapEl.querySelector('.here')?.scrollIntoView({ block: 'center' });
+}
+chapBtn.addEventListener('click', e => { e.stopPropagation(); openChapters(chapEl.hidden); });
+chapEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-chapter]');
+  if (!b) return;
+  openChapters(false);
+  if (storyMode !== 'full') setStoryMode('full');
+  toEntry(document.getElementById('turn-' + b.dataset.chapter));
+});
+document.addEventListener('click', e => { if (!chapEl.hidden && !chapEl.contains(e.target)) openChapters(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chapEl.hidden) { openChapters(false); chapBtn.focus(); } });
 storyEl.addEventListener('click', e => { if (storyEl.classList.contains('revealing') && !e.target.closest('a.ref')) stopReveal(); });
 
 function renderStory(force) {
@@ -595,3 +631,316 @@ function renderStory(force) {
   else if (first || force) toEntry(entries[entries.length - 1]);
   else if (atEnd) toEntry(entries.find(e => !before.has(e.id)));
 }
+
+// ---------- stats (player-safe analytics) ----------
+// Built only from what the picked player knows: their moves and narrations, their visible ledger lines, their known
+// nodes and the game clock they saw (data.clock). Never history, paths, cast or changelogs, so it reads the same in
+// the GM view and in a published player page. Click a column, cell or dot to open that turn in the story.
+const statsEl = document.getElementById('stats');
+const tipEl = document.getElementById('tip');
+let statsKey = null;
+const TITLES = new Set(['dr', 'mr', 'mrs', 'ms', 'prof', 'sir', 'the']);
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const plain = text => (text || '').replace(/<!--[\s\S]*?-->/g, '').replace(/^#.*$/gm, '').replace(LINK, (_, at, id, label) => label || nameOf(id.trim()));
+const wordCount = text => plain(text).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+const fmtN = n => n.toLocaleString('en');
+const fmtMin = (m, unit) => unit !== 'min' ? `${+m.toFixed(1)} ${unit}${m === 1 ? '' : 's'}` : m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${Math.round(m % 60)} min`;
+
+function niceTicks(max) {
+  if (max <= 0) return [0, 1];
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(s => max / s <= 4) || Math.ceil(max / 4);
+  const top = Math.ceil(max / step) * step;
+  return Array.from({ length: top / step + 1 }, (_, i) => i * step);
+}
+
+function statsData() {
+  const turns = (data.transcript || []).filter(t => t.moves[pid] !== undefined || t.narrations[pid] !== undefined).map(t => t.turn);
+  const T = [...new Set(turns)].sort((a, b) => a - b);
+  const byTurn = new Map((data.transcript || []).map(t => [t.turn, t]));
+  const k = knowledge();
+  const ledger = data.ledger.filter(e => !e.only?.length || e.only.includes(pid));
+  const clock = new Map((data.clock || []).map(c => [c.turn, c]));
+  const unit = (data.clock || [])[0]?.unit || 'min';
+  const row = t => {
+    const tr = byTurn.get(t) || { moves: {}, narrations: {} };
+    const move = tr.moves[pid] !== undefined ? moveBody(tr.moves[pid]) : '';
+    const narr = tr.narrations[pid] || '';
+    const lines = ledger.filter(e => e.turn === t);
+    return {
+      turn: t, move, narr, clock: clock.get(t),
+      moveWords: wordCount(move), narrWords: wordCount(narr),
+      facts: lines.filter(e => !e.belief && !e.thought).length,
+      beliefs: lines.filter(e => e.belief).length,
+      thoughts: lines.filter(e => e.thought && !e.belief).length,
+      spoke: /(^|[\s(])["“‘']\s*\w[^"”’]{2,}/.test(move),
+      asked: (move.match(/\?/g) || []).length,
+      thought: /^\s*(\*\*)?think\b/im.test(move),
+      looked: /^\s*(\*\*)?look\b/im.test(move),
+    };
+  };
+  const rows = T.map(row);
+  // First turn each known node appears in a visible ledger line: when the player learned of it.
+  const first = {};
+  for (const e of [...ledger].sort((a, b) => a.turn - b.turn))
+    for (const id of e.links) if (first[id] === undefined && k.known.has(id) && id !== pid) first[id] = e.turn;
+  const kinds = [['character', 'People'], ['location', 'Places'], ['item', 'Things']];
+  const finds = kinds.map(([type, label]) => ({ type, label,
+    byTurn: T.map(t => data.nodes.filter(n => n.type === type && first[n.id] === t).map(n => n.name)) }));
+  // Known characters named in each narration (any name part of 3+ letters, titles dropped), plus ledger links.
+  const people = data.nodes.filter(n => n.type === 'character' && k.known.has(n.id) && n.id !== pid).map(n => {
+    const parts = n.name.replace(/[.,"“”()]/g, ' ').split(/\s+/).filter(p => p.length >= 3 && !TITLES.has(p.toLowerCase()));
+    const re = parts.length ? new RegExp(`\\b(${parts.map(escRe).join('|')})\\b`, 'g') : null;
+    const counts = rows.map(r => (re ? (plain(r.narr).match(re) || []).length : 0));
+    const facts = T.map(t => ledger.filter(e => e.turn === t && e.links.includes(n.id)).length);
+    const firstAt = counts.findIndex(c => c > 0);
+    return { id: n.id, name: n.name, counts, facts, total: counts.reduce((a, b) => a + b, 0), firstAt: firstAt < 0 ? 1e9 : firstAt };
+  }).filter(p => p.total).sort((a, b) => a.firstAt - b.firstAt || b.total - a.total);
+  return { T, rows, ledger, k, finds, people, unit };
+}
+
+// Shared turn axis: one column per turn, the same x in every chart so they line up down the page.
+function axis(T) {
+  const L = 104, R = 16, cw = Math.max(16, Math.min(30, 640 / Math.max(1, T.length)));
+  const W = L + T.length * cw + R;
+  const x = i => L + (i + 0.5) * cw;
+  const every = cw >= 22 ? 1 : cw >= 14 ? 2 : 5;
+  const labels = (y) => T.map((t, i) => (t % every === 0 || i === T.length - 1) ? `<text x="${x(i)}" y="${y}" class="axis" text-anchor="middle">${t}</text>` : '').join('');
+  return { L, R, cw, W, x, labels, bw: Math.min(16, cw - 6) };
+}
+
+// A column from baseline y0 up to y (y < y0), 4px rounded data-end, square at the baseline.
+function colPath(cx, w, y0, y, r = 4) {
+  const h = y0 - y; if (h <= 0) return '';
+  const rr = Math.min(r, h, w / 2), x0 = cx - w / 2, x1 = cx + w / 2;
+  return `M${x0},${y0}V${y + rr}Q${x0},${y} ${x0 + rr},${y}H${x1 - rr}Q${x1},${y} ${x1},${y + rr}V${y0}Z`;
+}
+
+const hitCol = (A, i, top, bottom, tip, turn) =>
+  `<rect x="${A.x(i) - A.cw / 2}" y="${top}" width="${A.cw}" height="${bottom - top}" fill="transparent" class="hit" data-turn="${turn}" data-tip="${esc(tip)}"/>`;
+
+function yGrid(A, ticks, y, fmt = fmtN) {
+  return ticks.map(v => `<line x1="${A.L}" x2="${A.W - A.R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${A.L - 6}" y="${y(v) + 3}" class="axis" text-anchor="end">${fmt(v)}</text>`).join('');
+}
+
+function chartLearned(S, A) {
+  const H = 170, T0 = 10, B = 22, y0 = H - B;
+  const max = Math.max(1, ...S.rows.map(r => r.facts + r.beliefs + r.thoughts));
+  const ticks = niceTicks(max), y = v => y0 - v / ticks[ticks.length - 1] * (y0 - T0);
+  const series = [['facts', 'Facts', 'var(--s1)'], ['beliefs', 'Beliefs', 'var(--s2)'], ['thoughts', 'Thoughts', 'var(--s3)']];
+  let svg = yGrid(A, ticks, y);
+  S.rows.forEach((r, i) => {
+    let base = 0;
+    const segs = series.filter(([key]) => r[key]);
+    segs.forEach(([key, , color], j) => {
+      const top = y(base + r[key]), bot = y(base) - (base ? 2 : 0);   // 2px surface gap between segments
+      svg += `<path d="${colPath(A.x(i), A.bw, bot, top, j === segs.length - 1 ? 4 : 0)}" fill="${color}"/>`;
+      base += r[key];
+    });
+    const tip = `${turnName(r.turn)}: ${base} new line${base === 1 ? '' : 's'}` + (base ? ` (${series.filter(([k]) => r[k]).map(([k, n]) => `${r[k]} ${n.toLowerCase()}`).join(', ')})` : '');
+    svg += hitCol(A, i, T0, y0, tip, r.turn);
+  });
+  svg += A.labels(H - 6);
+  const total = S.ledger.length;
+  return figure('What you learned each turn', `New lines in your ledger. ${fmtN(total)} in all; the opening briefing is turn 0.`,
+    svg, A.W, H, legend(series.map(([, n, c]) => [n, c])));
+}
+
+function chartFinds(S, A) {
+  const rowsH = S.finds.map(f => Math.max(1, ...f.byTurn.map(l => l.length)) * 11 + 12);
+  const H = rowsH.reduce((a, b) => a + b, 0) + 22;
+  let svg = '', top = 0;
+  S.finds.forEach((f, fi) => {
+    const h = rowsH[fi];
+    svg += `<line x1="${A.L}" x2="${A.W - A.R}" y1="${top + h}" y2="${top + h}" class="grid"/>`
+      + `<text x="${A.L - 8}" y="${top + h / 2 + 4}" class="axis lbl" text-anchor="end">${f.label} · ${f.byTurn.flat().length}</text>`;
+    f.byTurn.forEach((names, i) => {
+      names.forEach((_, j) => { svg += `<circle cx="${A.x(i)}" cy="${top + h - 10 - j * 11}" r="4" fill="var(--s1)" class="dot"/>`; });
+      if (names.length) svg += hitCol(A, i, top, top + h, `${turnName(S.T[i])}, first heard of: ${names.join(', ')}`, S.T[i]);
+    });
+    top += h;
+  });
+  svg += A.labels(H - 6);
+  return figure('When you came across people, places and things', 'One dot for each, at the turn it first appears in your ledger.', svg, A.W, H);
+}
+
+function chartPeople(S, A) {
+  if (!S.people.length) return '';
+  const ch = 18, gap = 2, top = 4, H = top + S.people.length * (ch + gap) + 22;
+  const max = Math.max(1, ...S.people.flatMap(p => p.counts));
+  const step = v => v ? Math.min(4, Math.floor((v / max) * 5 - 1e-9)) : -1;   // 5 bins of the sequential ramp
+  let svg = '';
+  S.people.forEach((p, pi) => {
+    const yy = top + pi * (ch + gap);
+    svg += `<text x="${A.L - 8}" y="${yy + ch / 2 + 4}" class="axis lbl" text-anchor="end">${esc(p.name.length > 16 ? p.name.split(' ').slice(-1)[0] : p.name)}</text>`;
+    p.counts.forEach((c, i) => {
+      const w = A.cw - gap, s = step(c);
+      const tip = `${p.name}, ${turnName(S.T[i])}: named ${c} time${c === 1 ? '' : 's'} in the narration` + (p.facts[i] ? `, in ${p.facts[i]} new ledger line${p.facts[i] === 1 ? '' : 's'}` : '');
+      svg += `<rect x="${A.x(i) - w / 2}" y="${yy}" width="${w}" height="${ch}" rx="3" class="${s < 0 ? 'cell0' : 'seq' + s}" data-turn="${S.T[i]}" data-tip="${esc(tip)}"/>`;
+    });
+  });
+  svg += A.labels(H - 6);
+  const key = `<span class="seq-key">fewer ${[0, 1, 2, 3, 4].map(s => `<i class="seq${s}"></i>`).join('')} more</span>`;
+  return figure('Who the story was about', 'How often each person you know is named in each turn\'s narration.', svg, A.W, H, key);
+}
+
+function chartTime(S, A) {
+  const pts = S.rows.filter(r => r.clock?.elapsed != null);
+  if (!pts.length) return '';
+  const H = 150, T0 = 10, B = 22, y0 = H - B;
+  const ticks = niceTicks(Math.max(1, ...pts.map(r => r.clock.elapsed))), y = v => y0 - v / ticks[ticks.length - 1] * (y0 - T0);
+  let svg = yGrid(A, ticks, y);
+  S.rows.forEach((r, i) => {
+    if (r.clock?.elapsed == null) return;
+    svg += `<path d="${colPath(A.x(i), A.bw, y0, y(r.clock.elapsed))}" fill="var(--s1)"/>`;
+    svg += hitCol(A, i, T0, y0, `${turnName(r.turn)}: ${fmtMin(r.clock.elapsed, S.unit)}, clock then ${r.clock.time}`, r.turn);
+  });
+  svg += A.labels(H - 6);
+  const total = pts.reduce((a, r) => a + r.clock.elapsed, 0);
+  return figure('In-game time each turn', `${S.unit === 'min' ? 'Minutes' : S.unit[0].toUpperCase() + S.unit.slice(1) + 's'} on the clock per turn. ${fmtMin(total, S.unit)} in all.`, svg, A.W, H);
+}
+
+function chartWords(S, A) {
+  const one = (key, label, color) => {
+    const H = 110, T0 = 8, B = 4, y0 = H - B;
+    const ticks = niceTicks(Math.max(1, ...S.rows.map(r => r[key]))), y = v => y0 - v / ticks[ticks.length - 1] * (y0 - T0);
+    let svg = yGrid(A, ticks, y);
+    S.rows.forEach((r, i) => {
+      svg += `<path d="${colPath(A.x(i), A.bw, y0, y(r[key]))}" fill="${color}"/>`;
+      svg += hitCol(A, i, T0, y0, `${turnName(r.turn)}: ${label.toLowerCase()} ${fmtN(r[key])} words`, r.turn);
+    });
+    return `<div class="sub-label">${label}</div><div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${H}" style="--w:${A.W}px">${svg}</svg></div>`;
+  };
+  const you = S.rows.reduce((a, r) => a + r.moveWords, 0), them = S.rows.reduce((a, r) => a + r.narrWords, 0);
+  const H = 20;
+  const ax = `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${H}" style="--w:${A.W}px">${A.labels(H - 6)}</svg></div>`;
+  return `<figure class="stat"><figcaption><h3>Your moves and the replies</h3><p class="muted">Words per turn, each on its own scale. You wrote ${fmtN(you)}; the narrator ${fmtN(them)}${you ? `, about ${Math.round(them / you)} for each of yours` : ''}.</p></figcaption>`
+    + one('moveWords', 'Your move', 'var(--s1)') + one('narrWords', 'Narration', 'var(--s2)') + ax + '</figure>';
+}
+
+function chartStyle(S, A) {
+  const kinds = [['spoke', 'Spoke aloud'], ['asked', 'Questions'], ['thought', 'Think: line'], ['looked', 'Look: line']]
+    .filter(([key]) => S.rows.some(r => r[key]));
+  if (!kinds.length) return '';
+  const rh = 22, H = kinds.length * rh + 22;
+  let svg = '';
+  kinds.forEach(([key, label], ki) => {
+    const yy = ki * rh + rh / 2;
+    const n = S.rows.filter(r => r[key]).length;
+    svg += `<line x1="${A.L}" x2="${A.W - A.R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${A.L - 8}" y="${yy + 4}" class="axis lbl" text-anchor="end">${label} · ${n}</text>`;
+    S.rows.forEach((r, i) => {
+      if (!r[key]) return;
+      const tip = key === 'asked' ? `${turnName(r.turn)}: ${r.asked} question mark${r.asked === 1 ? '' : 's'} in your move` : `${turnName(r.turn)}: ${label.toLowerCase()}`;
+      svg += `<circle cx="${A.x(i)}" cy="${yy}" r="${key === 'asked' ? Math.min(7, 3 + r.asked) : 4.5}" fill="var(--s1)" class="dot" data-turn="${r.turn}" data-tip="${esc(tip)}"/>`;
+    });
+  });
+  svg += A.labels(H - 6);
+  return figure('How you played', 'Read from your move text, so it is rough: quoted speech, question marks, and Think: or Look: lines.', svg, A.W, H);
+}
+
+const turnName = t => t === 0 ? 'Opening' : `Turn ${t}`;
+const legend = items => `<div class="chart-legend">${items.map(([n, c]) => `<span><span class="swatch" style="background:${c}"></span>${esc(n)}</span>`).join('')}</div>`;
+const figure = (title, sub, svg, W, H, extra = '') =>
+  `<figure class="stat"><figcaption><h3>${title}</h3><p class="muted">${sub}</p>${extra}</figcaption><div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${W} ${H}" style="--w:${W}px" role="img" aria-label="${esc(title)}">${svg}</svg></div></figure>`;
+
+function tiles(S) {
+  const played = S.rows.filter(r => r.turn > 0 && r.narr).length;
+  const elapsed = S.rows.reduce((a, r) => a + (r.clock?.elapsed || 0), 0);
+  const known = type => data.nodes.filter(n => n.type === type && S.k.known.has(n.id) && n.id !== pid).length;
+  const visited = data.nodes.filter(n => n.type === 'location' && S.k.visited.has(n.id)).length;
+  const beliefs = S.ledger.filter(e => e.belief).length, thoughts = S.ledger.filter(e => e.thought && !e.belief).length;
+  const you = S.rows.reduce((a, r) => a + r.moveWords, 0), them = S.rows.reduce((a, r) => a + r.narrWords, 0);
+  const tile = (label, value, sub) => `<div class="tile"><div class="t-label">${label}</div><div class="t-value">${value}</div><div class="t-sub muted">${sub}</div></div>`;
+  return '<div class="tiles">'
+    + tile('Turns played', fmtN(played), data.time ? `clock now ${esc(data.time)}` : '')
+    + (data.clock?.length ? tile('In-game time', fmtMin(elapsed, S.unit), `about ${fmtMin(elapsed / Math.max(1, data.clock.length), S.unit)} a turn`) : '')
+    + tile('Ledger lines', fmtN(S.ledger.length), `${beliefs} beliefs · ${thoughts} thoughts`)
+    + tile('People · places · things', `${known('character')} · ${known('location')} · ${known('item')}`, `known; ${visited} place${visited === 1 ? '' : 's'} visited`)
+    + tile('Words', fmtN(you + them), `${fmtN(you)} yours · ${fmtN(them)} narration`)
+    + '</div>';
+}
+
+function statsTable(S) {
+  const head = ['Turn', 'Clock', 'Time', 'New lines', 'Your words', 'Narration words', 'People named'];
+  const body = S.rows.map((r, i) => [turnName(r.turn), r.clock?.time || '', r.clock?.elapsed != null ? fmtMin(r.clock.elapsed, S.unit) : '',
+    r.facts + r.beliefs + r.thoughts, fmtN(r.moveWords), fmtN(r.narrWords),
+    S.people.filter(p => p.counts[i]).map(p => `${p.name.split(' ').slice(-1)[0]} ${p.counts[i]}`).join(', ')]);
+  return `<details class="stat-table"><summary class="muted">Table</summary><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>`
+    + body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></details>';
+}
+
+// ---------- word cloud ----------
+// The most used words, common English words dropped, sized by count (square root, so the top word doesn't swamp
+// the rest) and set in alphabetical order so a word is easy to find. Text tokens only; size and weight carry the count.
+const STOP = new Set(('a about above after again against all almost along already also although always am among an and another any anyone '
+  + 'anything are around as at away back be because been before behind being below between both but by can cannot could did do does doing '
+  + 'done down during each either else enough even ever every everything few for from further get gets getting go goes going gone got had '
+  + 'has have having he her here hers herself him himself his how however i if in into is it its itself just keep know last least less let '
+  + 'like little long look looks made make many may me might more most much must my myself near need never next no nobody none nor not '
+  + 'nothing now of off on once one only onto or other others our ours out over own perhaps put quite rather really right said same say '
+  + 'says see seems she should since so some someone something still such than that the their theirs them themselves then there these '
+  + 'they thing things this those though through till to too toward towards two under until up upon us very was way we well were what '
+  + 'when where whether which while who whom whose why will with within without would yes yet you your yours yourself yourselves '
+  + 'don didn doesn isn wasn weren won wouldn couldn shouldn can\'t ll ve re im it\'s that\'s there\'s he\'s she\'s you\'re i\'m i\'ve i\'ll '
+  + 'you\'ve you\'ll we\'re they\'re don\'t didn\'t doesn\'t isn\'t wasn\'t won\'t can\'t couldn\'t wouldn\'t haven\'t hasn\'t ain\'t '
+  + 'youre cant lets dont im ive thats theres whats isnt wasnt didnt doesnt wont wouldnt couldnt hes shes theyre were weve '
+  + 'turn think look gm move again three four five first second').split(/\s+/));
+let cloudSrc = 'narr';
+function wordCloud(S) {
+  const key = cloudSrc === 'move' ? 'move' : 'narr';
+  const counts = new Map(), forms = new Map(), turnsOf = new Map();
+  S.rows.forEach(r => {
+    const words = plain(r[key]).replace(/[’‘]/g, "'").match(/[\p{L}][\p{L}'-]*[\p{L}]/gu) || [];
+    for (let w of words) {
+      w = w.replace(/'s$/i, '');
+      const lc = w.toLowerCase();
+      if (lc.length < 3 || STOP.has(lc)) continue;
+      counts.set(lc, (counts.get(lc) || 0) + 1);
+      const f = forms.get(lc) || new Map(); f.set(w, (f.get(w) || 0) + 1); forms.set(lc, f);
+      (turnsOf.get(lc) || turnsOf.set(lc, new Set()).get(lc)).add(r.turn);
+    }
+  });
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 70);
+  if (!top.length) return '';
+  const max = top[0][1], min = top[top.length - 1][1];
+  const size = n => 12 + 26 * (Math.sqrt(n) - Math.sqrt(min)) / Math.max(1e-9, Math.sqrt(max) - Math.sqrt(min));
+  const form = lc => [...forms.get(lc)].sort((a, b) => b[1] - a[1])[0][0];   // the spelling used most (keeps names capitalised)
+  const words = top.map(([lc, n]) => ({ w: form(lc), n, turns: turnsOf.get(lc).size })).sort((a, b) => a.w.localeCompare(b.w));
+  const toggle = `<div class="seg-ctl cloud-src" role="group" aria-label="Word source">${[['narr', 'Narration'], ['move', 'Your moves']].map(([v, l]) =>
+    `<button data-cloud="${v}" aria-pressed="${cloudSrc === v}">${l}</button>`).join('')}</div>`;
+  return `<figure class="stat"><figcaption><h3>Words that keep coming up</h3><p class="muted">The ${top.length} most used words in ${cloudSrc === 'move' ? 'your moves' : 'the narration'}, common words left out. Bigger means more often.</p>${toggle}</figcaption>`
+    + `<div class="cloud">${words.map(x => { const s = size(x.n); return `<span style="font-size:${s.toFixed(1)}px" class="${s > 22 ? 'big' : s < 15 ? 'small' : ''}" data-tip="${esc(`${x.w}: ${x.n} time${x.n === 1 ? '' : 's'}, in ${x.turns} turn${x.turns === 1 ? '' : 's'}`)}">${esc(x.w)}</span>`; }).join(' ')}</div></figure>`;
+}
+
+function renderStats(force) {
+  if (!data || view !== 'stats' && !force) return;
+  const key = `${loaded}|${pid}`;
+  if (key === statsKey && !force) return;
+  statsKey = key;
+  const S = statsData();
+  if (!S.T.length) { statsEl.innerHTML = '<p class="story-empty">No turns yet.</p>'; return; }
+  const A = axis(S.T);
+  const who = data.players.length > 1 || data.view === 'gm' ? ` for ${esc(nameOf(pid))}` : '';
+  statsEl.innerHTML = `<p class="muted small stats-note">Only what you have seen${who}: your moves, the narration, your ledger and the clock. Hover for numbers; click a turn to read it.</p>`
+    + tiles(S) + chartLearned(S, A) + chartFinds(S, A) + chartPeople(S, A) + chartTime(S, A) + chartWords(S, A) + chartStyle(S, A)
+    + wordCloud(S) + statsTable(S);
+}
+
+statsEl.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tipEl.hidden = true; return; }
+  tipEl.textContent = t.dataset.tip; tipEl.hidden = false;
+  const r = tipEl.getBoundingClientRect();
+  tipEl.style.left = Math.min(innerWidth - r.width - 8, e.clientX + 14) + 'px';
+  tipEl.style.top = (e.clientY + 18 + r.height > innerHeight ? e.clientY - r.height - 10 : e.clientY + 18) + 'px';
+});
+statsEl.addEventListener('mouseleave', () => { tipEl.hidden = true; });
+statsEl.addEventListener('click', e => {
+  const c = e.target.closest('[data-cloud]');
+  if (c) { cloudSrc = c.dataset.cloud; renderStats(true); return; }
+  const t = e.target.closest('[data-turn]');
+  if (!t) return;
+  tipEl.hidden = true;
+  if (storyMode !== 'full') setStoryMode('full');
+  setView('story');
+  toEntry(document.getElementById('turn-' + t.dataset.turn));
+});

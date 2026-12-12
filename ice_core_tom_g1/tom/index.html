@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
 <title>Game Viewer</title>
-<link rel="stylesheet" href="../../style.css?v=8aefc0f95c">
+<link rel="stylesheet" href="../../style.css?v=5af4caa7f0">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 <script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
 </head>
@@ -16,6 +16,7 @@
   <nav id="tabs" role="tablist" aria-label="View">
     <button role="tab" data-view="map">Map</button>
     <button role="tab" data-view="story">Story</button>
+    <button role="tab" data-view="stats">Stats</button>
     <button role="tab" data-view="info" class="mobile-only">Info</button>
   </nav>
   <span id="meta"></span>
@@ -38,6 +39,7 @@
         <button data-story="full">Full<span class="long"> transcript</span></button>
         <button data-story="latest">Latest</button>
       </div>
+      <button id="chapters-btn" aria-expanded="false" aria-controls="chapters" title="Jump to a turn">Chapters</button>
       <div class="reveal-ctl">
         <button id="reveal" title="Replay the latest narration, word by word (tap the text to skip)">Reveal</button>
         <select id="reveal-fx" title="Reveal effect" aria-label="Reveal effect">
@@ -51,8 +53,10 @@
         <button id="font-up" title="Larger text" aria-label="Larger text">A+</button>
       </div>
     </div>
+    <nav id="chapters" hidden aria-label="Chapters"></nav>
     <div id="story-scroll"><article id="story"></article></div>
   </section>
+  <section id="stats-panel"><div id="stats-scroll"><article id="stats"></article></div></section>
   <aside>
     <section><h2>Detail</h2><div id="detail"></div></section>
     <section><h2>Inventory</h2><div id="inventory"></div></section>
@@ -60,7 +64,8 @@
     <section id="warn-panel" hidden><h2>Warnings</h2><ul id="warnings"></ul></section>
   </aside>
 </main>
+<div id="tip" role="tooltip" hidden></div>
 <script>window.VIEWER_PUBLISHED = {"game": "ice_core_tom_g1", "player": "kit", "root": "../../"};</script>
-<script src="../../app.js?v=ee85494170"></script>
+<script src="../../app.js?v=20b4b69275"></script>
 </body>
 </html>
