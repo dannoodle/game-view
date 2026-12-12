@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 23,
- "time": "09:29",
+ "turn": 24,
+ "time": "09:35",
  "players": [
   {
    "id": "kit",
@@ -117,6 +117,16 @@
    "name": "Flare gun"
   },
   {
+   "id": "core-jar",
+   "type": "item",
+   "name": "Sample jar (core sliver)"
+  },
+  {
+   "id": "lab-notebook",
+   "type": "item",
+   "name": "Lindqvist's lab notebook"
+  },
+  {
    "id": "snowcat-batteries",
    "type": "item",
    "name": "Snowcat batteries (2 × 24 V)"
@@ -186,12 +196,14 @@
     "aki-lindqvist",
     "backup-set",
     "cold-lab",
+    "core-jar",
     "crystals",
     "engel-office",
     "field-notebook",
     "flare-gun",
     "generator-shed",
     "kit",
+    "lab-notebook",
     "logbook",
     "main-hut",
     "main-set",
@@ -205,7 +217,7 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "main-hut",
+    "marit-engel": "cold-lab",
     "aki-lindqvist": "cold-lab",
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
@@ -220,7 +232,9 @@
     "snowcat-batteries": "generator-shed",
     "engel-office": "main-hut",
     "crystals": "main-hut",
-    "backup-set": "main-hut"
+    "backup-set": "main-hut",
+    "lab-notebook": "cold-lab",
+    "core-jar": "main-hut"
    },
    "visited": [
     "cold-lab",
@@ -230,11 +244,11 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 23,
-    "aki-lindqvist": 1,
+    "marit-engel": 24,
+    "aki-lindqvist": 24,
     "kit": 22,
     "rasmus-holt": 22,
-    "teddy-vance": 22,
+    "teddy-vance": 24,
     "sam-okoye": 21
    },
    "present": []
@@ -1831,6 +1845,69 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[marit-engel|Engel]]: core 83-7 came up on 7 Feb from 2,040 m with a fist-sized, fibrous dark inclusion. [[aki-lindqvist|Aki]] logged it as warm at minus twenty; Engel blamed the thermometer. This morning the core was split from inside and empty, and Aki's [[lab-notebook|notebook]] on the bench in @[[cold-lab|the cold lab]] ends mid-word.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "aki-lindqvist",
+    "lab-notebook",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[marit-engel|Engel]] said that since about 9 Feb [[sam-okoye|Okoye]] has been agreeable and stopped arguing about sked times. [[rasmus-holt|Holt]] said: \"It wears them. Like a coat.\"",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[teddy-vance|Vance]] confessed he took a thumb-sized sliver of the inclusion core on 7 Feb as a souvenir; it is in a [[core-jar|sample jar]], wrapped in a sock, in his bunk @[[main-hut|in the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "core-jar",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[rasmus-holt|Holt]] said the radio room window faces north, straight toward the guide rope post.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1970,6 +2047,12 @@
    "turn": 23,
    "time": "09:29",
    "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 24,
+   "time": "09:35",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -2191,11 +2274,20 @@
   {
    "turn": 24,
    "moves": {
-    "kit": "# Move: tom, Turn 024\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 024\n\nSay \"go on. If we are to stop this thing we need to know more about it\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 024: What the Ice Kept\n\nEngel sits down slowly, her hands round the empty mug.\n\n\"Two thousand and forty metres. Core 83-7, on the seventh. About a hundred thousand years down.\" She says it as if reading from a label. \"A dark inclusion, the size of a fist. Fibrous. I thought it was organic debris, maybe a seed mass, and Aki thought it was something else.\" Her mouth tightens. \"Aki logged it as *warm*. At minus twenty. I told Aki the thermometer was faulty.\"\n\n\"Was it?\" Vance says.\n\n\"No.\" She turns the mug. \"This morning the core was split along its length, from the inside, the way a seed pod splits. It was empty. Aki's notebook is still on the bench. The last entry stops halfway through a word.\" She looks at the radio room door. \"And Sam. Since about the ninth he's been... agreeable. He stopped arguing with me about the sked times. I remember being pleased.\"\n\n\"It wears them,\" Holt says quietly. \"Like a coat.\"\n\nNobody answers that.\n\nVance has gone grey under his beard. He's staring at the table. Then he says, too loudly, \"I took a piece.\"\n\nThey all look at him.\n\n\"The day it came up. A sliver broke off the end when we bagged it, no bigger than my thumb.\" He scrubs a hand down his face. \"Souvenir. For my kid. It's in a sample jar in my bunk, wrapped in a sock. It's frozen. It's just...\" He stops. \"It's in my bunk.\"\n\nThe bunk room door is ten feet away, half open, dark inside.\n\nHolt gets up and stands by the radio room door, listening to the storm through it. \"That window faces north,\" he says to no one in particular. \"Straight out toward the rope post. If you went out of it, that's the first thing you'd hit.\"\n\nThe wall clock says 09:31. It's four minutes slow.\n"
+   }
+  },
+  {
+   "turn": 25,
+   "moves": {
+    "kit": "# Move: tom, Turn 025\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "ce8193c57066",
- "generated": "2026-12-12T14:54:26"
+ "version": "db4499ec3c7b",
+ "generated": "2026-12-12T15:13:21"
 }
