@@ -496,23 +496,34 @@ const toEntry = el => { if (el) scrollEl.scrollTop = el.offsetTop - storyEl.offs
 // noise into its letters. Tap the text or the button to skip.
 const WORD_MS = 70, BLOCK_MS = 350, SCRAMBLE_MS = 380;
 // Pixel: each word resolves through a mask of square cells (PIX × PIX per tile, the tile PIX_TILE em so cells scale
-// with the text) that fill in, in one random order, over PIX_FRAMES steps. The frames are SVG masks built once here and
-// stepped through by @keyframes pixel-in; each word gets a random mask offset so neighbours don't flicker in step.
-const PIX = 4, PIX_TILE = 0.6, PIX_FRAMES = 12;
+// with the text) that fill in, in one random order. Two phases: dust (PIX_DUST_MS before the word's turn, a few
+// scattered cells, up to PIX_DUST of them, so dust runs several words ahead of the text) then resolve (PIX_RESOLVE_MS,
+// the rest of the cells, with a slight drop). The frames are SVG masks built once here and stepped through by
+// @keyframes pixel-in; each word gets a random mask offset so neighbours don't flicker in step.
+const PIX = 4, PIX_TILE = 0.6, PIX_DUST = 0.2, PIX_DUST_MS = 450, PIX_RESOLVE_MS = 750;
 document.documentElement.style.setProperty('--pix-tile', PIX_TILE + 'em');
+document.documentElement.style.setProperty('--pix-ms', PIX_DUST_MS + PIX_RESOLVE_MS + 'ms');
 (() => {
-  const order = [...Array(PIX * PIX).keys()].sort(() => Math.random() - 0.5);
+  const cells = PIX * PIX;
+  const order = [...Array(cells).keys()].sort(() => Math.random() - 0.5);
   const rank = []; order.forEach((cell, i) => { rank[cell] = i; });
-  const mask = k => {
-    const n = Math.round(PIX * PIX * k / PIX_FRAMES);
+  const mask = n => {
     let rects = '';
-    for (let c = 0; c < PIX * PIX; c++) if (rank[c] < n) rects += `<rect x="${c % PIX}" y="${(c / PIX) | 0}" width="1.02" height="1.02"/>`;
+    for (let c = 0; c < cells; c++) if (rank[c] < n) rects += `<rect x="${c % PIX}" y="${(c / PIX) | 0}" width="1.02" height="1.02"/>`;
     return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${PIX} ${PIX}' shape-rendering='crispEdges'>${rects}</svg>`)}")`;
   };
+  const dustEnd = PIX_DUST_MS / (PIX_DUST_MS + PIX_RESOLVE_MS);   // fraction of the animation that is dust
+  const dustCells = Math.max(1, Math.round(cells * PIX_DUST));
+  const frames = [];
+  for (let n = 0; n <= dustCells; n++) frames.push({ at: dustEnd * n / dustCells, n, drop: 1 });          // dust: sparse, high
+  for (let n = dustCells + 1; n <= cells; n++) {                                                            // resolve: fill and land
+    const f = (n - dustCells) / (cells - dustCells);
+    frames.push({ at: dustEnd + (1 - dustEnd) * f, n, drop: (1 - f) ** 2 });
+  }
   let css = '@keyframes pixel-in {';
-  for (let k = 0; k <= PIX_FRAMES; k++) {
-    const m = mask(k);
-    css += ` ${(k / PIX_FRAMES * 100).toFixed(2)}% { -webkit-mask-image:${m}; mask-image:${m}; transform:translateY(${(-0.22 * (1 - k / PIX_FRAMES) ** 2).toFixed(3)}em); }`;
+  for (const fr of frames) {
+    const m = mask(fr.n);
+    css += ` ${(fr.at * 100).toFixed(2)}% { -webkit-mask-image:${m}; mask-image:${m}; transform:translateY(${(-0.22 * fr.drop).toFixed(3)}em); }`;
   }
   const st = document.createElement('style'); st.textContent = css + ' }'; document.head.append(st);
 })();
@@ -553,7 +564,10 @@ function reveal() {
         if (/^\s+$/.test(part)) { frag.append(part); continue; }
         const w = document.createElement('span');
         w.className = 'w fx-' + fx; w.textContent = part; w.style.setProperty('--d', t + 'ms');
-        if (fx === 'pixel') w.style.setProperty('--mp', `${(Math.random() * PIX | 0) * PIX_TILE / PIX}em ${(Math.random() * PIX | 0) * PIX_TILE / PIX}em`);
+        if (fx === 'pixel') {   // start the dust early, so the word lands at its turn
+          w.style.setProperty('--d', t - PIX_DUST_MS + 'ms');
+          w.style.setProperty('--mp', `${(Math.random() * PIX | 0) * PIX_TILE / PIX}em ${(Math.random() * PIX | 0) * PIX_TILE / PIX}em`);
+        }
         if (fx === 'scramble') {
           const nz = document.createElement('span');
           nz.className = 'noise'; nz.setAttribute('aria-hidden', 'true'); nz.textContent = noise(part.length);
