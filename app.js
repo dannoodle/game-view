@@ -531,7 +531,7 @@ const NOISE = '▓▒░█#%&@$*?/<>';
 // Decode: a word appears at its turn with about DEC_SUB of its letters wrong (same case: a capital stays a capital;
 // digits for digits; punctuation never). Each wrong letter flicks through DEC_FLICKS random substitutes, DEC_MS apart,
 // and then locks to the right letter; letters settle independently. Wrong letters show in the accent colour.
-const DEC_SUB = 0.5, DEC_FLICKS = [2, 7], DEC_MS = [90, 170];
+const DEC_SUB = 0.5, DEC_FLICKS = [2, 20], DEC_MS = [90, 170];
 const DEC_SETS = { lower: 'abcdefghijklmnopqrstuvwxyz', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', digit: '0123456789' };
 const rnd = (a, b) => a + Math.random() * (b - a);
 function decodePlan(text, d) {
