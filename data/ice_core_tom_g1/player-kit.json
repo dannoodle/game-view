@@ -217,7 +217,7 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "cold-lab",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
@@ -233,8 +233,8 @@
     "engel-office": "main-hut",
     "crystals": "main-hut",
     "backup-set": "main-hut",
-    "lab-notebook": "cold-lab",
-    "core-jar": "main-hut"
+    "core-jar": "main-hut",
+    "lab-notebook": "cold-lab"
    },
    "visited": [
     "cold-lab",
@@ -244,8 +244,8 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 24,
-    "aki-lindqvist": 24,
+    "marit-engel": 23,
+    "aki-lindqvist": 1,
     "kit": 22,
     "rasmus-holt": 22,
     "teddy-vance": 24,
@@ -1848,7 +1848,7 @@
   },
   {
    "turn": 24,
-   "text": "[[marit-engel|Engel]]: core 83-7 came up on 7 Feb from 2,040 m with a fist-sized, fibrous dark inclusion. [[aki-lindqvist|Aki]] logged it as warm at minus twenty; Engel blamed the thermometer. This morning the core was split from inside and empty, and Aki's [[lab-notebook|notebook]] on the bench in @[[cold-lab|the cold lab]] ends mid-word.",
+   "text": "[[marit-engel|Engel]]: core 83-7 came up on 7 Feb from 2,040 m with a fist-sized, fibrous dark inclusion. [[aki-lindqvist|Aki]] logged it as warm at minus twenty; Engel blamed the thermometer. This morning the core was split from inside and empty, and Aki's [[lab-notebook|notebook]] on the bench in [[cold-lab|the cold lab]] ends mid-word.",
    "belief": false,
    "thought": false,
    "dormant": false,
@@ -1859,9 +1859,7 @@
     "lab-notebook",
     "cold-lab"
    ],
-   "at": [
-    "cold-lab"
-   ],
+   "at": [],
    "from": []
   },
   {
@@ -2288,6 +2286,6 @@
    "narrations": {}
   }
  ],
- "version": "db4499ec3c7b",
- "generated": "2026-12-12T15:13:21"
+ "version": "eddc1399b85e",
+ "generated": "2026-12-12T15:13:28"
 }
