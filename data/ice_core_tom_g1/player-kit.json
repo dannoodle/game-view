@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 26,
- "time": "09:48",
+ "turn": 27,
+ "time": "09:52",
  "players": [
   {
    "id": "kit",
@@ -2019,6 +2019,60 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 27,
+   "text": "[[kit|Kit]] apologised to [[marit-engel|Engel]] and argued for waiting until the storm ends before going to [[tern-one|Tern One]], burning the hut just before leaving.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 27,
+   "text": "[[marit-engel|Engel]] worked the times on paper: leave at 12:00, reach Tern One ~12:30, set working ~12:50 if nothing is wrong with it; the plane lands at 12:40.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 27,
+   "text": "[[rasmus-holt|Holt]] said the storm will ease from about 11:00, with visibility of fifty metres or more: still deadly cold, but walkable on the flags.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 27,
+   "text": "[[teddy-vance|Vance]] backs burning the station and left the decision to Kit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2176,6 +2230,12 @@
    "turn": 26,
    "time": "09:48",
    "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 27,
+   "time": "09:52",
+   "elapsed": 4.0,
    "unit": "min"
   }
  ],
@@ -2424,11 +2484,20 @@
   {
    "turn": 27,
    "moves": {
-    "kit": "# Move: tom, Turn 027\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 027\n\nSay \"Dr, my apologies, I misread the situation. Holt, the way I figure it, when the storm finishes our chances of moving safely to Tern One increase and we can survive for longer outdoors, and we get better visibility to spot any threat. Burning the place down just before we leave is the only way to be sure. Let's give it nowhere to hide\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 027: Arithmetic\n\nEngel inclines her head a fraction at the apology, and that's all.\n\nVance grunts. \"Burn it. I'll light it myself.\"\n\nHolt rubs his jaw, looking at the window. \"Ja, you're not wrong about the weather. Wait till it breaks and you can see a man at a hundred metres, and you don't freeze in twenty minutes.\" He doesn't sound convinced. \"In seventy-one we'd have waited too.\"\n\n\"In seventy-one,\" Engel says, \"you weren't racing an aeroplane.\"\n\nShe pulls a pencil from her breast pocket and writes on the back of a weather sheet in quick small figures, the way she does the drill logs.\n\n\"The storm breaks at twelve. Say we leave at twelve. Four hundred metres, the rope cut God knows where, hauling a sled. Thirty minutes if we're lucky.\" *12:30.* \"We dig in the hatch, rig an aerial and seat a crystal. Twenty minutes if nothing's wrong with the set.\" *12:50.* She underlines it twice and turns the sheet toward you. \"The plane lands at twenty to one. We'd be calling a plane that's already on the ground.\"\n\nShe lays the pencil down beside it.\n\n\"And if Sam's been out there with that set first...\" She doesn't finish.\n\nHolt clears his throat. \"It doesn't go all at once, a storm like this. It eases first. From about eleven the wind drops, and you'd see fifty metres, maybe more. Still cold enough to kill you. But you could walk it on the flags.\"\n\nNobody says anything. In the stove, the fire settles with a soft crunch.\n\nVance looks from the sheet to you. \"Your call, Kit.\"\n"
+   }
+  },
+  {
+   "turn": 28,
+   "moves": {
+    "kit": "# Move: tom, Turn 028\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "8e5ec16807eb",
- "generated": "2026-12-12T19:42:41"
+ "version": "952c30fc1d69",
+ "generated": "2026-12-12T19:53:18"
 }
