@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 21,
- "time": "09:24",
+ "turn": 22,
+ "time": "09:26",
  "players": [
   {
    "id": "kit",
@@ -222,11 +222,11 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 21,
+    "marit-engel": 22,
     "aki-lindqvist": 1,
-    "kit": 21,
-    "rasmus-holt": 21,
-    "teddy-vance": 21,
+    "kit": 22,
+    "rasmus-holt": 22,
+    "teddy-vance": 22,
     "sam-okoye": 21
    },
    "present": []
@@ -1690,6 +1690,94 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[kit|Kit]] shut the cold lab trench door by leaning on it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[sam-okoye|Okoye]] breathed on the cold steel milk pan in front of everyone: no fog at all. He claimed the clean pan proved Kit's lid was greasy. When [[marit-engel|Engel]] told him to do it again, he wouldn't.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[teddy-vance|Vance]] asked Okoye what he is. Okoye threw the pan, knocked over and broke the brass lamp, moved impossibly fast in the dark and bolted himself into @[[radio-room|the radio room]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "radio-room"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "From the radio room came the sound of the window being wrenched out and smashed; the storm is now blowing in. [[sam-okoye|Okoye]] left through the window into the storm.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "@[[main-hut|The mess]]: [[kit|Kit]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]], [[marit-engel|Engel]]. Engel pressed a hand to the chest of her parka.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[sam-okoye|Okoye]] is not human: his breath cannot fog cold steel.",
+   "belief": true,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1817,6 +1905,12 @@
    "turn": 21,
    "time": "09:24",
    "elapsed": 1.0,
+   "unit": "min"
+  },
+  {
+   "turn": 22,
+   "time": "09:26",
+   "elapsed": 2.0,
    "unit": "min"
   }
  ],
@@ -2020,11 +2114,20 @@
   {
    "turn": 22,
    "moves": {
-    "kit": "# Move: tom, Turn 022\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 022\n\nLean back against the trench door so that it shuts. Wait for Sam's next move\n"
+   },
+   "narrations": {
+    "kit": "# Turn 022: Clean Steel\n\nYou lean back. The trench door meets your shoulders and clicks shut, and the cold at your neck is cut off.\n\nOkoye looks at the closed door behind you, then at you. Then he shrugs, lifts the milk pan to his mouth and breathes on it, a long, theatrical *haaah*, the way you'd fog a window for a child.\n\nThe steel stays bright. There's no bloom, no grey at all. The lamp sits in it, clean and sharp.\n\n\"See?\" He turns it to show the room, grinning. \"*Clean.* Told you that lid was greasy, man. Holt's lid. Fat on it.\"\n\nNobody speaks. The stove ticks.\n\n\"Again,\" Engel says. She hasn't raised her voice. \"Slowly. Hold it closer.\"\n\nOkoye looks at her. He doesn't lift the pan again.\n\nVance comes off the north door, one slow step and then another, his big hands opening at his sides. \"Sam,\" he says, almost gently, \"what the hell are you?\"\n\nOkoye throws the pan.\n\nIt isn't aimed at anyone. It hits the brass lamp on the table, and the lamp goes over and the bulb pops in a blue flash. Half the mess drops into shadow. In the dark, something moves fast, much faster than Sam Okoye ever moved at softball. A chair goes over. The radio room door slams, and the bolt shoots home on the far side.\n\n\"Sam!\" Holt shouts. Vance hits the door with his shoulder, and it holds.\n\nFrom inside the radio room comes the shriek of a window frame wrenched out of ice, then the crash of glass. Then the storm comes in, a roar that rattles the door in its frame, and a breath of snow curls out under the gap and across your boots.\n\nThen the wind is all you can hear.\n\nVance turns from the door, breathing hard, his eyes white. Engel is on her feet, one hand pressed flat to the chest of her parka.\n"
+   }
+  },
+  {
+   "turn": 23,
+   "moves": {
+    "kit": "# Move: tom, Turn 023\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "3effb3084a36",
- "generated": "2026-12-12T10:23:34"
+ "version": "da2011dd13aa",
+ "generated": "2026-12-12T10:34:57"
 }
