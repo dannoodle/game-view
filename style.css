@@ -123,6 +123,13 @@ body.view-stats #stats-panel { display:flex; }
 .fx-scramble { position:relative; color:transparent; }
 .fx-scramble .noise { position:absolute; left:0; top:0; right:0; overflow:hidden; white-space:nowrap; color:var(--muted); }
 .fx-scramble.live .noise { color:var(--accent); }
+/* Decode: a word is hidden until its turn, then shows with some letters wrong (accent), which flick through substitutes
+   and lock in (app.js). A wrong letter keeps the real one's width: the real letter is transparent, the substitute
+   centred over it. */
+.fx-decode { color:transparent; }
+.fx-decode.live { color:inherit; }
+.fx-decode i { position:relative; font-style:inherit; color:transparent; }
+.fx-decode i b { position:absolute; left:50%; top:0; line-height:normal; transform:translateX(-50%); font-weight:inherit; color:var(--accent); }
 /* Pixel: the word resolves through a mask of square cells filling in at random, with a slight drop (frames: app.js). */
 .fx-pixel { display:inline-block; -webkit-mask-size:var(--pix-tile) var(--pix-tile); mask-size:var(--pix-tile) var(--pix-tile); -webkit-mask-position:var(--mp, 0 0); mask-position:var(--mp, 0 0);
   -webkit-mask-repeat:repeat; mask-repeat:repeat; animation:pixel-in var(--pix-ms) linear var(--d) both; }

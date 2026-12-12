@@ -528,6 +528,29 @@ document.documentElement.style.setProperty('--pix-ms', PIX_DUST_MS + PIX_RESOLVE
   const st = document.createElement('style'); st.textContent = css + ' }'; document.head.append(st);
 })();
 const NOISE = '▓▒░█#%&@$*?/<>';
+// Decode: a word appears at its turn with about DEC_SUB of its letters wrong (same case: a capital stays a capital;
+// digits for digits; punctuation never). Each wrong letter flicks through DEC_FLICKS random substitutes, DEC_MS apart,
+// and then locks to the right letter; letters settle independently. Wrong letters show in the accent colour.
+const DEC_SUB = 0.5, DEC_FLICKS = [2, 7], DEC_MS = [90, 170];
+const DEC_SETS = { lower: 'abcdefghijklmnopqrstuvwxyz', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', digit: '0123456789' };
+const rnd = (a, b) => a + Math.random() * (b - a);
+function decodePlan(text, d) {
+  // per letter: [{at, ch}], the substitutes in order and then the real letter; a letter with no steps is right from the start
+  const chars = [...text].map(ch => {
+    const set = /\p{Ll}/u.test(ch) ? DEC_SETS.lower : /\p{Lu}/u.test(ch) ? DEC_SETS.upper : /\d/.test(ch) ? DEC_SETS.digit : null;
+    if (!set || Math.random() >= DEC_SUB) return { ch, steps: [] };
+    const steps = [], n = Math.round(rnd(DEC_FLICKS[0], DEC_FLICKS[1]));
+    let at = d, prev = ch;
+    for (let i = 0; i < n; i++) {
+      let c; do { c = set[Math.random() * set.length | 0]; } while (c === prev || c === ch);
+      steps.push({ at, ch: c }); prev = c; at += rnd(DEC_MS[0], DEC_MS[1]);
+    }
+    steps.push({ at, ch, real: true });
+    return { ch, steps };
+  });
+  const end = Math.max(d, ...chars.flatMap(c => c.steps.map(s => s.at)));
+  return { chars, end };
+}
 const revealBtn = document.getElementById('reveal');
 const fxPick = document.getElementById('reveal-fx');
 fxPick.value = store('fx') || 'redact';
@@ -537,7 +560,7 @@ const noise = n => Array.from({ length: n }, () => NOISE[Math.random() * NOISE.l
 function stopReveal() {
   revealTimers.forEach(clearTimeout); revealTimers = [];
   cancelAnimationFrame(revealFrame);
-  storyEl.querySelectorAll('.w').forEach(w => { w.classList.add('done'); w.querySelector('.noise')?.remove(); });
+  storyEl.querySelectorAll('.w').forEach(w => { w.classList.add('done'); w.querySelector('.noise')?.remove(); if (w.dataset.t) w.textContent = w.dataset.t; });
   storyEl.classList.remove('revealing');
 }
 // Every press starts the effect again from the first word: the story is re-rendered first, so the words are plain
@@ -568,6 +591,7 @@ function reveal() {
           w.style.setProperty('--d', t - PIX_DUST_MS + 'ms');
           w.style.setProperty('--mp', `${(Math.random() * PIX | 0) * PIX_TILE / PIX}em ${(Math.random() * PIX | 0) * PIX_TILE / PIX}em`);
         }
+        if (fx === 'decode') { w.dataset.t = part; words.push({ w, text: part, d: t, ...decodePlan(part, t), shown: '' }); }
         if (fx === 'scramble') {
           const nz = document.createElement('span');
           nz.className = 'noise'; nz.setAttribute('aria-hidden', 'true'); nz.textContent = noise(part.length);
@@ -580,7 +604,34 @@ function reveal() {
     t += BLOCK_MS;
   }
   storyEl.classList.add('revealing');
-  revealTimers.push(setTimeout(stopReveal, t + 800));
+  const last = fx === 'decode' ? Math.max(t, ...words.map(x => x.end)) : t;   // decode letters settle after their word's turn
+  revealTimers.push(setTimeout(stopReveal, last + 800));
+  if (fx === 'decode') {
+    // Each frame redraws only the words that have started and not finished, and only when one of its letters changes.
+    // A wrong letter is drawn as <i>real<b>sub</b></i>: the real letter, transparent, keeps its width and the
+    // substitute sits centred over it, so the line never shifts. A finished word gets its plain text back.
+    const t0 = performance.now();
+    let next = 0;
+    const tick = now => {
+      const el = now - t0;
+      for (let i = next; i < words.length && words[i].d <= el; i++) {
+        const x = words[i];
+        if (x.gone) continue;
+        if (el >= x.end) { x.w.textContent = x.text; x.w.classList.add('done'); x.gone = true; continue; }
+        x.w.classList.add('live');
+        let html = '';
+        for (const c of x.chars) {
+          let cur = null;
+          for (const st of c.steps) if (st.at <= el) cur = st; else break;
+          html += !c.steps.length || cur?.real ? esc(c.ch) : `<i>${esc(c.ch)}<b aria-hidden="true">${esc((cur || c.steps[0]).ch)}</b></i>`;
+        }
+        if (html !== x.shown) { x.w.innerHTML = html; x.shown = html; }
+      }
+      while (next < words.length && words[next].gone) next++;
+      if (next < words.length) revealFrame = requestAnimationFrame(tick);
+    };
+    revealFrame = requestAnimationFrame(tick);
+  }
   if (fx === 'scramble') {
     // Words before their start show still noise; during their window the letters lock in left to right
     // while the rest keeps flickering; then the noise is removed. Only words in their window are touched.

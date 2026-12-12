@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
 <title>Game Viewer</title>
-<link rel="stylesheet" href="../../style.css?v=4f4675099f">
+<link rel="stylesheet" href="../../style.css?v=87940e0089">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 <script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
 </head>
@@ -47,6 +47,7 @@
           <option value="scramble">Scramble</option>
           <option value="blur">Blur</option>
           <option value="pixel">Pixel</option>
+          <option value="decode">Decode</option>
         </select>
       </div>
       <div class="font-ctl" role="group" aria-label="Text size">
@@ -67,6 +68,6 @@
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <script>window.VIEWER_PUBLISHED = {"game": "ice_core_tom_g1", "player": "kit", "root": "../../"};</script>
-<script src="../../app.js?v=f5a2b1a7f3"></script>
+<script src="../../app.js?v=18debd814b"></script>
 </body>
 </html>
