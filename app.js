@@ -903,6 +903,25 @@ function chartTime(S, A) {
   return figure('In-game time each turn', `${S.unit === 'min' ? 'Minutes' : S.unit[0].toUpperCase() + S.unit.slice(1) + 's'} on the clock per turn. ${fmtMin(total, S.unit)} in all.`, svg, A.W, H);
 }
 
+// Running total of the clock: a 2px line through each turn's cumulative time, the latest point marked and labelled.
+// Minutes switch to hours on the axis once the total passes two hours.
+function chartTimeTotal(S, A) {
+  let sum = 0;
+  const pts = S.rows.map((r, i) => r.clock?.elapsed != null ? { i, r, v: (sum += r.clock.elapsed) } : null).filter(Boolean);
+  if (pts.length < 2) return '';
+  const hours = S.unit === 'min' && sum >= 120, k = hours ? 1 / 60 : 1;
+  const H = 150, T0 = 14, B = 22, y0 = H - B;
+  const ticks = niceTicks(Math.max(1, sum * k)), y = v => y0 - v * k / ticks[ticks.length - 1] * (y0 - T0);
+  let svg = yGrid(A, ticks, v => y0 - v / ticks[ticks.length - 1] * (y0 - T0), v => hours ? `${fmtN(v)} h` : fmtN(v));
+  svg += `<path d="${pts.map((p, j) => `${j ? 'L' : 'M'}${A.x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach(p => { svg += hitCol(A, p.i, T0, y0, `${turnName(p.r.turn)}: ${fmtMin(p.v, S.unit)} so far, clock then ${p.r.clock.time}`, p.r.turn); });
+  const last = pts[pts.length - 1];
+  svg += `<circle cx="${A.x(last.i)}" cy="${y(last.v)}" r="4" fill="var(--s1)" class="dot" data-turn="${last.r.turn}" data-tip="${esc(`${turnName(last.r.turn)}: ${fmtMin(last.v, S.unit)} so far`)}"/>`
+    + `<text x="${A.x(last.i) - 8}" y="${y(last.v) - 2}" class="axis lbl" text-anchor="end">${fmtMin(last.v, S.unit)}</text>`;
+  svg += A.labels(H - 6);
+  return figure('In-game time so far', 'The clock\'s running total at the end of each turn. A steep stretch is where time flew.', svg, A.W, H);
+}
+
 function chartWords(S, A) {
   const one = (key, label, color) => {
     const H = 110, T0 = 8, B = 4, y0 = H - B;
@@ -964,8 +983,10 @@ function tiles(S) {
 }
 
 function statsTable(S) {
-  const head = ['Turn', 'Clock', 'Time', 'New lines', 'Your words', 'Narration words', 'People named'];
+  const head = ['Turn', 'Clock', 'Time', 'So far', 'New lines', 'Your words', 'Narration words', 'People named'];
+  let sum = 0;
   const body = S.rows.map((r, i) => [turnName(r.turn), r.clock?.time || '', r.clock?.elapsed != null ? fmtMin(r.clock.elapsed, S.unit) : '',
+    r.clock?.elapsed != null ? fmtMin(sum += r.clock.elapsed, S.unit) : '',
     r.facts + r.beliefs + r.thoughts, fmtN(r.moveWords), fmtN(r.narrWords),
     S.people.filter(p => p.counts[i]).map(p => `${p.name.split(' ').slice(-1)[0]} ${p.counts[i]}`).join(', ')]);
   return `<details class="stat-table"><summary class="muted">Table</summary><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>`
@@ -1025,7 +1046,7 @@ function renderStats(force) {
   const A = axis(S.T);
   const who = data.players.length > 1 || data.view === 'gm' ? ` for ${esc(nameOf(pid))}` : '';
   statsEl.innerHTML = `<p class="muted small stats-note">Only what you have seen${who}: your moves, the narration, your ledger and the clock. Hover for numbers; click a turn to read it.</p>`
-    + tiles(S) + chartLearned(S, A) + chartFinds(S, A) + chartPeople(S, A) + chartTime(S, A) + chartWords(S, A) + chartStyle(S, A)
+    + tiles(S) + chartLearned(S, A) + chartFinds(S, A) + chartPeople(S, A) + chartTime(S, A) + chartTimeTotal(S, A) + chartWords(S, A) + chartStyle(S, A)
     + wordCloud(S) + statsTable(S);
 }
 
