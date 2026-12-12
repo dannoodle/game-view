@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
 <title>Game Viewer</title>
-<link rel="stylesheet" href="../../style.css?v=87940e0089">
+<link rel="stylesheet" href="../../style.css?v=1a843d8e23">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 <script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
 </head>
@@ -26,6 +26,7 @@
   <label><input type="checkbox" id="items"> Items</label>
   <label title="Show the ledger facts in the detail panel"><input type="checkbox" id="facts"> Facts</label>
   <label id="gm-wrap"><input type="checkbox" id="gm"> GM view</label>
+  <a id="explore" hidden target="_blank" title="World Explorer: every game file as a window (GM, desktop)">Explorer ↗</a>
   </div>
 </header>
 <main>
@@ -68,6 +69,6 @@
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <script>window.VIEWER_PUBLISHED = {"game": "ice_core_tom_g1", "player": "kit", "root": "../../"};</script>
-<script src="../../app.js?v=0f71ff7a31"></script>
+<script src="../../app.js?v=9f2dee6a57"></script>
 </body>
 </html>

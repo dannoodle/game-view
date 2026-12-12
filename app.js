@@ -114,6 +114,8 @@ function render() {
   const gm = data.view === 'gm';
   const k = knowledge();
   document.body.classList.toggle('gm', gm);
+  const ex = document.getElementById('explore');   // GM World Explorer (explorer.html); never on a player or published page
+  if (ex) { ex.hidden = !gm || PLAYER_ONLY; ex.href = `explorer.html?game=${encodeURIComponent(GAME)}`; }
   document.getElementById('title').textContent = data.title;
   const who = data.players.length > 1 ? ` · as ${nameOf(pid)}` : '';
   document.getElementById('meta').textContent =

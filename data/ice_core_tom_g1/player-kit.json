@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 22,
- "time": "09:26",
+ "turn": 23,
+ "time": "09:29",
  "players": [
   {
    "id": "kit",
@@ -102,6 +102,11 @@
    "name": "Station logbook"
   },
   {
+   "id": "crystals",
+   "type": "item",
+   "name": "Backup set crystals"
+  },
+  {
    "id": "field-notebook",
    "type": "item",
    "name": "Engel's field notebook"
@@ -181,6 +186,7 @@
     "aki-lindqvist",
     "backup-set",
     "cold-lab",
+    "crystals",
     "engel-office",
     "field-notebook",
     "flare-gun",
@@ -212,7 +218,9 @@
     "sled": "generator-shed",
     "flare-gun": "generator-shed",
     "snowcat-batteries": "generator-shed",
-    "engel-office": "main-hut"
+    "engel-office": "main-hut",
+    "crystals": "main-hut",
+    "backup-set": "main-hut"
    },
    "visited": [
     "cold-lab",
@@ -222,7 +230,7 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 22,
+    "marit-engel": 23,
     "aki-lindqvist": 1,
     "kit": 22,
     "rasmus-holt": 22,
@@ -1778,6 +1786,51 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 23,
+   "text": "[[rasmus-holt|Holt]] and [[marit-engel|Engel]] each breathed on the cold steel lid; both fogged it. [[kit|Kit]], [[teddy-vance|Vance]], Holt and Engel are all human.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel",
+    "kit",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "[[marit-engel|Engel]] took a small tin box from inside her parka: the four [[crystals|crystals]] from the [[backup-set|Tern One set]]. She admitted she took them on 11 Feb so nobody could talk about the core on an open channel before she had written it up, apologised, and pushed the box toward Kit on the table @[[main-hut|in the mess]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals",
+    "backup-set",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "The storm is blowing in through the smashed radio room window behind the bolted door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1911,6 +1964,12 @@
    "turn": 22,
    "time": "09:26",
    "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 23,
+   "time": "09:29",
+   "elapsed": 3.0,
    "unit": "min"
   }
  ],
@@ -2123,11 +2182,20 @@
   {
    "turn": 23,
    "moves": {
-    "kit": "# Move: tom, Turn 023\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 023\n\nSay \"leave it. We'll deal with whatever that is in a moment. A good scientist always finishes their test. Two more people, It will take less than a minute. Once we know we are all us, then we need to have a frank and open chat and begin to work together as a team\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 023: All of Us\n\n\"Leave it,\" you say, and Vance takes his shoulder off the radio room door. \"We'll deal with whatever that is in a moment. A good scientist always finishes the test. Two more people. Less than a minute.\"\n\nYou pick the stockpot lid up off the floor, where it fell when the chair went over, and wipe it on your thigh. The cold under the door has already put a skin of frost back on the rim.\n\nHolt takes it first. His hands aren't quite steady. He holds the lid close and breathes the way he'd blow on soup, and the fog spreads soft and grey across it. He watches it fade, then lets out a laugh that's half a cough. \"Ja. Still me, then.\"\n\nEngel takes it from him. She looks at it for a moment as if it might bite. Then she breathes on it, slow and deliberate, and it fogs white, a clean bloom right to the rim. She watches until it's gone completely before she hands it back.\n\n\"Four,\" she says. \"Four of us.\"\n\nFor a moment nobody moves. The storm screams through the radio room behind its bolted door, and snow is still feathering in underneath. Somewhere out in that, Sam's chair is empty.\n\nThen Engel unzips her parka halfway, reaches inside and takes out a small dented tin box. It used to hold throat lozenges; the label is half worn off. She sets it on the table in the lamplight from the galley and opens the lid. Inside, in cotton wool, sit four quartz crystals in their little black holders.\n\n\"Frankly, then,\" she says. Her voice is steady and her face isn't. \"These are from the Tern One set. I took them on the eleventh so that nobody could talk about the core on an open channel before I'd written it up.\" She pushes the box an inch toward you across the table. \"I'm sorry for that. Sam knew that set was out there. He checked it every month.\"\n\nVance stares at the box. Holt shuts his eyes.\n\nOutside, the wind changes pitch, rising.\n"
+   }
+  },
+  {
+   "turn": 24,
+   "moves": {
+    "kit": "# Move: tom, Turn 024\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "da2011dd13aa",
- "generated": "2026-12-12T10:34:57"
+ "version": "ce8193c57066",
+ "generated": "2026-12-12T14:54:26"
 }
