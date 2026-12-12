@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 25,
- "time": "09:40",
+ "turn": 26,
+ "time": "09:48",
  "players": [
   {
    "id": "kit",
@@ -1964,6 +1964,61 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 26,
+   "text": "[[marit-engel|Engel]] showed the tin again: four radio [[crystals|crystals]] for the [[backup-set|Tern One set]], not core samples; without them the set can't reach any useful channel. She opened her parka to show she carries nothing else. The rest of the core is ordinary ice in the cold lab racks; the only other samples are her Polaroids and Vance's jar.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals",
+    "backup-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "Watched from the bunk room doorway, [[teddy-vance|Vance]] took his [[core-jar|sample jar]] from under his bunk against the frosted outer wall, wrapped in a sock: a thumb-sized splinter like tar in frost.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "core-jar"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "[[teddy-vance|Vance]] threw the jar, sock and all, into the galley stove. The glass cracked; something hissed high and thin, the flame flared blue-green, and there was a smell of hot copper and something sweet. Then only fire.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "[[rasmus-holt|Holt]] objected that waiting until the storm is nearly over leaves no time before the plane, and that burning the hut means losing shelter at thirty-five below.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2115,6 +2170,12 @@
    "turn": 25,
    "time": "09:40",
    "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 26,
+   "time": "09:48",
+   "elapsed": 8.0,
    "unit": "min"
   }
  ],
@@ -2354,11 +2415,20 @@
   {
    "turn": 26,
    "moves": {
-    "kit": "# Move: tom, Turn 026\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 026\n\nSay \"here is what I'm thinking. We start with what is closest and work our way outwards. Dr, what is in your tin? Is it from the core? Are there any other samples we don't know about? I'm noticing your hand on your parka. Anything you have goes in the fire. Vance, head to your bunk, take a light source with you. We will keep a chain and line of sight with you at all times. We don't want any ambushes. Then we head to the generator shed together, collect the blow lamp, paraffin, diesel. We wait until the storm is nearly finished. use the fuel to torch the cold room first then the whole building. Give these Things nowhere to hide. Together we head to Tern one taking the rope with us, roping up if we have to, then we deal with whatever is waiting for us there.\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 026: Into the Stove\n\nEngel looks at you as if you've misread a gauge.\n\n\"The tin?\" She tips the box toward the light. Four quartz wafers sit in their black holders, each stamped with a frequency. \"These are crystals, Moran. Radio crystals. For the Tern One set. Without them that set can't speak on any channel that matters.\" She closes the lid. \"Burn these and nobody calls anybody, ever.\" She unzips her parka the rest of the way and holds it open: a wool shirt, a pencil in the breast pocket, nothing else. \"The rest of the core is in the racks. Ice. Ordinary ice, I'd have said, a day ago. There are no other samples. Except the Polaroids, and Teddy's.\"\n\nVance has already got the head torch off the locker door. \"Watch me, then.\"\n\nYou stand in the bunk room doorway with Holt behind you while Vance goes in. His beam swings over the bunks, the clothes lines, Aki's folded blanket. He gets down on his knees by his own bunk, against the outside wall where the frost grows up the plywood, and reaches underneath. He comes out holding a rolled grey sock.\n\nThe sample jar is inside it, the glass furred white. In the middle of the frost lies something like a splinter of tar, no longer than a thumb.\n\nVance doesn't wait for anyone. He walks straight past you, opens the stove door with the poker, and throws the whole thing in, sock and all.\n\nThe wool catches first. Then the glass cracks with a sound like a knuckle. Something in the fire hisses, high and thin, for longer than wet wood would, and the flame goes briefly blue-green. A smell comes out round the stove door: hot copper, and something sweet underneath.\n\nThen it's only the fire.\n\nVance shuts the door and stands there, breathing hard.\n\nHolt hasn't moved from behind you. \"Kit,\" he says quietly. \"You said wait till the storm's nearly done. It finishes at noon. The plane's down forty minutes after.\" He nods at the broken window. \"And you want to burn the hut we're standing in, at thirty-five below.\"\n"
+   }
+  },
+  {
+   "turn": 27,
+   "moves": {
+    "kit": "# Move: tom, Turn 027\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "8320eee72eb9",
- "generated": "2026-12-12T15:33:21"
+ "version": "8e5ec16807eb",
+ "generated": "2026-12-12T19:42:41"
 }
