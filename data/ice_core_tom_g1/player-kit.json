@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 20,
- "time": "09:23",
+ "turn": 21,
+ "time": "09:24",
  "players": [
   {
    "id": "kit",
@@ -222,12 +222,12 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 19,
+    "marit-engel": 21,
     "aki-lindqvist": 1,
-    "kit": 19,
-    "rasmus-holt": 19,
-    "teddy-vance": 19,
-    "sam-okoye": 19
+    "kit": 21,
+    "rasmus-holt": 21,
+    "teddy-vance": 21,
+    "sam-okoye": 21
    },
    "present": []
   }
@@ -1615,6 +1615,81 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 21,
+   "text": "[[kit|Kit]] stood between [[sam-okoye|Okoye]] and the cold lab trench door and told him calmly, \"I've got it.\"",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "At Kit's nod [[teddy-vance|Vance]] took the north door, and [[rasmus-holt|Holt]] moved between the stove and the generator trench door. [[marit-engel|Engel]] stayed seated at the table.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "For a second [[sam-okoye|Okoye]]'s face went utterly still, then the grin came back. He took a small steel milk pan from the hooks and joked about the crew guarding the doors.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "[[marit-engel|Engel]] told Okoye it is his turn to take the test.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "@[[main-hut|The mess]]: [[kit|Kit]], [[sam-okoye|Okoye]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]], [[marit-engel|Engel]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -1736,6 +1811,12 @@
    "turn": 20,
    "time": "09:23",
    "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 21,
+   "time": "09:24",
+   "elapsed": 1.0,
    "unit": "min"
   }
  ],
@@ -1930,11 +2011,20 @@
   {
    "turn": 21,
    "moves": {
-    "kit": "# Move: tom, Turn 021\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 021\n\nMove calmly towards Sam blocking the gap between him and the trench door. Nod to the others to be ready to act. Say calmly to Sam \"it's alright buddy, I've got it\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 021: The Gap\n\nYou don't hurry. You walk round the end of the table with the lid in your hand, three easy steps, and the third puts you in the gap between Okoye and the trench door. Cold breathes out of the black gap behind you, onto the back of your neck.\n\nYou give the others a small nod over his shoulder.\n\nVance reads it at once. He goes back to the north door, not quickly, and leans on it with his arms folded, as he did before. Holt sets down the coffee pot and moves round the galley end, putting himself between the stove and the generator trench door, without a word. Engel stays seated, but her hands have gone flat on the table.\n\n\"It's alright, buddy,\" you say. \"I've got it.\"\n\nOkoye stops. He's close enough to touch. You can see the stubble on his jaw, the frayed cord of his hood, the little scar through his left eyebrow from the softball game last summer. Everything is exactly where it should be.\n\nFor a second, nothing in his face moves at all. It doesn't blink, and it doesn't smile. It goes still the way a photograph is still.\n\nThen the grin comes back, all at once.\n\n\"Sure, man. Sure.\" He lifts one of Holt's pans off its hook anyway, a little milk pan, and turns it over in his hands, admiring it. \"You got it.\" He looks round the room at the three of them standing at three doors, and laughs softly. \"Wow. Okay. Look at this. Like a wedding.\"\n\n\"Sam,\" Engel says from the table. Her voice is very steady now. \"Your turn.\"\n\nOkoye looks down at the milk pan in his hands. The steel is cold and bright, with the lamp in it.\n"
+   }
+  },
+  {
+   "turn": 22,
+   "moves": {
+    "kit": "# Move: tom, Turn 022\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "d414b8d78da3",
- "generated": "2026-12-12T09:23:02"
+ "version": "3effb3084a36",
+ "generated": "2026-12-12T10:23:34"
 }
