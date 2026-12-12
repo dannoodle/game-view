@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 24,
- "time": "09:35",
+ "turn": 25,
+ "time": "09:40",
  "players": [
   {
    "id": "kit",
@@ -1906,6 +1906,64 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[kit|Kit]] proposed gathering weapons, trapping and burning the thing, moving everywhere together, and neutralising the threats (the core, [[sam-okoye|Okoye]], [[teddy-vance|Vance]]'s shard, maybe [[aki-lindqvist|Aki]]) before fixing the radio.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "teddy-vance",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[teddy-vance|Vance]] backed fire: the [[flare-gun|flare gun]], Kit's blowlamp, paraffin and diesel. He wants his [[core-jar|jar]] burned in the stove first.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "flare-gun",
+    "core-jar"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[rasmus-holt|Holt]] reminded Kit that Okoye was in a hurry this morning to go out alone to the old set at [[tern-one|Tern One]], and has now gone out of a north window with no rope.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[marit-engel|Engel]] warned that the Twin Otter lands about 40 minutes after the storm breaks at noon; if the thing is still loose when the plane lands, burning anything else won't matter. She asked which comes first.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2051,6 +2109,12 @@
    "turn": 24,
    "time": "09:35",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 25,
+   "time": "09:40",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -2281,11 +2345,20 @@
   {
    "turn": 25,
    "moves": {
-    "kit": "# Move: tom, Turn 025\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 025\n\nSay \"okay. I say we gather what weapons we have. This Thing didn't seem to like being by fire, maybe we find a way to trap it and burn it. We all go everywhere together. Holt is right, it takes people over, we can't afford to have another saboteur in our midst. There are perhaps 4 possible sources of danger, the core, Sam, the shard that Vance had and maybe Aki, there might be more. We work systematically to find and neutralise the threat. Only then can we look at fixing the radio, the mast and calling for help. If we're to get through this we do it all together.\nI am open to hear alternatives. The floor is yours\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 025: The Floor\n\nVance is nodding before you've finished, his big hands closing and opening.\n\n\"Fire. Yeah.\" He jerks his head at your thigh pocket. \"You've got the flare gun. There's your blowlamp in the shed, and the paraffin. Diesel, all we want. I'll carry the can.\" He looks at the bunk room door. \"And my jar goes in the stove. First thing. I'm not sleeping another night next to it.\"\n\nHolt has his arms folded, looking at the radio room door. Snow is still ghosting in under it.\n\n\"Together, ja,\" he says slowly. \"Always together now. But Kit.\" He turns. \"This morning Sam was in a great hurry to go out to that old set. Alone. Before it was light. You stopped him.\" He lets that sit. \"And now he's gone out of a north window, in a storm, with no rope to hold.\"\n\nEngel has been very quiet. Now she puts the empty mug down and lays her hand flat beside the tin box.\n\n\"There's one thing in your list you haven't counted, Moran.\" Her voice is clipped again, the lecture-room voice. \"The plane. At noon this storm breaks. Forty minutes after that a Twin Otter lands on our skiway. It has a pilot and a co-pilot, and an open door, and it goes to Sondrestrom, and from Sondrestrom to anywhere in the world.\" She taps the box once. \"We can hunt it through every hut on this station. If it's still out there at twenty to one, and that plane lands, then it doesn't matter what we've burned.\"\n\nShe looks at the clock. Holt looks at the clock. Vance looks at you.\n\n\"So,\" Engel says. \"Which first?\"\n\nOut beyond the broken window the wind drops for a moment, as if listening, then comes back harder.\n"
+   }
+  },
+  {
+   "turn": 26,
+   "moves": {
+    "kit": "# Move: tom, Turn 026\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "eddc1399b85e",
- "generated": "2026-12-12T15:13:28"
+ "version": "8320eee72eb9",
+ "generated": "2026-12-12T15:33:21"
 }
