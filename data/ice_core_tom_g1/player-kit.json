@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 29,
- "time": "10:08",
+ "turn": 30,
+ "time": "10:24",
  "players": [
   {
    "id": "kit",
@@ -247,8 +247,8 @@
    ],
    "last_seen": {
     "marit-engel": 29,
-    "aki-lindqvist": 1,
-    "kit": 29,
+    "aki-lindqvist": 30,
+    "kit": 30,
     "rasmus-holt": 29,
     "teddy-vance": 29,
     "sam-okoye": 21
@@ -2211,6 +2211,62 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[kit|Kit]] doused @[[cold-lab|the cold lab]] in diesel (bench, split core, [[lab-notebook|Aki's notebook]], racks, and [[aki-lindqvist|Aki]]'s remains) and lit it with the blowlamp. After a slow start the fire took.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "cold-lab",
+    "lab-notebook",
+    "aki-lindqvist"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "When the fire reached Aki's remains, something under the char shifted and hissed high and thin until the flame flared blue-green; then it stopped.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[kit|Kit]], [[teddy-vance|Vance]], [[marit-engel|Engel]] and [[rasmus-holt|Holt]] backed out into the cold lab trench; Vance shut the door. The lab is burning; smoke leaks into the trench and the snow roof drips.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "marit-engel",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "The wind outside is dropping.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2386,6 +2442,12 @@
    "turn": 29,
    "time": "10:08",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 30,
+   "time": "10:24",
+   "elapsed": 16.0,
    "unit": "min"
   }
  ],
@@ -2661,11 +2723,20 @@
   {
    "turn": 30,
    "moves": {
-    "kit": "# Move: tom, Turn 030\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 030\n\nDouse the place in fuel and set it alight\n"
+   },
+   "narrations": {
+    "kit": "# Turn 030: Burn\n\nYou unscrew the cap. The diesel comes out thick and slow in the cold, glugging, and its smell fills the lab. You walk it along the bench, over the split core and Aki's notebook, then down the first rack. Then you make yourself go to the second rack and empty what's left of the can over what's behind it. You don't look longer than you have to. Last, you trail a wet line back toward the door.\n\nNobody behind you speaks.\n\nYou drop the empty can, crouch by the trail and work the blowlamp's pump. You strike a match. The lamp coughs, then roars into a blue tongue of flame, and you put it to the diesel.\n\nAt first nothing happens, the way you knew it would. Diesel at thirty below doesn't want to burn. It smokes and spits and blackens. You hold the flame on it, counting, your hands aching, until a small yellow flame stands up on its own and starts to walk.\n\nIt runs up the trail onto the bench. The notebook's pages curl and go. The split core blackens, and the edges of the split shrink back on themselves.\n\nThen it reaches the second rack.\n\nThe frost there goes to steam all at once with a sound like a breath drawn in. In the steam something moves. It isn't much, a shifting under the char, a slow flex where there shouldn't be any joint, and then a high thin hiss, longer than the jar's, rising until it's almost a whistle. Holt says something in Danish behind you. The flames go blue-green for a moment, then yellow again, and the hiss stops.\n\n\"Out,\" Vance says. \"Kit, *out*.\"\n\nBlack smoke is rolling along the ceiling toward the door. Above it the snow roof has begun to drip. You back out of the lab, and Vance hauls the door shut behind you and jams it with his boot. Smoke leaks round the frame. Through the plywood you can hear the fire roaring now, taking the racks.\n\nYour watch says 10:24. Your hands smell of diesel and they won't stop shaking.\n\n\"That's the core,\" Engel says. Her voice is hoarse. \"That's... that's Aki.\"\n\nHolt has his gloved hand over his mouth. Over the fire's roar, from somewhere far beyond it, you can hear that the wind outside has changed again. It's lower now.\n"
+   }
+  },
+  {
+   "turn": 31,
+   "moves": {
+    "kit": "# Move: tom, Turn 031\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "2c5f7b3bacd3",
- "generated": "2026-12-13T10:07:02"
+ "version": "e16544fe512c",
+ "generated": "2026-12-13T10:12:04"
 }
