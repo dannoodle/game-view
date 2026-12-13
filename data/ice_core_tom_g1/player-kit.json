@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 33,
- "time": "11:07",
+ "turn": 34,
+ "time": "11:13",
  "players": [
   {
    "id": "kit",
@@ -242,11 +242,11 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "main-hut",
+    "marit-engel": "rope-end",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
-    "rasmus-holt": "main-hut",
-    "teddy-vance": "main-hut",
+    "kit": "rope-end",
+    "rasmus-holt": "rope-end",
+    "teddy-vance": "rope-end",
     "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
@@ -270,14 +270,18 @@
     "rope-end"
    ],
    "last_seen": {
-    "marit-engel": 32,
+    "marit-engel": 34,
     "aki-lindqvist": 30,
-    "kit": 33,
-    "rasmus-holt": 32,
-    "teddy-vance": 32,
+    "kit": 34,
+    "rasmus-holt": 34,
+    "teddy-vance": 34,
     "sam-okoye": 21
    },
-   "present": []
+   "present": [
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ]
   }
  },
  "ledger": [
@@ -2606,6 +2610,64 @@
     "rope-end"
    ],
    "from": []
+  },
+  {
+   "turn": 34,
+   "text": "[[kit|Kit]] led [[teddy-vance|Vance]] (on the [[sled|sled]] harness), [[marit-engel|Engel]] and [[rasmus-holt|Holt]] north from @[[rope-end|Rope's End]] in a chain, hands on shoulders, toward the fifth flag.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "sled",
+    "marit-engel",
+    "rasmus-holt",
+    "rope-end"
+   ],
+   "at": [
+    "rope-end"
+   ],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "A sudden gust whited everything out; the chain stopped and waited. When it cleared, the flag was ten metres to the right: they had drifted off line.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "At the fifth flag stood a steel galley Thermos, upright in the snow, cup screwed on and seal unbroken, frozen solid. [[rasmus-holt|Holt]] said it is the one he filled for [[sam-okoye|Sam]] that morning: not one sip taken.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "The sixth flag shows fifty metres further north; past it something low and long rises out of the ice, toward [[tern-one|Tern One]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2805,6 +2867,12 @@
    "turn": 33,
    "time": "11:07",
    "elapsed": 16.0,
+   "unit": "min"
+  },
+  {
+   "turn": 34,
+   "time": "11:13",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -3116,11 +3184,20 @@
   {
    "turn": 34,
    "moves": {
-    "kit": "# Move: tom, Turn 034\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 034\n\nStack up, hands on shoulders, head North towards the next flag\n"
+   },
+   "narrations": {
+    "kit": "# Turn 034: The Fifth Flag\n\n\"Stack up. Hands on shoulders.\"\n\nVance's glove lands on your left shoulder and grips hard. He has the sled harness across his chest and the trace running back past Engel. Her hand finds Vance, and Holt's finds hers. Four of you, joined like a train, and nothing to hold on to but each other.\n\nYou let go of the rope's end. It's harder than you expected.\n\nYou walk toward the red scratch. The snow underfoot has been scoured to a hard crust that squeaks, and the sled runners hiss behind. Ten steps. Twenty. You keep your eyes on the flag and count.\n\nAt thirty the gust comes.\n\nIt comes from the left without warning, a white wall, and the flag is gone. Your own boots are gone. The wind shoves the whole chain sideways, and Vance's grip tightens until it hurts.\n\n\"Stop,\" you shout, or think you do. \"*Stop.*\"\n\nYou stand. Snow hisses past at the height of your face. You hear Engel breathing hard behind Vance and Holt saying something, the words torn away. You count to forty. Your cheeks burn, then go numb.\n\nThe gust drops as fast as it came. The white thins, and there's the flag. It's not ahead of you now. It's off to your right, a good ten metres. You'd have walked straight past it.\n\nYou correct and bring the chain round. Twenty more steps and you're at it: a bamboo pole, its red cloth shredded to strings, leaning out of the drift.\n\nSomething stands at its foot.\n\nIt's a steel Thermos, one of the galley's, set upright in the snow as if someone put it down carefully. Holt lets go of Engel and picks it up. He turns it over. The cup is still screwed on, the seal unbroken, and it's frozen solid. It's as heavy as a brick.\n\n\"That's the one I filled for him,\" Holt says. \"Seven o'clock. Not one sip.\"\n\nAhead, fifty metres off, the sixth flag shows faintly. Past it the white is starting to have a shape: something low and long, humped up out of the ice.\n\nYour watch says 11:13.\n"
+   }
+  },
+  {
+   "turn": 35,
+   "moves": {
+    "kit": "# Move: tom, Turn 035\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "3669763db14f",
- "generated": "2026-12-13T18:32:49"
+ "version": "c23ba322eb81",
+ "generated": "2026-12-13T18:45:14"
 }
