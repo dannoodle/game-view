@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 28,
- "time": "10:02",
+ "turn": 29,
+ "time": "10:08",
  "players": [
   {
    "id": "kit",
@@ -179,7 +179,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "generator-shed",
+   "location": "cold-lab",
    "inventory": [
     "Parka",
     "Gloves",
@@ -219,11 +219,11 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "generator-shed",
+    "marit-engel": "cold-lab",
     "aki-lindqvist": "cold-lab",
-    "kit": "generator-shed",
-    "rasmus-holt": "generator-shed",
-    "teddy-vance": "generator-shed",
+    "kit": "cold-lab",
+    "rasmus-holt": "cold-lab",
+    "teddy-vance": "cold-lab",
     "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
@@ -246,14 +246,15 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 28,
+    "marit-engel": 29,
     "aki-lindqvist": 1,
-    "kit": 28,
-    "rasmus-holt": 28,
-    "teddy-vance": 28,
+    "kit": 29,
+    "rasmus-holt": 29,
+    "teddy-vance": 29,
     "sam-okoye": 21
    },
    "present": [
+    "aki-lindqvist",
     "marit-engel",
     "rasmus-holt",
     "teddy-vance"
@@ -2153,6 +2154,63 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 29,
+   "text": "In the cold lab trench a work lamp has been smashed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "[[kit|Kit]] entered @[[cold-lab|the cold lab]] (unlocked) with a jerrycan of diesel and the blowlamp. [[teddy-vance|Vance]], [[marit-engel|Engel]] and [[rasmus-holt|Holt]] hold the door open and keep Kit in sight.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "cold-lab",
+    "teddy-vance",
+    "marit-engel",
+    "rasmus-holt"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "The split core lies empty on the bench; [[aki-lindqvist|Aki]]'s [[lab-notebook|lab notebook]] lies open beside it, its last line breaking off.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "aki-lindqvist",
+    "lab-notebook"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "Behind the second rack are [[aki-lindqvist|Aki]]'s remains: a boot at a wrong angle, the shape frosted over and partly not human.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2322,6 +2380,12 @@
    "turn": 28,
    "time": "10:02",
    "elapsed": 10.0,
+   "unit": "min"
+  },
+  {
+   "turn": 29,
+   "time": "10:08",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -2588,11 +2652,20 @@
   {
    "turn": 29,
    "moves": {
-    "kit": "# Move: tom, Turn 029\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 029\n\nSay \"I'll go. Keep the door open and keep line of sight\" and step  in with the diesel and blow lamp.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 029: The Cold Lab\n\n\"I'll go. Keep the door open and keep line of sight.\"\n\nBack through the shed trench, across the mess, past the stove still ticking over Vance's jar, and down the cold lab trench. Holt carries the head torch at the back. Halfway along, a work lamp hangs from its hook with the glass smashed out of it. The trench beyond it is darker than it should be.\n\nThe cold lab door is shut but not locked. You shoulder it open and step in with a jerrycan in one hand and the blowlamp in the other. Vance sets his boot against the door, and the three of them crowd the frame behind you, their lights over your shoulders.\n\nThe cold hits you like water. Your breath hangs in front of you and doesn't move. Two work lamps still burn on the ceiling, giving a hard white light. Racks of core tubes run back into the gloom, silver and furred with frost, a hundred thousand years of ice filed in rows.\n\nThe bench is under the nearest lamp. The core lies there in its cradle, split along its length like a seed pod, empty in the middle. The edges of the split curl outward. Next to it sits Aki's notebook, open, with a pencil in the gutter and the last line running off into nothing.\n\nYou don't have to look for the rest. Behind the second rack, where the light only half reaches, a boot sticks out at the wrong angle. Above it, against the tubes, frost has grown over something that is a shape you know, and then, further up, a shape you don't. You look at it for one second, and that's enough.\n\nBehind you Engel makes a small sound and stops it.\n\nNothing moves. There's no sound but the lamps buzzing and your own breath, loud in your ears.\n\nThe floor is plywood over packed snow. The racks are wood and aluminium. The diesel sloshes in the can against your leg.\n\n\"Kit,\" Vance says from the door, low. \"Whatever you're going to do. Do it.\"\n"
+   }
+  },
+  {
+   "turn": 30,
+   "moves": {
+    "kit": "# Move: tom, Turn 030\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "52c1d8eba1b9",
- "generated": "2026-12-12T22:32:12"
+ "version": "2c5f7b3bacd3",
+ "generated": "2026-12-13T10:07:02"
 }

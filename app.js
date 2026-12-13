@@ -67,12 +67,13 @@ let storyMode = params.get('story') || store('story') || 'full';
 function setView(v) {
   if (v === 'info' && !mobile.matches) v = 'map';
   view = v; store('view', v);
-  document.body.classList.remove('view-map', 'view-story', 'view-stats', 'view-info');
+  document.body.classList.remove('view-map', 'view-story', 'view-stats', 'view-debrief', 'view-info');
   document.body.classList.add('view-' + v);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   if (v === 'map' && cy) { cy.resize(); if (!fitted) { cy.fit(undefined, 50); fitted = true; } }
   if (v === 'story') renderStory(true);
   if (v === 'stats') renderStats(true);
+  if (v === 'debrief') renderDebrief(true);
 }
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 mobile.addEventListener('change', () => setView(view === 'info' ? 'map' : view));
@@ -144,6 +145,10 @@ function render() {
   showPaths(gm);
   renderStory();
   renderStats();
+  // Debrief tab: a player snapshot has `debrief` only once the game has ended; the GM view always (as a preview).
+  document.getElementById('debrief-tab').hidden = !data.debrief;
+  if (!data.debrief && view === 'debrief') setView('map');
+  renderDebrief();
   const w = gm ? data.warnings : [];
   document.getElementById('warn-panel').hidden = !w.length;
   document.getElementById('warnings').innerHTML = w.map(x => `<li>${esc(x)}</li>`).join('');
@@ -1049,7 +1054,7 @@ function renderStats(force) {
   const who = data.players.length > 1 || data.view === 'gm' ? ` for ${esc(nameOf(pid))}` : '';
   statsEl.innerHTML = `<p class="muted small stats-note">Only what you have seen${who}: your moves, the narration, your ledger and the clock. Hover for numbers; click a turn to read it.</p>`
     + tiles(S) + chartLearned(S, A) + chartFinds(S, A) + chartPeople(S, A) + chartTime(S, A) + chartTimeTotal(S, A) + chartWords(S, A) + chartStyle(S, A)
-    + wordCloud(S) + statsTable(S);
+    + wordCloud(S) + statsTable(S) + (data.view === 'gm' ? gmStats(S, A) : '');
 }
 
 statsEl.addEventListener('mousemove', e => {
@@ -1067,6 +1072,244 @@ statsEl.addEventListener('click', e => {
   const t = e.target.closest('[data-turn]');
   if (!t) return;
   tipEl.hidden = true;
+  if (storyMode !== 'full') setStoryMode('full');
+  setView('story');
+  toEntry(document.getElementById('turn-' + t.dataset.turn));
+});
+
+// ---------- GM analytics (Stats tab, GM view only; K-30, K-45) ----------
+// From gm.json only: history (likelihood, slack, clues, scene), director (band, beats), threads and clues. None of it
+// is in a player snapshot, so it never reaches a published page. Same turn axis as the player charts above, so a
+// column lines up down the whole page; click a turn to read it.
+const idxOf = (ix, T, t) => ix.has(t) ? ix.get(t) : (() => { const i = T.findIndex(x => x >= t); return i < 0 ? T.length - 1 : i; })();
+const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const tickRange = (lo, hi) => {
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(s => (hi - lo) / s <= 5) || Math.ceil((hi - lo) / 5);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step;
+  return Array.from({ length: Math.round((b - a) / step) + 1 }, (_, i) => a + i * step);
+};
+const endingName = id => (data.paths || []).find(e => e.id === id)?.name || id;
+const lvClass = rank => rank < 0 ? 'cell0' : 'seq' + Math.round(rank * 4 / (LIKELY.length - 1));
+
+function gmStats(S, A) {
+  const ix = new Map(S.T.map((t, i) => [t, i]));
+  const hist = (data.history || []).filter(h => h.turn !== undefined);
+  return `<section class="gm-stats"><h2>GM analytics <span class="gm-tag">GM</span></h2>`
+    + `<p class="muted small">Spoilers. Built from the history, the director's file, the threads and the clues, not from what ${esc(nameOf(pid))} saw. Never in a player view.</p>`
+    + gmTension(S, A, ix) + gmLikelihood(S, A, ix, hist) + gmThreads(S, A, ix) + gmClues(S, A, ix, hist) + gmScene(S, A, ix, hist) + '</section>';
+}
+
+// Slack on the followed path against the director's band (shaded floor to ceiling), with every beat below it as a
+// line from the turn it was written to the turn it was used, declined or withdrawn (or its `by`), and the runs.
+function gmTension(S, A, ix) {
+  const dir = data.director || { band: [], beats: [], runs: [] };
+  const pts = dir.band.filter(b => b.slack != null && ix.has(b.turn)).map(b => ({ ...b, i: ix.get(b.turn) }));
+  if (!pts.length) return '';
+  const H = 180, T0 = 16, B = 8, y0 = H - B;
+  const ticks = tickRange(Math.min(0, ...pts.flatMap(b => [b.slack, b.floor])), Math.max(1, ...pts.flatMap(b => [b.slack, b.ceiling])));
+  const lo = ticks[0], hi = ticks[ticks.length - 1], y = v => y0 - (v - lo) / (hi - lo) * (y0 - T0);
+  let svg = yGrid(A, ticks, y);
+  svg += `<path class="band" d="M${pts.map(p => `${A.x(p.i)},${y(p.ceiling)}`).join('L')}L${[...pts].reverse().map(p => `${A.x(p.i)},${y(p.floor)}`).join('L')}Z"/>`;
+  if (lo < 0) svg += `<line class="zero" x1="${A.L}" x2="${A.W - A.R}" y1="${y(0)}" y2="${y(0)}"/>`;
+  svg += `<path d="${pts.map((p, j) => `${j ? 'L' : 'M'}${A.x(p.i).toFixed(1)},${y(p.slack).toFixed(1)}`).join('')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
+  pts.forEach((p, j) => {
+    if (j === 0 || p.path !== pts[j - 1].path)   // the followed path changed: name it
+      svg += `<line x1="${A.x(p.i)}" x2="${A.x(p.i)}" y1="${T0 - 4}" y2="${y0}" class="grid"/><text x="${A.x(p.i) + 3}" y="${T0 - 6}" class="axis">${esc(endingName(p.path))}</text>`;
+    const where = p.slack > p.ceiling ? 'above the band' : p.slack < p.floor ? 'below the band' : 'in the band';
+    svg += hitCol(A, p.i, T0, y0, `${turnName(p.turn)}: slack ${p.slack > 0 ? '+' : ''}${p.slack} on ${endingName(p.path)}, band ${p.floor} to ${p.ceiling} (${where})`, p.turn);
+  });
+  // runs and beats lane
+  const rh = 14, beats = dir.beats || [], last = S.T.length - 1;
+  const lane = 6 + (1 + beats.length) * rh + 22;
+  let low = `<text x="${A.L - 8}" y="${6 + rh / 2 + 4}" class="axis lbl" text-anchor="end">Runs · ${dir.runs.length}</text>`;
+  (dir.runs || []).forEach(r => {
+    if (!ix.has(r.turn)) return;
+    low += `<rect x="${A.x(ix.get(r.turn)) - 3}" y="${6 + 2}" width="6" height="${rh - 4}" rx="1" fill="${r.why === 'push' ? 'var(--s2)' : 'var(--muted)'}" data-turn="${r.turn}" data-tip="${esc(`${turnName(r.turn)}: director ran (${r.why}), slack ${r.slack} against ceiling ${r.ceiling}`)}"/>`;
+  });
+  const mark = { used: 'var(--s3)', declined: 'var(--s2)', withdrawn: 'var(--muted)', heralded: 'var(--s1)', open: 'var(--s1)' };
+  beats.forEach((b, k) => {
+    const yy = 6 + (k + 1) * rh + rh / 2, end = b.used ?? b.declined ?? b.withdrawn ?? b.by;
+    const i0 = idxOf(ix, S.T, b.turn), i1 = Math.min(last, idxOf(ix, S.T, end));
+    const tip = `${b.id} (${b.kind}, ${b.lever}): ${b.status}. Written ${turnTag(b.turn)}` + (b.heralded ? `, heralded ${turnTag(b.heralded)}` : '')
+      + (b.used ? `, used ${turnTag(b.used)}` : '') + (b.declined ? `, declined ${turnTag(b.declined)}` : '') + (b.withdrawn ? `, withdrawn ${turnTag(b.withdrawn)}` : '')
+      + (b.reason ? `. Why: ${b.reason}` : '') + (b.aim ? `. Aim: ${b.aim}` : '') + (b.beat ? `. ${clip(b.beat, 220)}` : '');
+    low += `<text x="${A.L - 8}" y="${yy + 4}" class="axis lbl" text-anchor="end">${esc(b.id)} ${esc(b.kind || '')}</text>`
+      + `<line x1="${A.x(i0)}" x2="${A.x(i1)}" y1="${yy}" y2="${yy}" stroke="${mark[b.status] || 'var(--muted)'}" stroke-width="2" stroke-opacity=".55"/>`
+      + `<circle cx="${A.x(i0)}" cy="${yy}" r="3" fill="var(--page)" stroke="var(--muted)" stroke-width="1.5"/>`;
+    if (b.heralded && ix.has(b.heralded)) low += `<circle cx="${A.x(ix.get(b.heralded))}" cy="${yy}" r="3.5" fill="var(--s1)"/>`;
+    if (b.status !== 'open' && b.status !== 'heralded') low += `<circle cx="${A.x(i1)}" cy="${yy}" r="5" fill="${mark[b.status]}" class="dot" data-turn="${end}" data-tip="${esc(tip)}"/>`;
+    low += `<rect x="${A.x(i0) - 4}" y="${yy - rh / 2}" width="${A.x(i1) - A.x(i0) + 8}" height="${rh}" fill="transparent" data-turn="${b.turn}" data-tip="${esc(tip)}"/>`;
+  });
+  low += A.labels(lane - 6);
+  const sub = `Slack in game minutes on the path the player is on (the ending rated most likely), against the director's band (shaded). Below: the director's runs, then ${dir.on ? 'each beat from the turn it was written (hollow), through its herald (blue), to its outcome' : 'no beats: the director is off in this game'}.`;
+  return `<figure class="stat"><figcaption><h3>Tension and the director</h3><p class="muted">${sub}</p>`
+    + legend([['Slack', 'var(--s1)'], ['Band', 'var(--q3)'], ['Used', 'var(--s3)'], ['Declined', 'var(--s2)'], ['Withdrawn', 'var(--muted)']]) + '</figcaption>'
+    + `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${H}" style="--w:${A.W}px" role="img" aria-label="Slack against the director's band">${svg}</svg></div>`
+    + `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${lane}" style="--w:${A.W}px" role="img" aria-label="Director beats">${low}</svg></div></figure>`;
+}
+
+// The narrator's likelihood for each ending, each turn, as a heatmap (free turns have none: left blank).
+function gmLikelihood(S, A, ix, hist) {
+  const ends = data.paths || [];
+  if (!ends.length || !hist.some(h => h.likelihood)) return '';
+  const ch = 18, gap = 2, H = 4 + ends.length * (ch + gap) + 22;
+  const byTurn = new Map(hist.map(h => [h.turn, h]));
+  let svg = '';
+  ends.forEach((e, k) => {
+    const yy = 4 + k * (ch + gap);
+    svg += `<text x="${A.L - 8}" y="${yy + ch / 2 + 4}" class="axis lbl" text-anchor="end">${esc(clip(e.name, 16))}</text>`;
+    S.T.forEach((t, i) => {
+      const h = byTurn.get(t), v = h?.likelihood?.[e.id], r = LIKELY.indexOf(v), m = h?.endings?.[e.id] || {};
+      const tip = `${e.name}, ${turnName(t)}: ${v || 'no judgment (free turn or opening)'}` + (m.total ? `, ${m.done}/${m.total} steps` : '') + (m.slack_time != null ? `, slack ${m.slack_time} min` : '');
+      svg += `<rect x="${A.x(i) - (A.cw - gap) / 2}" y="${yy}" width="${A.cw - gap}" height="${ch}" rx="3" class="${lvClass(r)}" data-turn="${t}" data-tip="${esc(tip)}"/>`;
+    });
+  });
+  svg += A.labels(H - 6);
+  const key = `<span class="seq-key">very low ${[0, 1, 2, 3, 4].map(s => `<i class="seq${s}"></i>`).join('')} very high</span>`;
+  return figure('Where the story turned', 'The narrator\'s likelihood for each ending after each turn. A colour change is a turning point.', svg, A.W, H, key);
+}
+
+// Thread timeline (K-30): open threads over time, then one row per thread from the turn it opened to the turn it
+// closed (still open: to the right edge, lighter). Diamonds: director beats whose `ties` name the thread.
+function gmThreads(S, A, ix) {
+  const th = [...(data.threads || [])].sort((a, b) => a.open - b.open || (a.close ?? 1e9) - (b.close ?? 1e9));
+  if (!th.length) return '';
+  const counts = S.T.map(t => th.filter(x => x.open <= t && (x.close == null || x.close > t)).length);
+  const H1 = 90, T0 = 8, y0 = H1 - 4;
+  const ticks = niceTicks(Math.max(1, ...counts)), y = v => y0 - v / ticks[ticks.length - 1] * (y0 - T0);
+  let top = yGrid(A, ticks, y);
+  top += `<path d="${counts.map((c, i) => `${i ? 'L' : 'M'}${A.x(i) - A.cw / 2},${y(c)}H${A.x(i) + A.cw / 2}`).join('')}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  counts.forEach((c, i) => { top += hitCol(A, i, T0, y0, `${turnName(S.T[i])}: ${c} open thread${c === 1 ? '' : 's'}`, S.T[i]); });
+  const rh = 15, H2 = th.length * rh + 24, right = A.W - A.R, CHW = 5.6;
+  const beatFill = { used: 'var(--s3)', declined: 'var(--s2)', withdrawn: 'var(--muted)' };
+  let rows = '';
+  th.forEach((x, k) => {
+    const yy = k * rh + 2, i0 = idxOf(ix, S.T, x.open);
+    const x0 = A.x(i0) - A.cw / 2 + 1, x1 = x.close == null ? right : A.x(idxOf(ix, S.T, x.close));
+    const tip = `${x.text} · opened ${turnName(x.open)}` + (x.close == null ? ', still open' : `, closed ${turnName(x.close)}`)
+      + (x.beats.length ? ` · revived by ${x.beats.map(b => `${b.id} (${b.status})`).join(', ')}` : '');
+    rows += `<rect x="${A.L}" y="${yy}" width="${right - A.L}" height="${rh}" class="hit" fill="transparent" data-turn="${x.open}" data-tip="${esc(tip)}"/>`
+      + `<rect x="${x0}" y="${yy + 3}" width="${Math.max(4, x1 - x0)}" height="${rh - 6}" rx="3" class="${x.close == null ? 'bar-open' : 'bar-closed'}" pointer-events="none"/>`;
+    const label = clip(x.text, 56), w = label.length * CHW;
+    const bxs = x.beats.map(b => A.x(idxOf(ix, S.T, b.used ?? b.turn)));       // keep labels clear of the diamonds
+    const after = Math.max(x1, ...bxs.map(v => v + 6)), before = Math.min(x0, ...bxs.map(v => v - 6));
+    const lx = right - after > w + 6 ? after + 5 : before - A.L > w + 6 ? before - 5 : null;
+    rows += `<text x="${lx ?? x0 + 4}" y="${yy + rh / 2 + 3.5}" class="tlbl" text-anchor="${lx !== null && lx <= x0 ? 'end' : 'start'}" pointer-events="none">${esc(label)}</text>`;
+    x.beats.forEach(b => {
+      if (!ix.has(b.turn) && b.turn > S.T[S.T.length - 1]) return;
+      const bx = A.x(idxOf(ix, S.T, b.used ?? b.turn));
+      rows += `<rect x="${bx - 4}" y="${yy + rh / 2 - 4}" width="8" height="8" transform="rotate(45 ${bx} ${yy + rh / 2})" fill="${beatFill[b.status] || 'var(--s1)'}" class="dot" data-turn="${b.used ?? b.turn}" data-tip="${esc(`${b.id} (${b.kind}) ties this thread: ${b.status}`)}"/>`;
+    });
+  });
+  rows += `<text x="${A.L - 8}" y="12" class="axis lbl" text-anchor="end">${th.length} threads</text>` + A.labels(H2 - 6);
+  const open = th.filter(x => x.close == null).length;
+  return `<figure class="stat"><figcaption><h3>Threads</h3><p class="muted">Open threads after each turn (top), and each thread from the turn it opened to the turn it closed. ${open} still open; light bars run to the end. Diamonds: director beats tied to the thread.</p></figcaption>`
+    + `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${H1}" style="--w:${A.W}px" role="img" aria-label="Open threads per turn">${top}</svg></div>`
+    + `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${H2}" style="--w:${A.W}px" role="img" aria-label="Thread timeline">${rows}</svg></div></figure>`;
+}
+
+// Clue funnel: how far each clue got (its best level), then one row per clue with its level on every turn it came up.
+const CLUE_LV = ['shown', 'noticed', 'named', 'acknowledged'];
+function gmClues(S, A, ix, hist) {
+  const cl = data.debrief?.clues || [];
+  if (!cl.length) return '';
+  const stages = [['never shown', c => !c.best], ['shown only', c => c.best === 'shown'], ['noticed', c => c.best === 'noticed'],
+    ['named', c => c.best === 'named'], ['acknowledged', c => c.best === 'acknowledged'], ['in the briefing', c => c.best === 'given']];
+  const n = stages.map(([l, f]) => [l, cl.filter(f)]);
+  const max = Math.max(1, ...n.map(([, a]) => a.length)), bw = A.W - A.L - A.R - 30;
+  let funnel = '';
+  n.forEach(([l, a], k) => {
+    const yy = k * 20 + 2, w = a.length / max * bw;
+    funnel += `<text x="${A.L - 8}" y="${yy + 13}" class="axis lbl" text-anchor="end">${l}</text>`
+      + (a.length ? `<rect x="${A.L}" y="${yy + 3}" width="${Math.max(2, w)}" height="14" rx="3" class="${k === 0 ? 'cell0' : 'seq' + Math.min(4, k)}" data-tip="${esc(`${l}: ${a.map(c => c.id).join(', ')}`)}"/>` : '')
+      + `<text x="${A.L + w + 6}" y="${yy + 13}" class="axis">${a.length}</text>`;
+  });
+  const order = [...cl].sort((a, b) => (a.first ?? 1e9) - (b.first ?? 1e9));
+  const ch = 13, gap = 2, H = order.length * (ch + gap) + 22;
+  let strip = '';
+  order.forEach((c, k) => {
+    const yy = k * (ch + gap);
+    strip += `<text x="${A.L - 8}" y="${yy + ch / 2 + 4}" class="axis lbl" text-anchor="end" data-tip="${esc(`${c.tell} → ${c.steps.join('; ')}`)}">${esc(clip(c.id, 17))}</text>`;
+    if (c.opening && ix.has(0)) strip += `<rect x="${A.x(ix.get(0)) - (A.cw - gap) / 2}" y="${yy}" width="${A.cw - gap}" height="${ch}" rx="2" class="seq4" data-turn="0" data-tip="${esc(`${c.id}: given in the briefing. ${c.tell}`)}"/>`;
+    hist.forEach(h => {
+      const lv = h.clues?.[c.id];
+      if (!lv || !ix.has(h.turn)) return;
+      strip += `<rect x="${A.x(ix.get(h.turn)) - (A.cw - gap) / 2}" y="${yy}" width="${A.cw - gap}" height="${ch}" rx="2" class="seq${CLUE_LV.indexOf(lv) + 1}" data-turn="${h.turn}" data-tip="${esc(`${c.id}, ${turnName(h.turn)}: ${lv}. ${c.tell}`)}"/>`;
+    });
+    if (!c.best) strip += `<text x="${A.L + 6}" y="${yy + ch / 2 + 4}" class="axis">never shown</text>`;
+  });
+  strip += A.labels(H - 6);
+  const key = `<span class="seq-key">${CLUE_LV.map((l, i) => `<i class="seq${i + 1}"></i> ${l} `).join('')}</span>`;
+  return `<figure class="stat"><figcaption><h3>Clues</h3><p class="muted">How far each clue got (its best level), then each clue's level on every turn it came up. A clue that keeps being shown and never noticed is a tell that doesn't read.</p>${key}</figcaption>`
+    + `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${n.length * 20 + 4}" style="--w:${A.W}px" role="img" aria-label="Clue funnel">${funnel}</svg></div>`
+    + `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${A.W} ${H}" style="--w:${A.W}px" role="img" aria-label="Clues by turn">${strip}</svg></div></figure>`;
+}
+
+// NPC co-presence: who was at the player's location at the end of each turn (history `scene`, living NPCs).
+function gmScene(S, A, ix, hist) {
+  const rows = new Map();
+  hist.forEach(h => (h.scene?.[pid] || []).forEach(id => {
+    if (!ix.has(h.turn)) return;
+    (rows.get(id) || rows.set(id, new Set()).get(id)).add(h.turn);
+  }));
+  if (!rows.size) return '';
+  const list = [...rows].map(([id, set]) => ({ id, set, first: Math.min(...set) })).sort((a, b) => a.first - b.first || b.set.size - a.set.size);
+  const timed = hist.filter(h => ix.has(h.turn)).length;
+  const ch = 16, gap = 2, H = list.length * (ch + gap) + 22;
+  let svg = '';
+  list.forEach((r, k) => {
+    const yy = k * (ch + gap);
+    svg += `<text x="${A.L - 8}" y="${yy + ch / 2 + 4}" class="axis lbl" text-anchor="end">${esc(clip(nameOf(r.id).split(' ').slice(-1)[0], 12))} · ${r.set.size}</text>`;
+    S.T.forEach((t, i) => {
+      const on = r.set.has(t);
+      svg += `<rect x="${A.x(i) - (A.cw - gap) / 2}" y="${yy}" width="${A.cw - gap}" height="${ch}" rx="3" class="${on ? 'seq3' : 'cell0'}" data-turn="${t}" data-tip="${esc(`${nameOf(r.id)}, ${turnName(t)}: ${on ? 'with' : 'not with'} ${nameOf(pid)}`)}"/>`;
+    });
+  });
+  svg += A.labels(H - 6);
+  return figure('Who was with the player', `NPCs at ${esc(nameOf(pid))}'s location at the end of each turn (${timed} recorded turns). Someone met mid-turn and gone by its end doesn't show (Scorecard M6).`, svg, A.W, H);
+}
+
+// ---------- debrief (after the game; I-16, K-44) ----------
+// data.debrief is in a player snapshot only once the game has ended (build.py, checked again by publish.py), so a
+// player sees this tab only then. The GM view always has it, marked as a preview while the game runs.
+const debriefEl = document.getElementById('debrief');
+let debriefKey = null;
+function renderDebrief(force) {
+  if (!data || !data.debrief || (view !== 'debrief' && !force)) return;
+  if (loaded === debriefKey && !force) return;
+  debriefKey = loaded;
+  const D = data.debrief, hT = Math.max(1, D.turns);
+  const turnA = t => `<a data-turn="${t}">${t === 0 ? 'the briefing' : 'turn ' + t}</a>`;
+  const end = D.ended
+    ? `<p class="db-end">${D.ended.reason === 'cap' ? `The game stopped at the turn limit, turn ${D.ended.turn}.` : `The game ended at turn ${D.ended.turn}: <b>${esc(D.ended.endings.join(' and '))}</b>.`}</p>`
+    : '';
+  const preview = data.debrief.preview ? '<p class="preview">GM preview: this game hasn\'t ended, so players don\'t see this tab yet.</p>' : '';
+  const icon = { met: '✓', open: '○', blocked: '✗' };
+  const cards = D.endings.map((e, k) => {
+    const color = SERIES[k % SERIES.length];
+    const badge = e.reached ? '<span class="db-badge reached">reached</span>' : e.closed ? '<span class="db-badge closed">closed off</span>' : '<span class="db-badge">not reached</span>';
+    const steps = e.total ? `<div class="bar"><div style="width:${100 * e.done / e.total}%;background:${color}"></div></div><div class="small">${e.done} of ${e.total} steps done${e.peak_done > e.done ? ` (${e.peak_done} at most)` : ''}</div>` : '';
+    const pts = e.likelihood.map(p => ({ t: p.t ?? p.turn, r: LIKELY.indexOf(p.v) })).filter(p => p.r >= 0);
+    const spark = pts.length > 1 ? `<svg class="spark" viewBox="0 0 200 34" preserveAspectRatio="none"><polyline stroke="${color}" points="${pts.map(p => `${(p.t / hT * 200).toFixed(1)},${(31 - p.r / (LIKELY.length - 1) * 28).toFixed(1)}`).join(' ')}"/></svg>` : '';
+    const peak = e.peak ? `<div class="small muted">Best odds the narrator gave it: ${esc(e.peak.v)}, at ${turnA(e.peak.turn)}</div>` : '';
+    const list = e.steps.length ? `<details><summary>Steps and the ways to do them</summary><ul class="steps">${e.steps.map(s =>
+      `<li><span class="ico">${icon[s.status]}</span> ${esc(s.name)}${s.routes.length ? `<ul>${s.routes.map(r => `<li>· ${esc(r.name)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></details>` : '';
+    const text = e.text ? `<details><summary>What this ending is</summary><div class="ending-text">${md(e.text)}</div></details>` : '';
+    return `<div class="db-ending${e.reached ? ' reached' : ''}"><h3>${esc(e.name)} <span class="muted small">${esc(e.kind)}</span> ${badge}</h3>${steps}${spark}${peak}${list}${text}</div>`;
+  }).join('');
+  const truth = D.truth || D.timeline ? `<h2>What was really going on</h2><div class="db-truth">${D.truth ? md(D.truth) : ''}${D.timeline ? `<h4>Timeline</h4>${md(D.timeline)}` : ''}</div>` : '';
+  const secrets = D.secrets.length ? `<h2>What they were hiding</h2><ul class="db-secrets">${D.secrets.map(x => `<li><b>${esc(x.name)}</b>: ${esc(x.secret)}${x.wants ? ` <span class="muted">Wanted: ${esc(x.wants)}</span>` : ''}</li>`).join('')}</ul>` : '';
+  const groups = [['Found', c => c.found], ['Glimpsed', c => c.best === 'shown'], ['Missed', c => !c.best]];
+  const clueLi = c => `<li>${esc(c.tell)}<div class="meta">${c.opening ? 'Given in the briefing' : c.best ? `First seen at ${turnA(c.first)}${c.best !== 'shown' ? `; ${c.best} at ${turnA(c.best_turn)}` : ', never picked up'}` : 'Never came up'}`
+    + `${c.source ? ` · from ${esc(c.source)}` : ''}${c.steps.length ? ` · points to ${esc(c.steps.join('; '))}` : ''}</div></li>`;
+  const clues = D.clues.length ? `<h2>Clues</h2><div class="db-counts">${groups.map(([l, f]) => `<div class="tile"><div class="t-label">${l}</div><div class="t-value">${D.clues.filter(f).length}</div></div>`).join('')}</div>`
+    + groups.map(([l, f]) => { const a = D.clues.filter(f); return a.length ? `<h3>${l}</h3><ul class="db-clues">${a.map(clueLi).join('')}</ul>` : ''; }).join('') : '';
+  debriefEl.innerHTML = `${preview}<h2>Debrief</h2>${end}<p class="muted small">Everything that was hidden. Click a turn to read it.</p>`
+    + `<h2>How close you came</h2><div class="db-endings">${cards}</div>${truth}${secrets}${clues}`;
+}
+debriefEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-turn]');
+  if (!t) return;
   if (storyMode !== 'full') setStoryMode('full');
   setView('story');
   toEntry(document.getElementById('turn-' + t.dataset.turn));
