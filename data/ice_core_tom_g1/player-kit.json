@@ -3261,7 +3261,7 @@
   },
   {
    "turn": 42,
-   "text": "[[rasmus-holt|Holt]] lowered the gun but kept it out. He said he'd have hit Sam, and hopes Kit knows what he's doing.",
+   "text": "[[rasmus-holt|Holt]] lowered the gun but kept it out. He said he'd have hit Sam, and hopes Kit knows what Kit is doing.",
    "belief": false,
    "thought": false,
    "dormant": false,
@@ -3961,6 +3961,6 @@
    "narrations": {}
   }
  ],
- "version": "c54a3464f28d",
- "generated": "2026-12-13T22:05:01"
+ "version": "e5e23dc0782d",
+ "generated": "2026-12-13T22:05:11"
 }
