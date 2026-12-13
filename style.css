@@ -246,6 +246,42 @@ svg.spark polyline { fill:none; stroke-width:2; stroke-linejoin:round; }
 .db-clues a[data-turn] { cursor:pointer; color:var(--accent); }
 .db-counts { display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 10px; }
 
+/* ---------- timeline (GM, K-48): turn slider, changes, entity history ---------- */
+#tl-panel { border-bottom:2px solid var(--gm); }
+.tl-ctl { display:flex; align-items:center; gap:4px; }
+.tl-ctl button { padding:2px 8px; min-height:28px; }
+.tl-ctl button:disabled { opacity:.4; cursor:default; }
+#tl-play { min-width:58px; }
+#tl-range { flex:1; min-width:60px; accent-color:var(--gm); }
+#tl-label { margin:6px 0 4px; font-size:13px; }
+#tl-label .tl-of { float:right; }
+.tl-head { font-size:12.5px; margin:6px 0 4px; }
+#tl-changes { max-height:42vh; overflow-y:auto; }
+@media (max-width: 760px) { #tl-changes { max-height:none; } }
+.tl-read { color:var(--accent); cursor:pointer; white-space:nowrap; }
+.tl-group { font-size:12.5px; margin:2px 0; }
+.tl-group summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:12px; }
+.tl-group ul { list-style:none; padding-left:12px; margin:2px 0 6px; }
+.tl-group li, .tl-hist li { margin:3px 0; }
+.tl-group .ico, .tl-hist .ico { display:inline-block; width:12px; text-align:center; }
+.ico.met { color:var(--s3); } .ico.blocked { color:var(--warn); }
+.plus { color:var(--s3); font-weight:700; } .minus { color:var(--warn); font-weight:700; }
+.tl-history summary { cursor:pointer; list-style:none; }
+.tl-history summary h4 { display:inline; }
+.tl-history summary::-webkit-details-marker { display:none; }
+.tl-hist { list-style:none; padding-left:0; font-size:12.5px; }
+.tl-hist li.later { opacity:.45; }
+.tl-hist li.now { background:var(--btn-on); border-radius:4px; margin-left:-4px; padding-left:4px; }
+a.tl-turn { cursor:pointer; text-decoration:underline dotted; margin-right:4px; }
+#asof { position:absolute; top:10px; left:12px; z-index:5; background:var(--panel); border:1px solid var(--gm); color:var(--text);
+  border-radius:6px; padding:4px 6px 4px 10px; font-size:12.5px; display:flex; gap:8px; align-items:center; }
+#asof[hidden] { display:none; }
+#asof button { padding:1px 8px; font-size:12px; }
+.asof-note { color:var(--gm); margin:0 0 4px; }
+svg.chart circle[data-tl] { cursor:pointer; }
+svg.chart .tl-now { stroke:var(--gm); stroke-width:1; stroke-dasharray:2 2; }
+#detail li.later { opacity:.4; }
+
 #tip { position:fixed; z-index:20; pointer-events:none; max-width:320px; background:var(--panel); color:var(--text); border:1px solid var(--line);
   border-radius:6px; padding:5px 8px; font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,.25); }
 

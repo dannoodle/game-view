@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 30,
- "time": "10:24",
+ "turn": 31,
+ "time": "10:34",
  "players": [
   {
    "id": "kit",
@@ -179,7 +179,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "cold-lab",
+   "location": "main-hut",
    "inventory": [
     "Parka",
     "Gloves",
@@ -219,19 +219,19 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "cold-lab",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
-    "kit": "cold-lab",
-    "rasmus-holt": "cold-lab",
-    "teddy-vance": "cold-lab",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
+    "teddy-vance": "main-hut",
     "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
     "logbook": "engel-office",
-    "sled": "generator-shed",
+    "sled": "main-hut",
     "flare-gun": "generator-shed",
-    "snowcat-batteries": "generator-shed",
+    "snowcat-batteries": "main-hut",
     "engel-office": "main-hut",
     "crystals": "main-hut",
     "backup-set": "main-hut",
@@ -246,15 +246,14 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 29,
+    "marit-engel": 31,
     "aki-lindqvist": 30,
-    "kit": 30,
-    "rasmus-holt": 29,
-    "teddy-vance": 29,
+    "kit": 31,
+    "rasmus-holt": 31,
+    "teddy-vance": 31,
     "sam-okoye": 21
    },
    "present": [
-    "aki-lindqvist",
     "marit-engel",
     "rasmus-holt",
     "teddy-vance"
@@ -2267,6 +2266,112 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 31,
+   "text": "[[kit|Kit]], [[teddy-vance|Vance]], [[marit-engel|Engel]] and [[rasmus-holt|Holt]] left the cold lab trench for @[[main-hut|the mess]]. Smoke follows along the trench ceiling.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "marit-engel",
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 31,
+   "text": "In @[[main-hut|the mess]]: [[crystals|Engel's tin]] on the table; the [[sled|sled]] by the north door with both [[snowcat-batteries|snowcat batteries]] under the tarp, and two jerrycans beside it, one chalked T.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "crystals",
+    "sled",
+    "snowcat-batteries"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 31,
+   "text": "[[rasmus-holt|Holt]] is making sweet tea for everyone, humming his usual Danish tune.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 31,
+   "text": "[[teddy-vance|Vance]] said the noise from Aki's remains was the same as from the jar, and that Sam was among them for five days.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 31,
+   "text": "[[marit-engel|Engel]] asked what [[sam-okoye|Sam]] has been doing for the hour he has been gone toward [[tern-one|Tern One]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 31,
+   "text": "Through the north door window the guide rope post showed briefly, about twenty metres off. [[rasmus-holt|Holt]] said the storm is easing faster than he expected: in half an hour the first flag may be visible.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 31,
+   "text": "[[marit-engel|Engel]] held the [[crystals|tin of crystals]] out to [[kit|Kit]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals",
+    "kit"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2448,6 +2553,12 @@
    "turn": 30,
    "time": "10:24",
    "elapsed": 16.0,
+   "unit": "min"
+  },
+  {
+   "turn": 31,
+   "time": "10:34",
+   "elapsed": 10.0,
    "unit": "min"
   }
  ],
@@ -2734,9 +2845,18 @@
    "moves": {
     "kit": "# Move: tom, Turn 031\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
+   "narrations": {
+    "kit": "# Turn 031: Sweet Tea\n\nYou lead them back up the trench, past the smashed lamp, with smoke following along the ceiling. Nobody says anything until the mess door is shut behind the four of you.\n\nThe mess is the warmest place you've been in an hour. The galley stove still ticks over the ashes of Vance's jar. Engel's tin sits on the table under the lamp, lid closed, where she left it. The sled waits by the north door with the two snowcat batteries lashed under the tarp, and beside it two jerrycans, one with a chalked **T**.\n\n\"Everyone all right?\"\n\nHolt answers first by filling the kettle. \"No,\" he says mildly. \"But I'll make tea. Sugar in it, lots. You'll all drink it.\" He sets the kettle on the stove, and under his breath he starts to hum, the same slow Danish tune he hums over the porridge every morning. His hands are steady now.\n\nVance sits down hard on the bench and pulls his gloves off with his teeth. \"I'm fine,\" he says, loud. Then, quieter: \"That noise it made. Same as the jar.\" He looks at you. \"Sam was in there with Aki five days. Walking around with us. Eating with us.\"\n\nEngel hasn't sat. She stands by the table with one hand on the tin, rubbing her thumb over the worn label. Her eyes are red from the smoke, or not from the smoke. \"And where is Sam now, would you say?\" she asks. \"An hour gone. Four hundred metres. What do you suppose he's been doing for an hour?\"\n\nNobody answers her.\n\nHolt crosses to the north door and wipes the frost off its little window with his sleeve. Outside, for the first time today, you can see something: the guide rope post, a dark stroke in the white, maybe twenty metres off. Then the snow closes over it again.\n\n\"It's coming down faster than I said,\" Holt murmurs. \"Half an hour, you'd see the first flag.\"\n\nThe wall clock over the galley says 10:30. Your watch says 10:34.\n\nEngel picks up the tin and holds it out to you across the table.\n"
+   }
+  },
+  {
+   "turn": 32,
+   "moves": {
+    "kit": "# Move: tom, Turn 032\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+   },
    "narrations": {}
   }
  ],
- "version": "e16544fe512c",
- "generated": "2026-12-13T10:12:04"
+ "version": "6e999178c797",
+ "generated": "2026-12-13T12:28:01"
 }

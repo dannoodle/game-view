@@ -18,13 +18,13 @@ else if (params.get('gm') === '1') gmBox.checked = true;
 itemsBox.checked = params.get('items') === '1';
 factsBox.checked = params.get('facts') !== '0';
 
-let data = null, loaded = null, cy = null, selected = params.get('select'), fitted = false;
+let data = null, loaded = null, cy = null, selected = params.get('select'), fitted = false, past = null;
 let players = null, pid = PUB?.player || params.get('player'), byId = new Map();
 const isGM = () => gmBox.checked && !PLAYER_ONLY;
 const file = () => isGM() ? 'gm.json' : `player-${pid}.json`;
 gmBox.addEventListener('change', () => { fitted = false; poll(); });
 itemsBox.addEventListener('change', render);
-factsBox.addEventListener('change', () => data && showDetail(data.view === 'gm', knowledge()));
+factsBox.addEventListener('change', () => data && select(selected));
 picker.addEventListener('change', () => { pid = picker.value; fitted = false; poll(); });
 
 async function getJSON(name) {
@@ -98,7 +98,10 @@ const node = id => byId.get(id);
 const nameOf = id => node(id)?.name || id;
 const ref = (id, text) => `<a class="ref" data-id="${esc(id)}">${esc(text ?? nameOf(id))}</a>`;
 const fmt = text => esc(text).replace(LINK, (_, at, id, label) => (at ? '📍' : '') + ref(id.trim(), label || nameOf(id.trim())));
-const castOf = id => (data.cast || []).find(c => c.id === id);
+// In the GM view the Timeline (K-48) can show an earlier turn: `past` is then that turn's state, and every view of
+// where people and items are reads it through castOf / whereOf.
+const castOf = id => past ? past.cast(id) : (data.cast || []).find(c => c.id === id);
+const whereOf = it => past ? past.where(it.id) : it.where;
 const cls = s => String(s).replace(/[^\w-]/g, '_');
 const turnTag = t => `T${String(t).padStart(3, '0')}`;
 
@@ -113,14 +116,16 @@ function knowledge() {
 function render() {
   if (!data) return;
   const gm = data.view === 'gm';
-  const k = knowledge();
+  past = pastState();
+  const k = past ? knowledgeAt(knowledge(), past.turn) : knowledge();
   document.body.classList.toggle('gm', gm);
   const ex = document.getElementById('explore');   // GM World Explorer (explorer.html); never on a player or published page
   if (ex) { ex.hidden = !gm || PLAYER_ONLY; ex.href = `explorer.html?game=${encodeURIComponent(GAME)}`; }
   document.getElementById('title').textContent = data.title;
   const who = data.players.length > 1 ? ` · as ${nameOf(pid)}` : '';
   document.getElementById('meta').textContent =
-    `Turn ${data.turn}${data.time ? ' · ' + data.time : ''}${who} · ${gm ? 'GM VIEW: spoilers' : 'Player view'} · built ${data.generated.slice(11)}`;
+    (past ? `As of ${turnName(past.turn).toLowerCase()}${past.time ? ' · ' + past.time : ''} (latest: turn ${data.turn})` : `Turn ${data.turn}${data.time ? ' · ' + data.time : ''}`)
+    + `${who} · ${gm ? 'GM VIEW: spoilers' : 'Player view'} · built ${data.generated.slice(11)}`;
   const itemKey = itemsBox.checked ? '<span style="color:#81a1c1">◆ item</span>' : '';
   const statusKey = Object.entries(data.statuses || {}).map(([s, v]) => `<span style="color:${esc(v.color || '#a3be8c')}">● ${esc(s)}</span>`).join('');
   document.getElementById('legend').innerHTML = gm
@@ -140,6 +145,7 @@ function render() {
   if (!fitted && view !== 'story' && view !== 'info') { cy.fit(undefined, 50); fitted = true; }
   if (selected) cy.$id(selected).select();
 
+  showTimeline(gm);
   showDetail(gm, k);
   showInventory(gm, k);
   showPaths(gm);
@@ -249,9 +255,10 @@ function elements(gm, { known, lastAt, visited, lastSeen, present }) {
     const rows = {};
     for (const it of data.nodes.filter(n => n.type === 'item')) {
       if (!gm && !known.has(it.id)) continue;
-      const loc = gm ? where(it.where) : lastAt[it.id];
+      const w = whereOf(it);
+      const loc = gm ? where(w) : lastAt[it.id];
       if (!placed[loc]) continue;
-      const holder = gm && node(it.where) && node(it.where).type !== 'location' ? ` (${nameOf(it.where).split(' ')[0]})` : '';
+      const holder = gm && node(w) && node(w).type !== 'location' ? ` (${nameOf(w).split(' ')[0]})` : '';
       (rows[loc] ||= []).push({ it, label: it.name + holder });
     }
     for (const [loc, list] of Object.entries(rows)) {
@@ -271,7 +278,7 @@ function elements(gm, { known, lastAt, visited, lastSeen, present }) {
 
 function select(id) {
   selected = id;
-  showDetail(data.view === 'gm', knowledge());
+  showDetail(data.view === 'gm', past ? knowledgeAt(knowledge(), past.turn) : knowledge());
 }
 
 document.addEventListener('click', e => {
@@ -283,19 +290,24 @@ document.addEventListener('click', e => {
 });
 
 function factLine(f, gm) {
+  const later = past && f.turn > past.turn ? ' later' : '';    // Timeline: written after the turn shown
   const tags = (f.belief ? '<span class="tag">belief</span> ' : '') + (f.thought ? '<span class="tag">thought</span> ' : '') + (f.dormant ? '<span class="tag">dormant</span> ' : '') + (gm && f.only?.length ? `<span class="tag">${esc(f.only.join(', '))} only</span> ` : '');
-  return `<li class="${f.belief ? 'belief' : f.thought ? 'thought' : ''}${f.dormant ? ' dormant' : ''}"><span class="turn">${turnTag(f.turn)}</span> ${tags}${fmt(f.text)}</li>`;
+  return `<li class="${f.belief ? 'belief' : f.thought ? 'thought' : ''}${f.dormant ? ' dormant' : ''}${later}"><span class="turn">${turnTag(f.turn)}</span> ${tags}${fmt(f.text)}</li>`;
 }
 
 function showDetail(gm, { known, lastAt, visited, lastSeen, present }) {
   const el = document.getElementById('detail');
+  if (gm && TLdata() && String(selected).startsWith('@clock:')) { el.innerHTML = clockHistory(selected.slice(7)); return; }
   const n = selected && node(selected);
   if (!n || (!gm && !known.has(n.id))) { el.innerHTML = '<p class="muted">Click a node or link.</p>'; return; }
 
   let html = `<h3>${esc(n.name)}</h3><p class="muted">${n.type}`;
   const c = castOf(n.id);
   if (gm && c) html += ` · <span class="gm-tag">${esc(c.status)}</span> at ${ref(c.location)}${c.note ? ' · ' + esc(c.note) : ''}`;
-  if (gm && n.type === 'item') html += ` · <span class="gm-tag">GM</span> at ${n.where === 'gone' ? 'gone' : ref(n.where)}${n.note ? ' · ' + esc(n.note) : ''}`;
+  if (gm && n.type === 'item') {
+    const w = whereOf(n), note = past ? past.get('item', n.id, 'note') : n.note;
+    html += ` · <span class="gm-tag">GM</span> ${w === undefined ? 'not in play yet' : 'at ' + (w === 'gone' ? 'gone' : ref(w))}${note ? ' · ' + esc(note) : ''}`;
+  }
   if (n.type === 'location' && known.has(n.id)) html += visited.has(n.id) ? ' · visited' : ' · heard of, never visited';
   if (n.type === 'item' && lastAt[n.id]) html += ` · last known at ${ref(lastAt[n.id])}`;
   if (!gm && n.type !== 'item' && n.type !== 'location' && n.id !== pid) {
@@ -304,12 +316,13 @@ function showDetail(gm, { known, lastAt, visited, lastSeen, present }) {
   }
   if (gm && !known.has(n.id)) html += ' · <em>unknown to player</em>';
   html += '</p>';
+  if (gm && TLdata()) html += entityHistory(n);
 
   const facts = data.ledger.filter(e => e.links.includes(n.id) && (!e.only?.length || e.only.includes(pid) || gm));
   if (factsBox.checked) html += '<h4>Known facts</h4>' + (facts.length ? '<ul>' + facts.map(f => factLine(f, gm)).join('') + '</ul>' : '<p class="muted">Nothing in the ledger yet.</p>');
 
   if (gm && n.type === 'location') {
-    const here = data.nodes.filter(x => x.type === 'item' && x.where === n.id);
+    const here = data.nodes.filter(x => x.type === 'item' && whereOf(x) === n.id);
     if (here.length) html += `<h4>Items here <span class="gm-tag">GM</span></h4><ul>${here.map(x => `<li class="${known.has(x.id) ? '' : 'unknown'}">${ref(x.id)}</li>`).join('')}</ul>`;
   }
   if (n.type === 'player' && n.body) html += `<div class="gm-block" style="border-color:var(--accent)">${marked.parse(n.body)}</div>`;
@@ -320,13 +333,14 @@ function showDetail(gm, { known, lastAt, visited, lastSeen, present }) {
 function showInventory(gm, { known }) {
   const el = document.getElementById('inventory');
   const me = data.playerState[pid];
-  let html = `<h4>${esc(me.name)} carries</h4><ul>${me.inventory.map(i => `<li>${fmt(i)}</li>`).join('')}</ul>`;
+  const carries = past ? past.carried(pid) : me.inventory;
+  let html = `<h4>${esc(me.name)} carries${past ? ` <span class="muted small">(${turnName(past.turn).toLowerCase()})</span>` : ''}</h4><ul>${carries.map(i => `<li>${fmt(i)}</li>`).join('')}</ul>`;
   const items = data.nodes.filter(n => n.type === 'item');
   const knownItems = items.filter(i => known.has(i.id));
   html += '<h4>Known items</h4>' + (knownItems.length ? `<ul>${knownItems.map(i => `<li>${ref(i.id)}</li>`).join('')}</ul>` : '<p class="muted">None yet.</p>');
   if (gm) {
     html += `<h4>All items <span class="gm-tag">GM</span></h4><table>${items.map(i =>
-      `<tr class="${known.has(i.id) ? '' : 'unknown'}"><td>${ref(i.id)}</td><td>${i.where === 'gone' ? 'gone' : ref(i.where)}</td><td class="muted">${esc(i.note)}</td></tr>`).join('')}</table>`;
+      `<tr class="${known.has(i.id) ? '' : 'unknown'}"><td>${ref(i.id)}</td><td>${(w => w === undefined ? '<span class="muted">not yet</span>' : w === 'gone' ? 'gone' : ref(w))(whereOf(i))}</td><td class="muted">${esc(past ? past.get('item', i.id, 'note') : i.note)}</td></tr>`).join('')}</table>`;
   }
   el.innerHTML = html;
 }
@@ -339,11 +353,12 @@ function showPaths(gm) {
   const panel = document.getElementById('paths-panel');
   panel.hidden = !gm;
   if (!gm) return;
-  const clocks = data.clocks.map(c => `<li><b>${esc(c.name)}</b> <span class="seg">${'▮'.repeat(c.value)}${'▯'.repeat(Math.max(0, c.max - c.value))}</span> ${c.value}/${c.max}`
+  const P = pathsAt();
+  const clocks = P.clocks.map(c => `<li><b>${TLdata() ? `<a class="ref" data-id="@clock:${esc(c.id)}">${esc(c.name)}</a>` : esc(c.name)}</b> <span class="seg">${'▮'.repeat(c.value)}${'▯'.repeat(Math.max(0, c.max - c.value))}</span> ${c.value}/${c.max}`
     + (c.kind === 'time' ? ` <span class="muted">time clock</span>` : '') + '</li>').join('');
-  const flags = Object.entries(data.flags || {}).filter(([, v]) => v).map(([k]) => `<code>${esc(k)}</code>`).join(' ');
+  const flags = Object.entries(P.flags || {}).filter(([, v]) => v).map(([k]) => `<code>${esc(k)}</code>`).join(' ');
   const icon = { met: '✓', open: '○', blocked: '✗' };
-  const endings = data.paths.map((e, i) => {
+  const endings = P.paths.map((e, i) => {
     const badges = [e.closed && '<span class="badge bad">closed</span>', e.triggered && '<span class="badge bad">triggered</span>'].filter(Boolean).join(' ');
     const stats = [];
     if (e.total) stats.push(`${e.done}/${e.total} steps`);
@@ -360,7 +375,7 @@ function showPaths(gm) {
     return `<div class="ending"><div><span class="swatch" style="background:${SERIES[i % SERIES.length]}"></span><b>${esc(e.name)}</b> <span class="muted">${esc(e.kind)}</span> ${badges}</div>
       <div class="muted small">${stats.join(' · ')}</div>${bar}${steps ? `<ul class="steps">${steps}</ul>` : ''}</div>`;
   }).join('');
-  document.getElementById('paths').innerHTML =
+  document.getElementById('paths').innerHTML = (past ? `<p class="asof-note small">As of ${turnName(past.turn).toLowerCase()} (Timeline). Routes are as they are now.</p>` : '') +
     `<h4>Clocks</h4><ul class="clocks">${clocks}</ul>${flags ? `<p class="small">Flags: ${flags}</p>` : ''}
      <h4>Endings</h4>${endings}<h4>Likelihood over turns</h4>${chart()}`;
 }
@@ -1314,3 +1329,292 @@ debriefEl.addEventListener('click', e => {
   setView('story');
   toEntry(document.getElementById('turn-' + t.dataset.turn));
 });
+
+// ---------- timeline (GM view only; K-48) ----------
+// gm.json `timeline` is the K-47 change table (Engine.md "Timeline"): {first, turns, rows: [{turn, kind, id, field,
+// old, new}]}, the first turn's rows holding the start values; null without projection/start.yaml, {error} if the
+// replay failed. Picking a turn folds the rows up to it (as timeline.py's state_at does), and the map, cast, items,
+// inventory, detail and Paths panels show that turn (castOf / whereOf / pathsAt read `past`). The Changes list shows
+// what a turn changed; a node's detail shows its own history. A player snapshot never has `timeline` (build.py, and
+// publish.py's guard), so none of this reaches a player or a published page.
+let tlTurn = params.has('turn') ? +params.get('turn') : null;   // the turn picked (&turn=N); null = the latest (new turns are followed)
+let tlTimer = 0;
+const tlRange = document.getElementById('tl-range');
+const TLdata = () => data?.view === 'gm' && !PLAYER_ONLY && data.timeline?.rows ? data.timeline : null;
+const tlTurns = () => { const t = TLdata(); return t ? [t.first, ...t.turns] : []; };
+const tlKey = (kind, id, field) => `${kind}\u0001${id}\u0001${field}`;
+// HH:MM from a stored date-time; the turn's shown time (data.clock) when there is one.
+const tlTime = (v, turn) => (turn !== undefined && (data.clock || []).find(c => c.turn === turn)?.time)
+  || (String(v ?? '').match(/^\d{4}-\d\d-\d\d[ T](\d\d:\d\d)/)?.[1]) || (v ?? '');
+
+let tlFold = { key: null, turn: null, map: null };
+function tlStateAt(turn) {
+  if (tlFold.key === loaded && tlFold.turn === turn) return tlFold.map;
+  const m = new Map();
+  for (const r of TLdata().rows) {
+    if (r.turn > turn) break;
+    const k = tlKey(r.kind, r.id, r.field);
+    if (r.new === null || r.new === undefined) m.delete(k); else m.set(k, r.new);
+  }
+  tlFold = { key: loaded, turn, map: m };
+  return m;
+}
+
+// The state at the picked turn, or null when showing the latest (or no timeline).
+function pastState() {
+  const T = tlTurns();
+  if (!T.length || tlTurn === null) return null;
+  if (!T.includes(tlTurn) || tlTurn === T[T.length - 1]) { tlTurn = null; return null; }   // gone (undo) or latest
+  const m = tlStateAt(tlTurn), turn = tlTurn;
+  const get = (kind, id, field) => m.get(tlKey(kind, id, field));
+  const isPlayer = id => data.players.some(p => p.id === id);
+  return {
+    turn, get, time: tlTime(get('time', '', 'time'), turn),
+    cast(id) {
+      if (isPlayer(id)) return { id, location: get('player', id, 'location'), status: get('player', id, 'status'), note: get('player', id, 'condition') };
+      const c = { id, location: get('cast', id, 'location'), status: get('cast', id, 'status'), note: get('cast', id, 'note') };
+      return c.location === undefined && c.status === undefined ? undefined : c;
+    },
+    where: id => get('item', id, 'where'),
+    carried(p) {
+      const out = data.nodes.filter(n => n.type === 'item' && get('item', n.id, 'where') === p).map(n => `[[${n.id}|${get('item', n.id, 'name') || n.name}]]`);
+      for (const k of m.keys()) { const [kind, id, field] = k.split('\u0001'); if (kind === 'inventory' && id === p) out.push(field); }
+      return out;
+    },
+    rowsOf(kind) { const o = {}; for (const [k, v] of m) { const [kd, id, f] = k.split('\u0001'); if (kd === kind) (o[id] ||= {})[f] = v; } return o; },
+  };
+}
+
+// What the player knew by then: known nodes first named in a visible ledger line after the turn drop out (nodes
+// known from the player file stay), and visited places come from the timeline's `visited` rows.
+function knowledgeAt(k, turn) {
+  const first = {};
+  for (const e of data.ledger) {
+    if (e.only?.length && !e.only.includes(pid)) continue;
+    for (const id of e.links) if (first[id] === undefined || e.turn < first[id]) first[id] = e.turn;
+  }
+  const visited = new Set(Object.keys(past.rowsOf('visited')[pid] || {}));
+  return { ...k, known: new Set([...k.known].filter(id => first[id] === undefined || first[id] <= turn)), visited };
+}
+
+// Clocks, flags and endings at the shown turn, for the Paths panel. Routes stay as they are now (not in the table).
+function pathsAt() {
+  if (!past) return { clocks: data.clocks, flags: data.flags, paths: data.paths };
+  const cl = past.rowsOf('clock'), fl = past.rowsOf('flag'), en = past.rowsOf('ending'), st = past.rowsOf('step');
+  const h = (data.history || []).find(x => x.turn === past.turn);
+  return {
+    clocks: data.clocks.filter(c => cl[c.id]).map(c => ({ ...c, value: cl[c.id].value, max: cl[c.id].max ?? c.max })),
+    flags: Object.fromEntries(Object.entries(fl).map(([k, v]) => [k, v.value])),
+    paths: data.paths.map(e => {
+      const v = en[e.id] || {};
+      return { ...e, done: v.done, total: v.total ?? e.total, slack: v.slack, slack_time: v.slack_time, closed: !!v.closed,
+        triggered: v.triggered, likelihood: h?.likelihood?.[e.id],
+        steps: e.steps.map(x => ({ ...x, status: st[`${e.id}/${x.id}`]?.status || x.status })) };
+    }),
+  };
+}
+
+// ---------- change rows as text ----------
+const clockName = id => (data.clocks || []).find(c => c.id === id)?.name || id;
+const clockRef = id => `<a class="ref" data-id="@clock:${esc(id)}">${esc(clockName(id))}</a>`;
+const place = id => id === undefined || id === null ? '—' : id === 'gone' ? 'gone' : node(id) ? ref(id) : esc(id);
+function stepName(id) {
+  const [e, x] = String(id).includes('/') ? String(id).split('/') : [null, String(id)];
+  for (const p of data.paths || []) {
+    if (e && p.id !== e) continue;
+    const s = p.steps.find(y => y.id === x);
+    if (s) return `${esc(p.name)}: ${esc(s.name)}`;
+  }
+  return esc(id);
+}
+const q = v => `“${esc(v)}”`;
+const STEP_ICON = { met: '✓', open: '○', blocked: '✗' };
+
+// One row as a line of text, or '' for rows that say nothing on their own (an ending's slack in turns when its
+// slack in minutes is there too). `start`: the first turn's rows are start values, said as "is" rather than "→".
+function rowText(r, start, sameTurn) {
+  const { kind, id, field, old, new: nw } = r;
+  const who = node(id) ? ref(id) : esc(id);
+  switch (kind) {
+    case 'time': return start ? `Clock at ${esc(tlTime(nw))}` : `Clock ${esc(tlTime(old))} → ${esc(tlTime(nw))}`;
+    case 'cast': case 'player':
+      if (field === 'location') return start ? `${who} at ${place(nw)}` : nw == null ? `${who} leaves play` : `${who} to ${place(nw)}${old != null ? ` <span class="muted">from ${place(old)}</span>` : ''}`;
+      if (field === 'note' || field === 'condition') return nw == null ? `${who}: ${field} cleared` : `${who}${field === 'condition' ? '' : ' (note)'}: ${q(nw)}`;
+      return start ? `${who}: ${esc(nw)}` : `${who}: ${esc(old ?? '—')} → <b>${esc(nw ?? '—')}</b>`;
+    case 'item':
+      if (field === 'where') return start ? `${who} at ${place(nw)}` : `${who}: ${place(old)} → ${place(nw)}`;
+      if (field === 'name') return start ? '' : `${who} renamed ${q(nw)}`;
+      return nw == null ? `${who}: note cleared` : `${who} (note): ${q(nw)}`;
+    case 'inventory': return nw ? `${who} <span class="plus">+</span> ${esc(field)}` : `${who} <span class="minus">−</span> ${esc(field)}`;
+    case 'visited': return nw ? `${who} ${start ? 'has been to' : 'first visits'} ${place(field)}` : `${who}: ${place(field)} no longer visited`;
+    case 'flag': return nw === true ? `<code>${esc(id)}</code> set` : nw == null || nw === false ? `<code>${esc(id)}</code> cleared` : `<code>${esc(id)}</code> = ${esc(nw)}`;
+    case 'clock': {
+      if (field === 'value') return start ? `${clockRef(id)} at ${esc(nw)}` : `${clockRef(id)} ${esc(old ?? 0)} → <b>${esc(nw ?? '—')}</b>`;
+      if (field === 'due') return start ? `${clockRef(id)} due ${esc(tlTime(nw))}` : `${clockRef(id)} due moved ${esc(tlTime(old))} → ${esc(tlTime(nw))}`;
+      return start ? `${clockRef(id)} out of ${esc(nw)}` : `${clockRef(id)} ${esc(field)} ${esc(old ?? '—')} → ${esc(nw ?? '—')}`;
+    }
+    case 'progress': return `${stepName(id)}: ${nw == null ? 'progress done' : `${esc(nw)} min done`}`;
+    case 'thread': return nw === 'open' ? `${start ? 'Open' : 'Opened'}: ${esc(id)}` : nw === 'closed' ? `${start ? 'Closed' : 'Closed'}: ${esc(id)}` : `Dropped: ${esc(id)}`;
+    case 'step': return `<span class="ico ${esc(nw)}">${STEP_ICON[nw] || '·'}</span> ${stepName(id)}${start ? '' : `: ${esc(old ?? '—')} → <b>${esc(nw ?? '—')}</b>`}`;
+    case 'ending': {
+      const e = esc(endingName(id));
+      if (field === 'slack' && sameTurn.some(x => x.kind === 'ending' && x.id === id && x.field === 'slack_time')) return '';
+      if (field === 'total') return start ? '' : `${e}: ${esc(nw)} steps in all`;
+      if (field === 'done') { const tot = (data.paths || []).find(p => p.id === id)?.total; return `${e}: ${esc(nw ?? 0)}${tot ? '/' + tot : ''} steps done`; }
+      if (field === 'slack_time') return start ? `${e}: slack ${esc(nw)} min` : `${e}: slack ${esc(old ?? '—')} → <b class="${nw < 0 ? 'neg' : ''}">${esc(nw ?? '—')}</b> min`;
+      if (field === 'slack') return start ? `${e}: slack ${esc(nw)} turns` : `${e}: slack ${esc(old ?? '—')} → <b>${esc(nw ?? '—')}</b> turns`;
+      if (field === 'closed') return nw ? `${e} <span class="badge bad">closed off</span>` : start ? '' : `${e} open again`;
+      if (field === 'triggered') return nw ? `${e} <span class="badge bad">triggered</span>` : start ? '' : `${e} no longer triggered`;
+      return `${e}: ${esc(field)} ${esc(old ?? '—')} → ${esc(nw ?? '—')}`;
+    }
+    case 'beat': return `Beat <b>${esc(id)}</b>: ${start ? esc(nw) : `${esc(old ?? 'new')} → <b>${esc(nw ?? '—')}</b>`}`;
+  }
+  return `${esc(kind)} ${esc(id)} ${esc(field)}: ${esc(old)} → ${esc(nw)}`;
+}
+
+// Groups for the Changes list, in reading order.
+const TL_GROUPS = [
+  ['Moves', r => (r.kind === 'cast' || r.kind === 'player') && r.field === 'location' || r.kind === 'visited'],
+  ['People', r => r.kind === 'cast' || r.kind === 'player'],
+  ['Items', r => r.kind === 'item' || r.kind === 'inventory'],
+  ['Flags', r => r.kind === 'flag'],
+  ['Clocks', r => r.kind === 'clock'],
+  ['Threads', r => r.kind === 'thread'],
+  ['Steps', r => r.kind === 'step' || r.kind === 'progress'],
+  ['Endings and slack', r => r.kind === 'ending'],
+  ['Director beats', r => r.kind === 'beat'],
+];
+
+function turnChanges(turn) {
+  const T = TLdata(), start = turn === T.first;
+  const rows = T.rows.filter(r => r.turn === turn);
+  const time = rows.find(r => r.kind === 'time');
+  const clock = (data.clock || []).find(c => c.turn === turn);
+  const left = rows.filter(r => r.kind !== 'time');
+  let html = `<div class="tl-head">${start ? 'Start values' : time ? `Clock ${esc(tlTime(time.old))} → <b>${esc(tlTime(time.new, turn))}</b>` : 'No time passed'}`
+    + `${!start && clock?.elapsed ? ` <span class="muted">(+${fmtMin(clock.elapsed, clock.unit)})</span>` : ''}`
+    + `${(data.transcript || []).some(t => t.turn === turn) ? ` · <a class="tl-read" data-read="${turn}">Read ${turnName(turn).toLowerCase()} ›</a>` : ''}</div>`;
+  if (!left.length) return html + `<p class="muted small">Nothing tracked changed${start ? '' : ' in this turn (talk and looking change only the ledger)'}.</p>`;
+  const used = new Set();
+  for (const [label, test] of TL_GROUPS) {
+    const g = left.filter(r => !used.has(r) && test(r));
+    g.forEach(r => used.add(r));
+    const lines = g.map(r => rowText(r, start, rows)).filter(Boolean);
+    if (!lines.length) continue;
+    html += `<details class="tl-group"${start ? '' : ' open'}><summary>${label} <span class="muted">${lines.length}</span></summary><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul></details>`;
+  }
+  const rest = left.filter(r => !used.has(r)).map(r => rowText(r, start, rows)).filter(Boolean);
+  if (rest.length) html += `<details class="tl-group" open><summary>Other <span class="muted">${rest.length}</span></summary><ul>${rest.map(l => `<li>${l}</li>`).join('')}</ul></details>`;
+  return html;
+}
+
+function showTimeline(gm) {
+  const panel = document.getElementById('tl-panel'), banner = document.getElementById('asof');
+  const tl = gm && !PLAYER_ONLY ? data.timeline : null;
+  panel.hidden = !tl;
+  banner.hidden = !past;
+  if (!tl) { tlStop(); return; }
+  const bar = document.getElementById('tl-bar'), ch = document.getElementById('tl-changes');
+  if (tl.error) { bar.hidden = true; ch.innerHTML = `<p class="neg small">The timeline replay failed: ${esc(tl.error)}. Run <code>python Tools/engine/timeline.py ${esc(GAME)} --check</code>.</p>`; return; }
+  bar.hidden = false;
+  const T = tlTurns(), turn = past ? past.turn : T[T.length - 1], i = T.indexOf(turn);
+  tlRange.max = T.length - 1; tlRange.value = i;
+  document.getElementById('tl-prev').disabled = i <= 0;
+  document.getElementById('tl-next').disabled = i >= T.length - 1;
+  document.getElementById('tl-latest').disabled = !past;
+  const tr = (data.transcript || []).find(t => t.turn === turn);
+  const title = tr && tr.narrations[pid] !== undefined ? chapterTitle(tr).replace(/^Turn \d+:\s*/, '') : '';
+  const time = tlTime(tlStateAt(turn).get(tlKey('time', '', 'time')), turn);
+  document.getElementById('tl-label').innerHTML = `<b>${turnName(turn)}</b>${time ? ` · ${esc(time)}` : ''}${title ? ` · <span class="muted">${esc(clip(title, 60))}</span>` : ''}`
+    + `<span class="muted small tl-of">${i + 1} of ${T.length}${past ? '' : ' · latest'}</span>`;
+  ch.innerHTML = turnChanges(turn);
+  if (past) banner.innerHTML = `Showing <b>${turnName(past.turn).toLowerCase()}</b>${past.time ? ` · ${esc(past.time)}` : ''}, not the latest (turn ${T[T.length - 1]}) <button data-tl-latest>Latest</button>`;
+}
+
+function tlGo(turn) {
+  const T = tlTurns();
+  if (!T.length) return;
+  tlTurn = turn === T[T.length - 1] ? null : turn;
+  render();
+}
+const tlStep = d => { const T = tlTurns(), i = T.indexOf(past ? past.turn : T[T.length - 1]); tlGo(T[Math.max(0, Math.min(T.length - 1, i + d))]); };
+function tlStop() { clearInterval(tlTimer); tlTimer = 0; document.getElementById('tl-play').textContent = 'Play'; }
+function tlPlay() {
+  if (tlTimer) { tlStop(); return; }
+  const T = tlTurns();
+  if (!past) tlGo(T[0]);                        // from the latest, play from the start
+  document.getElementById('tl-play').textContent = 'Pause';
+  tlTimer = setInterval(() => { tlStep(1); if (!past) tlStop(); }, 1200);
+}
+tlRange.addEventListener('input', () => { tlStop(); tlGo(tlTurns()[+tlRange.value]); });
+document.getElementById('tl-prev').addEventListener('click', () => { tlStop(); tlStep(-1); });
+document.getElementById('tl-next').addEventListener('click', () => { tlStop(); tlStep(1); });
+document.getElementById('tl-play').addEventListener('click', tlPlay);
+document.getElementById('tl-latest').addEventListener('click', () => { tlStop(); tlGo(null); });
+gmBox.addEventListener('change', () => { tlStop(); tlTurn = null; });
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-tl]');
+  if (go) { tlStop(); tlGo(+go.dataset.tl); return; }
+  if (e.target.closest('[data-tl-latest]')) { tlStop(); tlGo(null); return; }
+  const rd = e.target.closest('[data-read]');
+  if (rd) {
+    if (storyMode !== 'full') setStoryMode('full');
+    setView('story');
+    toEntry(document.getElementById('turn-' + rd.dataset.read));
+  }
+});
+
+// ---------- entity history (detail panel) ----------
+// Every change to one node across the game: a character's moves, status and notes, and items handed to or taken
+// from them; a player's moves, condition, gear and first visits; an item's places; a location's comings and goings.
+function historyRows(n) {
+  const id = n.id, rows = TLdata().rows;
+  const holds = r => r.kind === 'item' && r.field === 'where' && (r.new === id || r.old === id);
+  if (n.type === 'item') return rows.filter(r => r.kind === 'item' && r.id === id);
+  if (n.type === 'location') return rows.filter(r => ((r.kind === 'cast' || r.kind === 'player') && r.field === 'location' || holds(r)) && (r.new === id || r.old === id)
+    || r.kind === 'visited' && r.field === id);
+  if (n.type === 'player') return rows.filter(r => ['player', 'inventory', 'visited'].includes(r.kind) && r.id === id || holds(r));
+  return rows.filter(r => r.kind === 'cast' && r.id === id || holds(r));
+}
+
+function historyList(rows) {
+  const T = TLdata(), cur = past ? past.turn : T.turns[T.turns.length - 1] ?? T.first;
+  const byTurn = new Map();
+  rows.forEach(r => (byTurn.get(r.turn) || byTurn.set(r.turn, []).get(r.turn)).push(r));
+  let html = '';
+  for (const [t, rs] of byTurn) {
+    const all = T.rows.filter(r => r.turn === t);
+    const lines = rs.map(r => rowText(r, t === T.first, all)).filter(Boolean);
+    if (!lines.length) continue;
+    html += `<li class="${t === cur ? 'now' : t > cur ? 'later' : ''}"><a class="turn tl-turn" data-tl="${t}" title="Show the map at this turn">${t === T.first ? 'start' : turnTag(t)}</a> ${lines.join('; ')}</li>`;
+  }
+  return html ? `<ul class="tl-hist">${html}</ul>` : '<p class="muted small">No tracked changes.</p>';
+}
+
+function entityHistory(n) {
+  const rows = historyRows(n);
+  const moves = rows.filter(r => r.turn !== TLdata().first).length;
+  return `<details class="tl-history" open><summary><h4>History <span class="gm-tag">GM</span> <span class="muted small">${moves} change${moves === 1 ? '' : 's'}</span></h4></summary>`
+    + `<p class="muted small">From the timeline. Click a turn to see the map then.</p>${historyList(rows)}</details>`;
+}
+
+function clockHistory(cid) {
+  const c = (data.clocks || []).find(x => x.id === cid);
+  const rows = TLdata().rows.filter(r => r.kind === 'clock' && r.id === cid);
+  const vals = rows.filter(r => r.field === 'value');
+  // a step line of the clock's value per turn
+  const T = tlTurns(), max = Math.max(1, c?.max || 0, ...vals.map(r => +r.new || 0));
+  let v = 0, svg = '';
+  if (T.length > 1 && vals.length) {
+    const W = 330, H = 70, L = 8, R = 8, top = 6, bot = 14, x = i => L + i * (W - L - R) / (T.length - 1), y = k => H - bot - k / max * (H - top - bot);
+    const pts = T.map((t, i) => { const r = vals.find(z => z.turn === t); if (r) v = +r.new || 0; return [x(i), y(v), t, v]; });
+    svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c?.name || cid)} by turn"><line x1="${L}" x2="${W - R}" y1="${y(max)}" y2="${y(max)}" class="grid"/>`
+      + `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" class="grid"/>`
+      + `<path d="${pts.map(([px, py], i) => `${i ? 'H' + px + 'V' : 'M' + px + ','}${py}`).join('')}" fill="none" stroke="var(--s1)" stroke-width="2"/>`
+      + (cur => cur ? `<line x1="${cur[0]}" x2="${cur[0]}" y1="${top}" y2="${H - bot}" class="tl-now"/><circle cx="${cur[0]}" cy="${cur[1]}" r="3.5" fill="var(--gm)"/>` : '')(past && pts.find(p => p[2] === past.turn))
+      + pts.map(([px, py, t, k]) => `<circle cx="${px}" cy="${py}" r="6" fill="transparent" data-tl="${t}"><title>${turnName(t)}: ${k} of ${max}</title></circle>`).join('')
+      + `<text x="${W - R}" y="${y(max) - 2}" class="axis" text-anchor="end">${max}</text><text x="${L}" y="${H - 2}" class="axis">${T[0]}</text><text x="${W - R}" y="${H - 2}" class="axis" text-anchor="end">${T[T.length - 1]}</text></svg>`;
+  }
+  return `<h3>${esc(c?.name || cid)}</h3><p class="muted">clock · ${esc(c?.kind || '')}${c ? ` · now ${c.value}/${c.max}` : ''}${c?.full ? ` · full: ${esc(c.full)}` : ''}</p>`
+    + svg + `<h4>History <span class="gm-tag">GM</span></h4>${historyList(rows)}`;
+}

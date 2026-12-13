@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
 <title>Game Viewer</title>
-<link rel="stylesheet" href="../../style.css?v=446c034dd0">
+<link rel="stylesheet" href="../../style.css?v=47a80a7b34">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 <script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
 </head>
@@ -33,6 +33,7 @@
 <main>
   <section id="map-panel">
     <div id="map"></div>
+    <div id="asof" hidden></div>
     <div id="legend"></div>
   </section>
   <section id="story-panel">
@@ -63,6 +64,19 @@
   <section id="stats-panel"><div id="stats-scroll"><article id="stats"></article></div></section>
   <section id="debrief-panel"><div id="debrief-scroll"><article id="debrief"></article></div></section>
   <aside>
+    <section id="tl-panel" hidden><h2>Timeline <span class="gm-tag">GM</span></h2>
+      <div id="tl-bar">
+        <div class="tl-ctl">
+          <button id="tl-prev" title="Previous turn" aria-label="Previous turn">‹</button>
+          <button id="tl-play" title="Step through the turns">Play</button>
+          <button id="tl-next" title="Next turn" aria-label="Next turn">›</button>
+          <input type="range" id="tl-range" min="0" max="0" step="1" aria-label="Turn">
+          <button id="tl-latest" title="Back to the latest turn">Latest</button>
+        </div>
+        <div id="tl-label"></div>
+      </div>
+      <div id="tl-changes"></div>
+    </section>
     <section><h2>Detail</h2><div id="detail"></div></section>
     <section><h2>Inventory</h2><div id="inventory"></div></section>
     <section id="paths-panel" hidden><h2>Paths <span class="gm-tag">GM</span></h2><div id="paths"></div></section>
@@ -71,6 +85,6 @@
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <script>window.VIEWER_PUBLISHED = {"game": "ice_core_tom_g1", "player": "kit", "root": "../../"};</script>
-<script src="../../app.js?v=ab5f1815a4"></script>
+<script src="../../app.js?v=31b3e6dfdf"></script>
 </body>
 </html>
