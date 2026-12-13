@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 40,
- "time": "11:49",
+ "turn": 41,
+ "time": "11:53",
  "players": [
   {
    "id": "kit",
@@ -3127,6 +3127,76 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 41,
+   "text": "[[kit|Kit]] brushed off Vance and asked [[sam-okoye|Sam]] if he is making something. Sam said he doesn't make, he keeps: 'The ice keeps what you give it.' Aki gave him Sam; nothing wasted.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 41,
+   "text": "Inside, [[teddy-vance|Vance]] shouted that the [[backup-set|set]]'s crystal slot is clear, and asked Holt for light on the [[long-wire|aerial]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "backup-set",
+    "long-wire"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 41,
+   "text": "[[sam-okoye|Sam]] said 'I asked nice' and drove the shovel through the last [[snowcat-batteries|snowcat battery]] again and again, unnaturally fast, until it was split to the snow. Both batteries are destroyed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 41,
+   "text": "[[sam-okoye|Sam]] stood up, seeming taller, dropped the shovel and stepped back from the hatch, saying 'See you at the plane, Kit.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 41,
+   "text": "[[rasmus-holt|Holt]] came up the hatch ladder with the [[revolver|revolver]] levelled at Sam's chest and asked Kit to say the word.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "revolver"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3368,6 +3438,12 @@
    "turn": 40,
    "time": "11:49",
    "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 41,
+   "time": "11:53",
+   "elapsed": 4.0,
    "unit": "min"
   }
  ],
@@ -3742,11 +3818,20 @@
   {
    "turn": 41,
    "moves": {
-    "kit": "# Move: tom, Turn 041\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 041\n\nSay \"Never mind Vance. You know him, can't even toast bread without it burning. Are you making something Sam?\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 041: The Shovel\n\n\"Never mind Vance. You know him, he can't even make toast without burning it. Are you making something, Sam?\"\n\nSam grins. \"Making something.\" He turns the words over. \"Like what, man? A nest? Little eggs in the snow?\" He laughs, and the laugh goes on a beat too long. \"No. I don't make. I *keep*. Aki said it to Holt at dinner, you know that? 'The ice keeps what you give it.' Old Danish saying.\" His eyes are bright and fond. \"He gave me Sam. Now I've got Sam. Nothing wasted.\"\n\nBelow, the scraping has stopped. There's a clatter of something hard dropped on a tin floor, then Vance, triumphant and much too loud:\n\n\"*Slot's clear!* Rasmus, give me light on this aerial.\"\n\nSam closes his eyes for a second, like a man hearing bad news on the phone.\n\n\"I asked nice,\" he says.\n\nThe shovel comes down.\n\nHe doesn't swing it like a man. There's no wind-up. It just drops, with his whole weight behind it, much too fast. The blade goes through the battery's top like it's cardboard. There's a crack and a hiss, and a gout of white vapour, and the sharp stink of acid on the cold air. He pulls the blade out and drives it in again, and again, until the case is split right down to the snow.\n\nThen he stands up. He's taller than you remember. He lets the shovel fall.\n\nHolt comes up the ladder fast, his hood and then his shoulders and the revolver out over the hatch rim, levelled at Sam's chest. It's steady.\n\nSam takes one step back, away from the glow of the hatch. Then another. The snow behind him is bright now and empty, all the way to the edge of the world.\n\n\"See you at the plane, Kit,\" he says.\n\nHolt doesn't take his eye off the sights. \"Kit,\" he says, very low. \"Say the word.\"\n\nYour watch says 11:53.\n"
+   }
+  },
+  {
+   "turn": 42,
+   "moves": {
+    "kit": "# Move: tom, Turn 042\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "6ab6d64f03ce",
- "generated": "2026-12-13T21:41:36"
+ "version": "2cdb2e221614",
+ "generated": "2026-12-13T21:49:46"
 }
