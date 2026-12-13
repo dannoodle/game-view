@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 39,
- "time": "11:44",
+ "turn": 40,
+ "time": "11:49",
  "players": [
   {
    "id": "kit",
@@ -263,7 +263,7 @@
     "snowcat-batteries": "tern-one",
     "engel-office": "main-hut",
     "crystals": "main-hut",
-    "backup-set": "main-hut",
+    "backup-set": "tern-one",
     "core-jar": "main-hut",
     "lab-notebook": "cold-lab"
    },
@@ -281,7 +281,7 @@
     "aki-lindqvist": 30,
     "kit": 39,
     "rasmus-holt": 37,
-    "teddy-vance": 37,
+    "teddy-vance": 40,
     "sam-okoye": 39
    },
    "present": [
@@ -3045,6 +3045,88 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[kit|Kit]] asked [[sam-okoye|Sam]] what he is and what he wants.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[sam-okoye|Sam]] said he is Sam, with all Sam's memories (his mother Grace, a '67 Dodge with no reverse, scared of dentists). Before Sam 'it was dark for a long, long time. Then Aki warmed me up.' For a moment his face went still and empty.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[sam-okoye|Sam]] said he wants what Kit wants: to get off the ice and go where there are people, lots of people. 'You'd hardly notice the difference. Sam doesn't.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "Inside @[[tern-one|Tern One]] [[teddy-vance|Vance]] is working at the jammed [[backup-set|set]] with a tool and called up that he's got a bit of it out.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one",
+    "teddy-vance",
+    "backup-set"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[sam-okoye|Sam]] raised the shovel back over the last whole [[snowcat-batteries|battery]] and asked Kit to tell Teddy to stop.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "The sky to the south has thinned to bright grey, with a smudge of real light low over the ice.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3280,6 +3362,12 @@
    "turn": 39,
    "time": "11:44",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 40,
+   "time": "11:49",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -3645,11 +3733,20 @@
   {
    "turn": 40,
    "moves": {
-    "kit": "# Move: tom, Turn 040\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 040\n\nSay \"okay Sam. What are you and what do you want?\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 040: What Sam Wants\n\n\"Okay, Sam. What are you, and what do you want?\"\n\nHe thinks about it. He actually seems to, head on one side, the way Sam always did when the crossword got hard.\n\n\"What am I.\" He smiles. \"I'm Sam. Go on, ask me anything. My mom's name is Grace. My first car was a '67 Dodge with no reverse. I'm scared of dentists and I cried at the end of *Old Yeller*, and I've never told anybody that but you, just now.\" He says it all in the same easy voice. \"It's all in here. All of it. Every bit of him.\"\n\nHe taps the side of his hood with one rimed finger.\n\n\"Before Sam...\" For the first time he stops for a moment, and his face does nothing at all, just stays there in the cold like a photograph. Then the smile comes back. \"It was dark for a long time, man. A long, long time. Then Aki warmed me up.\"\n\nBelow in the hatch, metal scrapes on metal. Somebody is working at something with a tool, in short angry strokes. Vance.\n\n\"What do I want.\" Sam looks past you, south, at the sky. The white up there has thinned to a pale bright grey, and behind it, low over the ice, there's a smudge of real light. \"Same as you. Get off this ice. Go where there's people. Lots of people.\" He looks back at you. \"Is that so bad? You'd hardly notice the difference. Sam doesn't.\"\n\nThe scraping below gets faster. Then comes a grunt, and a sharp *crack*.\n\nSam's eyes go to the hatch. Very slowly, he lifts the shovel off his knees and sets the blade back over the battery, an inch above it, the way it was before.\n\n\"Tell Teddy to stop that,\" he says pleasantly. \"Please.\"\n\nFrom inside, muffled, Vance says, \"Got a bit of it out.\"\n\nYour watch says 11:49.\n"
+   }
+  },
+  {
+   "turn": 41,
+   "moves": {
+    "kit": "# Move: tom, Turn 041\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "c0ec5f009f8f",
- "generated": "2026-12-13T21:06:48"
+ "version": "6ab6d64f03ce",
+ "generated": "2026-12-13T21:41:36"
 }
