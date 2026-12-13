@@ -2996,7 +2996,7 @@
   {
    "turn": 31,
    "moves": {
-    "kit": "# Move: tom, Turn 031\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 031\n\nReturn to the main hall and check in with the team\n"
    },
    "narrations": {
     "kit": "# Turn 031: Sweet Tea\n\nYou lead them back up the trench, past the smashed lamp, with smoke following along the ceiling. Nobody says anything until the mess door is shut behind the four of you.\n\nThe mess is the warmest place you've been in an hour. The galley stove still ticks over the ashes of Vance's jar. Engel's tin sits on the table under the lamp, lid closed, where she left it. The sled waits by the north door with the two snowcat batteries lashed under the tarp, and beside it two jerrycans, one with a chalked **T**.\n\n\"Everyone all right?\"\n\nHolt answers first by filling the kettle. \"No,\" he says mildly. \"But I'll make tea. Sugar in it, lots. You'll all drink it.\" He sets the kettle on the stove, and under his breath he starts to hum, the same slow Danish tune he hums over the porridge every morning. His hands are steady now.\n\nVance sits down hard on the bench and pulls his gloves off with his teeth. \"I'm fine,\" he says, loud. Then, quieter: \"That noise it made. Same as the jar.\" He looks at you. \"Sam was in there with Aki five days. Walking around with us. Eating with us.\"\n\nEngel hasn't sat. She stands by the table with one hand on the tin, rubbing her thumb over the worn label. Her eyes are red from the smoke, or not from the smoke. \"And where is Sam now, would you say?\" she asks. \"An hour gone. Four hundred metres. What do you suppose he's been doing for an hour?\"\n\nNobody answers her.\n\nHolt crosses to the north door and wipes the frost off its little window with his sleeve. Outside, for the first time today, you can see something: the guide rope post, a dark stroke in the white, maybe twenty metres off. Then the snow closes over it again.\n\n\"It's coming down faster than I said,\" Holt murmurs. \"Half an hour, you'd see the first flag.\"\n\nThe wall clock over the galley says 10:30. Your watch says 10:34.\n\nEngel picks up the tin and holds it out to you across the table.\n"
@@ -3019,6 +3019,6 @@
    "narrations": {}
   }
  ],
- "version": "b35f30704686",
- "generated": "2026-12-13T16:12:57"
+ "version": "f460bffe32c0",
+ "generated": "2026-12-13T16:13:03"
 }
