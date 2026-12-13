@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 37,
- "time": "11:35",
+ "turn": 38,
+ "time": "11:38",
  "players": [
   {
    "id": "kit",
@@ -273,10 +273,10 @@
    "last_seen": {
     "marit-engel": 37,
     "aki-lindqvist": 30,
-    "kit": 37,
+    "kit": 38,
     "rasmus-holt": 37,
     "teddy-vance": 37,
-    "sam-okoye": 37
+    "sam-okoye": 38
    },
    "present": [
     "marit-engel",
@@ -2867,6 +2867,77 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 38,
+   "text": "[[kit|Kit]] invited [[sam-okoye|Sam]] to come inside @[[tern-one|Tern One]] to talk and play cards like old times.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "[[sam-okoye|Sam]] laughed, said Kit still owes him eleven dollars from New Year's, and refused: not down a hole with four people, a kerosene heater and a lighter. He said he saw the smoke from the station.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "[[sam-okoye|Sam]] offered a deal: the four go inside and warm Engel; he stays at the [[sled|sled]] with the last whole [[snowcat-batteries|battery]]; nobody touches the radio; when the plane lands he flies with them to Sondrestrom and nobody else gets hurt.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "sled",
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "[[marit-engel|Engel]] is getting worse: teeth chattering, grip loosening, blinking slowly. [[rasmus-holt|Holt]] said she needs to be inside now. [[teddy-vance|Vance]] said Sam won't go near the heater.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "The wind has almost stopped. A faint long low drone sounds from far to the south.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3089,6 +3160,12 @@
   {
    "turn": 37,
    "time": "11:35",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 38,
+   "time": "11:38",
    "elapsed": 3.0,
    "unit": "min"
   }
@@ -3437,11 +3514,20 @@
   {
    "turn": 38,
    "moves": {
-    "kit": "# Move: tom, Turn 038\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 038\n\nSay \"hey buddy. It's mighty cold out here for us. How about we go inside and have a chat. Play some cards, just like old times\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 038: Old Times\n\n\"Hey, buddy. It's mighty cold out here for us. How about we go inside and have a chat? Play some cards, just like old times.\"\n\nVance turns his head and stares at you. Holt doesn't take his eyes off Sam.\n\nSam laughs. It's a good laugh, Sam's, the one that used to come through the radio room wall at two in the morning. \"Cards. Sure. You still owe me eleven bucks from New Year's.\" He doesn't get up. The shovel blade doesn't move from above the battery. \"Down a hole with you four, a kerosene heater and a lighter? Come on, Kit. I've seen what you do with a match today. I saw the smoke.\"\n\nHe tips his head toward the hatch.\n\n\"Tell you what, though. You're right about the cold.\" His eyes go past you to Engel. \"Boss lady's about done. Look at her. You go on in, all of you, get that heater going, warm her up. I'll stay right here with this.\" He taps the battery case with the edge of the shovel. *Tock.* \"Nobody touches the radio. Nobody needs to. Plane lands, I walk over with you, we all sit down and fly to Sondrestrom. Nobody else gets hurt. That's the deal.\"\n\nBehind you Engel's teeth are chattering, loud and fast. Her grip on your parka has gone loose. When you glance back she's looking at the hatch, not at Sam, and blinking slowly.\n\n\"Kit,\" Holt says quietly, without turning. \"She needs to be inside. Now, not in ten minutes.\"\n\n\"He won't go in,\" Vance mutters. \"It's the heater. He won't go near it.\"\n\nSam smiles at Vance as though he's said something kind.\n\nThe wind has almost stopped. In the quiet you can hear the cracked battery hissing on the snow, and very faintly, from somewhere far to the south, a long low drone that might be the wind on the ice, or might not.\n\nYour watch says 11:38.\n"
+   }
+  },
+  {
+   "turn": 39,
+   "moves": {
+    "kit": "# Move: tom, Turn 039\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "b92ed40ff641",
- "generated": "2026-12-13T20:45:03"
+ "version": "88b809a6ac66",
+ "generated": "2026-12-13T20:57:41"
 }
