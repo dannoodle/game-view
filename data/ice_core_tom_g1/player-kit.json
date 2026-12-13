@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 36,
- "time": "11:32",
+ "turn": 37,
+ "time": "11:35",
  "players": [
   {
    "id": "kit",
@@ -247,14 +247,14 @@
     "kit": "tern-one",
     "rasmus-holt": "tern-one",
     "teddy-vance": "tern-one",
-    "sam-okoye": "main-hut",
+    "sam-okoye": "tern-one",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
     "logbook": "tern-one",
     "sled": "tern-one",
     "flare-gun": "generator-shed",
-    "snowcat-batteries": "rope-end",
+    "snowcat-batteries": "tern-one",
     "engel-office": "main-hut",
     "crystals": "main-hut",
     "backup-set": "main-hut",
@@ -271,16 +271,17 @@
     "tern-one"
    ],
    "last_seen": {
-    "marit-engel": 35,
+    "marit-engel": 37,
     "aki-lindqvist": 30,
-    "kit": 35,
-    "rasmus-holt": 35,
-    "teddy-vance": 35,
-    "sam-okoye": 21
+    "kit": 37,
+    "rasmus-holt": 37,
+    "teddy-vance": 37,
+    "sam-okoye": 37
    },
    "present": [
     "marit-engel",
     "rasmus-holt",
+    "sam-okoye",
     "teddy-vance"
    ]
   }
@@ -2788,6 +2789,84 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 37,
+   "text": "[[kit|Kit]], [[teddy-vance|Vance]], [[marit-engel|Engel]] and [[rasmus-holt|Holt]] climbed back over the crest of @[[tern-one|the Tern One drift]] following the marks. Engel is gasping; Holt is helping her.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "marit-engel",
+    "rasmus-holt",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "@[[tern-one|At the hatch pit]] [[sam-okoye|Sam Okoye]] kneels at the [[sled|sled]], furred white with rime, the tarp thrown back. He holds the sled's shovel raised over the second [[snowcat-batteries|snowcat battery]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one",
+    "sam-okoye",
+    "sled",
+    "snowcat-batteries"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "One [[snowcat-batteries|snowcat battery]] lies on the snow, its case split open top to bottom and steaming. The other is still on the sled, apparently whole.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "[[sam-okoye|Sam]] talked in his own easy voice: no fog of breath in front of his face, while the four's breaths stream in the wind. He told Kit not to do anything dumb: let the plane come and everyone go home, or he makes it a long cold walk. 'Your call.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "[[rasmus-holt|Holt]] has the [[revolver|revolver]] up in both hands, not quite aimed. [[marit-engel|Engel]] has hold of the back of Kit's parka.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "revolver",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3005,6 +3084,12 @@
    "turn": 36,
    "time": "11:32",
    "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 37,
+   "time": "11:35",
+   "elapsed": 3.0,
    "unit": "min"
   }
  ],
@@ -3343,11 +3428,20 @@
   {
    "turn": 37,
    "moves": {
-    "kit": "# Move: tom, Turn 037\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 037\n\nFollow the trail\n"
+   },
+   "narrations": {
+    "kit": "# Turn 037: Sam\n\nYou go straight up the marks, the short way, with the others behind you. The drift is steeper on this side. You kick steps, and your thighs burn. Behind you Engel is breathing in short hard gasps, and you hear Holt telling her *one more, one more*.\n\nThen your head comes over the crest and you see the hatch pit, fifteen metres below. The sled is beside it.\n\nSam is kneeling at the sled.\n\nHe's white. Rime has grown over him like fur, over his hood, his shoulders, the backs of his gloves, as if he's been sitting out here for a week. The tarp is thrown back. One of the snowcat batteries is out on the snow on its side. Its case has split open from top to bottom, and something pale is steaming out of the crack. He has the sled's shovel in both hands, blade down, raised over the second battery.\n\nHe stops and looks up at you.\n\n\"Hey, man,\" he says. It's Sam's voice, easy and warm, a little hoarse, carrying clearly in the lull. \"Cold one, huh?\"\n\nBehind you, Vance comes over the crest and says one word you don't catch. Holt comes up beside you with the revolver held out in both hands. It's steady, but not quite pointed yet.\n\nSam's mouth is open. He's talking, and he's been running and digging, and four of your breaths are streaming into the wind beside your heads.\n\nIn front of his face there's nothing at all.\n\n\"Don't do anything dumb, Kit,\" he says. He doesn't move the shovel. \"I'm not hurting anybody. Look at me. I'm sitting here. Plane comes, we all go home, the ice keeps its secrets.\" He smiles. His smile is exactly right. \"Or I can make this a long, cold walk for all of us. Your call, man. You always did like being the one who decides.\"\n\nThe blade hangs over the second battery.\n\nEngel's hand closes on the back of your parka.\n\nYour watch says 11:35.\n"
+   }
+  },
+  {
+   "turn": 38,
+   "moves": {
+    "kit": "# Move: tom, Turn 038\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "3c1b53d27d26",
- "generated": "2026-12-13T20:11:48"
+ "version": "b92ed40ff641",
+ "generated": "2026-12-13T20:45:03"
 }
