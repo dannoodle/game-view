@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 38,
- "time": "11:38",
+ "turn": 39,
+ "time": "11:44",
  "players": [
   {
    "id": "kit",
@@ -156,6 +156,11 @@
    "name": "Backup HF set"
   },
   {
+   "id": "long-wire",
+   "type": "item",
+   "name": "Long-wire antenna"
+  },
+  {
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
@@ -228,6 +233,7 @@
     "kit",
     "lab-notebook",
     "logbook",
+    "long-wire",
     "main-hut",
     "main-set",
     "marit-engel",
@@ -271,12 +277,12 @@
     "tern-one"
    ],
    "last_seen": {
-    "marit-engel": 37,
+    "marit-engel": 39,
     "aki-lindqvist": 30,
-    "kit": 38,
+    "kit": 39,
     "rasmus-holt": 37,
     "teddy-vance": 37,
-    "sam-okoye": 38
+    "sam-okoye": 39
    },
    "present": [
     "marit-engel",
@@ -2938,6 +2944,107 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[kit|Kit]] sent everyone inside @[[tern-one|Tern One]] to warm [[marit-engel|Engel]] and stayed outside with [[sam-okoye|Sam]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "tern-one",
+    "marit-engel",
+    "sam-okoye"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[teddy-vance|Vance]] broke the hatch free; a ladder leads down into the dark, colder air. [[rasmus-holt|Holt]] helped [[marit-engel|Engel]] down; Vance took her below. Engel said only 'Moran'.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[rasmus-holt|Holt]] stays on the ladder with the [[revolver|revolver]], hood just showing at the hatch, which stays open: Kit shouts and he comes up.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "revolver"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[sam-okoye|Sam]] rested the shovel across his knees, an inch from the last whole [[snowcat-batteries|battery]]. He sighed with no breath showing, called Kit's choice practical, and asked if the [[flare-gun|flare gun]] is still in Kit's pocket.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "snowcat-batteries",
+    "flare-gun"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "Below, a kerosene heater was lit; its glow shows at the hatch. Sam leaned back an inch from it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[teddy-vance|Vance]] called up that the [[backup-set|Tern One set]]'s crystal slot has something rammed into it, packed solid, and the [[long-wire|aerial]] has been cut clean through in three places.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "backup-set",
+    "long-wire"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[sam-okoye|Sam]] shrugged: 'Told you. Nobody needs the radio.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3167,6 +3274,12 @@
    "turn": 38,
    "time": "11:38",
    "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 39,
+   "time": "11:44",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -3523,11 +3636,20 @@
   {
    "turn": 39,
    "moves": {
-    "kit": "# Move: tom, Turn 039\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 039\n\nsay \"Everyone, get inside. Get Engel warm.\"\nStay with Sam\n"
+   },
+   "narrations": {
+    "kit": "# Turn 039: The Deal\n\n\"Everyone, get inside. Get Engel warm.\"\n\nNobody moves for a second. Then Vance swears under his breath, slides down the drift to the pit and wrenches at the hatch ring. The ice around the frame cracks like a pistol shot. The cover comes up. Below it a ladder drops into the dark, and stale air breathes out, colder than the outside.\n\nHolt half carries Engel down the slope. She lets him. At the hatch she gets one boot on the ladder and stops, and her white face turns toward you.\n\n\"Moran,\" she says. It's all she manages.\n\nVance takes her weight from below, and she's gone.\n\nHolt is last. He stands at the edge of the pit with the revolver, looking from you to Sam and back. He doesn't like it. You can see that he doesn't. \"I'll be on the ladder,\" he says. \"Hatch stays open. You shout, I'm up.\" He climbs down until only his hood shows above the frame, and stops there.\n\nThen it's the two of you.\n\nSam watches the hatch until Holt's hood settles. Then he lets out a long, comfortable sigh, and no breath comes with it. He shifts on his knees in the snow and rests the shovel across his thighs. The blade is still an inch from the battery.\n\n\"Good call,\" he says. \"You were always the practical one.\" He looks at your parka pocket. \"That flare gun still in there? I'd have brought it too.\"\n\nBelow you, a match scratches. A moment later there's the cough and roar of a kerosene heater catching, and a faint orange glow comes up out of the hatch. Sam's face doesn't change, but he leans back an inch, away from it.\n\nThen a torch beam swings across the dark down there, and Vance's voice comes up, flat and loud.\n\n\"Kit. The set. Somebody's rammed something into the crystal slot, it's packed solid. And the aerial's been cut. Clean through, three places.\"\n\nSam doesn't look at the hatch. He looks at you, and he shrugs, sorry and easy.\n\n\"Told you,\" he says. \"Nobody needs the radio.\"\n\nYour watch says 11:44.\n"
+   }
+  },
+  {
+   "turn": 40,
+   "moves": {
+    "kit": "# Move: tom, Turn 040\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "88b809a6ac66",
- "generated": "2026-12-13T20:57:41"
+ "version": "c0ec5f009f8f",
+ "generated": "2026-12-13T21:06:48"
 }
