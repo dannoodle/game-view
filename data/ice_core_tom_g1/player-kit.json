@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 35,
- "time": "11:24",
+ "turn": 36,
+ "time": "11:32",
  "players": [
   {
    "id": "kit",
@@ -251,7 +251,7 @@
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
-    "logbook": "engel-office",
+    "logbook": "tern-one",
     "sled": "tern-one",
     "flare-gun": "generator-shed",
     "snowcat-batteries": "rope-end",
@@ -2729,6 +2729,65 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 36,
+   "text": "[[kit|Kit]] checked the group for cold. [[teddy-vance|Vance]] is warm from hauling; [[rasmus-holt|Holt]] is fine. [[marit-engel|Engel]] is shivering hard; two fingertips on one hand are waxy white (thin office gloves). She refuses to be sent anywhere alone. Holt said she has about ten more minutes outside before it gets serious.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "[[kit|Kit]] has two numb patches on his cheekbones.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "The four followed the trough over the crest of @[[tern-one|the Tern One drift]] into the lee. There someone had dug a man-sized hollow, now empty, its walls with no glaze or frost of breath. The station [[logbook|logbook]] lies beside it, frozen to the snow.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one",
+    "logbook"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "From the hollow a fresh line of marks leads straight back over the crest toward the hatch. From the lee the hatch, the [[sled|sled]] and the [[snowcat-batteries|batteries]] can't be seen. Metal rang once on something hard from over the drift.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sled",
+    "snowcat-batteries"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2940,6 +2999,12 @@
    "turn": 35,
    "time": "11:24",
    "elapsed": 11.0,
+   "unit": "min"
+  },
+  {
+   "turn": 36,
+   "time": "11:32",
+   "elapsed": 8.0,
    "unit": "min"
   }
  ],
@@ -3269,11 +3334,20 @@
   {
    "turn": 36,
    "moves": {
-    "kit": "# Move: tom, Turn 036\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 036\n\nAssess the group and self. If nobody is dangerously cold then follow the trough\n"
+   },
+   "narrations": {
+    "kit": "# Turn 036: The Hollow\n\nYou go down the line, face to face, the way you'd check a crew on a long tow.\n\nVance is the warmest of you: red-faced and steaming from the harness, swearing at the cold, which is a good sign. Holt's eyes are clear. He holds out his free hand and works the fingers for you without being asked. He's done this before.\n\nEngel is shaking. Long hard shivers, all the way from her shoulders. Her gloves are thin office leather over wool, and when you make her pull one off, the tips of two fingers are waxy white. She stares at them. Her speech is still sharp, though, and she can count back from twenty for you without a slip.\n\n\"I'm *fine*,\" she says through her teeth. \"Don't you dare send me anywhere alone.\"\n\nHolt rubs her hand between his own and pushes it into her armpit. \"Ten more minutes outside, she's fine,\" he says. \"After that she's not.\"\n\nYou touch your own face. Two patches on your cheekbones have no feeling at all.\n\nNobody is dangerous yet, though it's close. You lead them off along the trough.\n\nIt's easy walking in the scoops. The trough runs along the crest of the drift and then drops down the far side into the lee, where the wind falls away to almost nothing and the sudden quiet rings in your ears. Here, under the curl of the drift, someone has dug a hollow. It's a hole about the size of a man sitting with his knees up. The walls are smooth, and the snow at the bottom has been pressed flat.\n\nIt's empty.\n\nThere's no frost of breath on its walls, none of the glaze a man leaves after sitting in a snow hole for an hour. Next to it lies the station logbook, its cover frozen to the snow.\n\nFrom the hollow, a fresh line of marks leads up the drift. It doesn't come back along the trough. It goes straight over the crest, the short way, toward the hatch.\n\nFrom where you're standing you can't see the hatch, the sled or the batteries.\n\nSomewhere above you, over the hump of snow, metal rings once on something hard. The wind takes the sound away.\n\nYour watch says 11:32.\n"
+   }
+  },
+  {
+   "turn": 37,
+   "moves": {
+    "kit": "# Move: tom, Turn 037\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "709163418708",
- "generated": "2026-12-13T19:21:40"
+ "version": "3c1b53d27d26",
+ "generated": "2026-12-13T20:11:48"
 }
