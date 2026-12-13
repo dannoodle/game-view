@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 34,
- "time": "11:13",
+ "turn": 35,
+ "time": "11:24",
  "players": [
   {
    "id": "kit",
@@ -198,7 +198,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "rope-end",
+   "location": "tern-one",
    "inventory": [
     "Parka",
     "Gloves",
@@ -242,17 +242,17 @@
     "tern-one"
    ],
    "last_at": {
-    "marit-engel": "rope-end",
+    "marit-engel": "tern-one",
     "aki-lindqvist": "cold-lab",
-    "kit": "rope-end",
-    "rasmus-holt": "rope-end",
-    "teddy-vance": "rope-end",
+    "kit": "tern-one",
+    "rasmus-holt": "tern-one",
+    "teddy-vance": "tern-one",
     "sam-okoye": "main-hut",
     "main-set": "radio-room",
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
     "logbook": "engel-office",
-    "sled": "rope-end",
+    "sled": "tern-one",
     "flare-gun": "generator-shed",
     "snowcat-batteries": "rope-end",
     "engel-office": "main-hut",
@@ -267,14 +267,15 @@
     "generator-shed",
     "main-hut",
     "radio-room",
-    "rope-end"
+    "rope-end",
+    "tern-one"
    ],
    "last_seen": {
-    "marit-engel": 34,
+    "marit-engel": 35,
     "aki-lindqvist": 30,
-    "kit": 34,
-    "rasmus-holt": 34,
-    "teddy-vance": 34,
+    "kit": 35,
+    "rasmus-holt": 35,
+    "teddy-vance": 35,
     "sam-okoye": 21
    },
    "present": [
@@ -2668,6 +2669,66 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[kit|Kit]], [[teddy-vance|Vance]], [[marit-engel|Engel]] and [[rasmus-holt|Holt]] walked past the sixth and seventh flags (the seventh snapped) to @[[tern-one|Tern One]] with the [[sled|sled]]. Visibility is now sixty metres or more.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "marit-engel",
+    "rasmus-holt",
+    "tern-one",
+    "sled"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[tern-one|Tern One]] is a long drift; only a rusted vent pipe and a square plywood hatch cover with a ring handle show. The hatch has been dug out, recently; the wind is filling the pit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "From the hatch pit a trough of half-drifted scoops runs across the drift round to its lee side, out of sight. No trail comes back. The hatch cover is shut.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[rasmus-holt|Holt]] has the [[revolver|revolver]] out. [[teddy-vance|Vance]] shouted for Sam; no answer. [[marit-engel|Engel]] said he is either inside or round the lee side.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "revolver",
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2873,6 +2934,12 @@
    "turn": 34,
    "time": "11:13",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 35,
+   "time": "11:24",
+   "elapsed": 11.0,
    "unit": "min"
   }
  ],
@@ -3193,11 +3260,20 @@
   {
    "turn": 35,
    "moves": {
-    "kit": "# Move: tom, Turn 035\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 035\n\neep moving towards tern one\n"
+   },
+   "narrations": {
+    "kit": "# Turn 035: The Hatch\n\nYou keep the chain together and walk on.\n\nHolt pushes the frozen Thermos into the sled under the tarp and takes Engel's shoulder again without a word. Sixth flag. The wind is still easing. You can see sixty metres now, maybe more, and between gusts the snow lies down along the ice instead of flying. Seventh flag, its pole snapped halfway and the cloth trailing on the crust.\n\nThen Tern One comes up out of the white.\n\nThere isn't much of it. The drift has swallowed the old station whole. What's left is a long hump of snow, and on top of it a rusted vent pipe with a rag of rime on its lip, and a square plywood hatch cover with a ring handle. Thirty years of storms have smoothed everything else away.\n\nThe hatch has been dug out.\n\nSomeone has cleared a pit around the cover down to the frame, and the snow from it is thrown up in a ragged ring. The wind is already filling it back in. From the far edge of the pit a trough runs off across the top of the drift: knee-deep scoops, half drifted over, heading round to the lee side and out of sight. Nothing comes back the other way.\n\nThe hatch cover is shut.\n\nThe chain stops on its own. Vance unbuckles the sled harness and lets it drop. Holt has the revolver out, the barrel pointing at the snow. Four breaths smoke and tear away on the wind.\n\n\"He's been here,\" Vance says. He doesn't lower his voice. \"Sam! *Sam!*\"\n\nThe wind takes the name. Nothing answers it. The vent pipe moans softly as the gust goes across it.\n\nEngel stands with her arms wrapped around herself, looking at the trough. \"Either he's inside,\" she says, \"or he's round there.\" She doesn't say which she'd prefer.\n\nThe ring handle is crusted with ice. Inside are the set, the heater and the shelter, and you have an hour and sixteen minutes until the plane.\n\nYour watch says 11:24.\n"
+   }
+  },
+  {
+   "turn": 36,
+   "moves": {
+    "kit": "# Move: tom, Turn 036\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "743e2a91cbe3",
- "generated": "2026-12-13T18:45:21"
+ "version": "709163418708",
+ "generated": "2026-12-13T19:21:40"
 }
