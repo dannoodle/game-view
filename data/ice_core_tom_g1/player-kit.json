@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 31,
- "time": "10:34",
+ "turn": 32,
+ "time": "10:51",
  "players": [
   {
    "id": "kit",
@@ -117,6 +117,11 @@
    "name": "Flare gun"
   },
   {
+   "id": "revolver",
+   "type": "item",
+   "name": "Revolver"
+  },
+  {
    "id": "core-jar",
    "type": "item",
    "name": "Sample jar (core sliver)"
@@ -145,7 +150,7 @@
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
-   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Paraffin blowlamp\n- Storm matches\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Paraffin blowlamp\n- Storm matches\n- Thermos of sweet tea\n- Backup set crystals\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   }
  ],
  "edges": [
@@ -188,6 +193,8 @@
     "Wristwatch",
     "Paraffin blowlamp",
     "Storm matches",
+    "Thermos of sweet tea",
+    "[[crystals|Backup set crystals]]",
     "[[flare-gun|Flare gun]]"
    ]
   }
@@ -212,6 +219,7 @@
     "marit-engel",
     "radio-room",
     "rasmus-holt",
+    "revolver",
     "sam-okoye",
     "sled",
     "snowcat-batteries",
@@ -246,11 +254,11 @@
     "radio-room"
    ],
    "last_seen": {
-    "marit-engel": 31,
+    "marit-engel": 32,
     "aki-lindqvist": 30,
-    "kit": 31,
-    "rasmus-holt": 31,
-    "teddy-vance": 31,
+    "kit": 32,
+    "rasmus-holt": 32,
+    "teddy-vance": 32,
     "sam-okoye": 21
    },
    "present": [
@@ -2372,6 +2380,145 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[kit|Kit]] asked [[rasmus-holt|Holt]] to put tea in Thermoses: they may leave earlier than 11:00. Holt filled two steel flasks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[kit|Kit]] warned [[marit-engel|Engel]] to be ready for anything: the thing is fast and survives the cold, and it wants the plane, so it can't have gone far.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[marit-engel|Engel]] gave [[kit|Kit]] the [[crystals|tin of crystals]]; Kit carries it in an inside pocket.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "kit",
+    "crystals"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[kit|Kit]] doused @[[main-hut|the main hut]] in diesel from the unmarked jerrycan: bunk rooms, mess and galley, with [[teddy-vance|Vance]] holding doors. The can is empty.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "main-hut",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[kit|Kit]] doused @[[radio-room|the radio room]]: the gutted [[main-set|main set]], the desk and the frequency chart. Snow drifts in through the smashed north window.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "radio-room",
+    "main-set"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "In @[[engel-office|Engel's office]] [[marit-engel|Engel]] took her Polaroids of the inclusion into her parka and left the typed draft on the desk under the 1971 map; [[kit|Kit]] doused the office.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "engel-office",
+    "marit-engel",
+    "kit"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[rasmus-holt|Holt]] took a [[revolver|revolver]] and a box of shells from under the flour sacks in the pantry: kept for bears for forty years, never used. He carries it in his parka.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "revolver"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "@[[main-hut|At the north door]]: [[kit|Kit]] with the blowlamp and matches, [[teddy-vance|Vance]] with the [[sled|sled]] rope and the jerrycan chalked T, [[rasmus-holt|Holt]] with a Thermos (he gave Kit the other), [[marit-engel|Engel]] hooded. The hut is soaked in diesel but not lit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "teddy-vance",
+    "sled",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "Through the north door window the guide rope post is clear, and beyond it something faint and red.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2559,6 +2706,12 @@
    "turn": 31,
    "time": "10:34",
    "elapsed": 10.0,
+   "unit": "min"
+  },
+  {
+   "turn": 32,
+   "time": "10:51",
+   "elapsed": 17.0,
    "unit": "min"
   }
  ],
@@ -2852,11 +3005,20 @@
   {
    "turn": 32,
    "moves": {
-    "kit": "# Move: tom, Turn 032\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 032\n\nSay \"Put the tea in a Thermos please Holt. We have visibility and much to do, we will leave earlier if we can\"\nLook at Engel and say \"we're about to find out. Be prepared for anything. We've seen the speed it can move at and the conditions it can survive in. It wanted to get on the plane with us so it can't go far.\"\n\nTake the tin\n\nDouse the remaining rooms in the left over fuel and stand by North door ready to go\n"
+   },
+   "narrations": {
+    "kit": "# Turn 032: Under the Flour\n\n\"Put the tea in a Thermos, please, Holt. We have visibility and a lot to do. We'll leave earlier if we can.\"\n\nHolt nods and reaches down two steel flasks from the shelf without a word and starts pouring.\n\nYou look at Engel. \"We're about to find out. Be prepared for anything. We've seen how fast it can move and what it can survive. It wanted to get on the plane with us, so it can't go far.\"\n\nFor a moment she doesn't move. Then she puts the tin in your hand and closes your fingers over it with her own. It's lighter than you expected. Four crystals rattle softly in their cotton wool. \"Then don't lose those,\" she says.\n\nThe tin goes into your inside pocket, against your chest.\n\nYou take the jerrycan without the chalk mark. Vance stands up without being asked and holds doors.\n\nThe bunk rooms first: diesel over the mattresses, the blankets, Aki's folded one. Then the radio room. The gutted main set sits on the bench with its harness hanging out like hair, and snow drifts in through the smashed north window. You soak the desk and the frequency chart.\n\nIn Engel's office she's there before you. She kneels at the filing cabinet and takes out the Polaroids, a thin stack, and zips them into her parka. The typed draft is under them. She looks at it, at the name struck out, and lays it on the desk, under the 1971 map on the wall. \"Go on,\" she says, and steps back while you pour.\n\nYou come back into the galley. Holt is at the pantry, on one knee among the flour sacks. When he stands up he has a revolver in his hand, old and well oiled, and a box of shells. He meets your eye.\n\n\"For bears,\" he says. \"Forty years I never needed it.\" He breaks it open, checks it, and puts it in his parka pocket.\n\nThe last of the can goes over the mess floor, the benches and the table. The air is thick with fumes. You stand at the north door with the blowlamp and matches. Vance has the sled rope over his shoulder and the **T** can at his feet. Holt puts one Thermos in your hand and keeps the other. Engel pulls her hood up.\n\nThrough the little window the guide rope post stands clear now, and beyond it, faint as a pencil mark, something red.\n\nYour watch says 10:51.\n"
+   }
+  },
+  {
+   "turn": 33,
+   "moves": {
+    "kit": "# Move: tom, Turn 033\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "6e999178c797",
- "generated": "2026-12-13T12:28:01"
+ "version": "b35f30704686",
+ "generated": "2026-12-13T16:12:57"
 }
