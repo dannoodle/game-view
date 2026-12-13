@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 32,
- "time": "10:51",
+ "turn": 33,
+ "time": "11:07",
  "players": [
   {
    "id": "kit",
@@ -55,6 +55,15 @@
    "pos": {
     "x": -340.0,
     "y": -40.0
+   }
+  },
+  {
+   "id": "rope-end",
+   "type": "location",
+   "name": "Rope's End",
+   "pos": {
+    "x": 150.0,
+    "y": -190.0
    }
   },
   {
@@ -176,15 +185,20 @@
   },
   {
    "source": "main-hut",
+   "target": "rope-end",
+   "label": "guide rope 200 m"
+  },
+  {
+   "source": "rope-end",
    "target": "tern-one",
-   "label": "guide rope 400 m"
+   "label": "200 m open ice"
   }
  ],
  "playerState": {
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut",
+   "location": "rope-end",
    "inventory": [
     "Parka",
     "Gloves",
@@ -220,6 +234,7 @@
     "radio-room",
     "rasmus-holt",
     "revolver",
+    "rope-end",
     "sam-okoye",
     "sled",
     "snowcat-batteries",
@@ -237,9 +252,9 @@
     "field-notebook": "engel-office",
     "radio-room": "main-hut",
     "logbook": "engel-office",
-    "sled": "main-hut",
+    "sled": "rope-end",
     "flare-gun": "generator-shed",
-    "snowcat-batteries": "main-hut",
+    "snowcat-batteries": "rope-end",
     "engel-office": "main-hut",
     "crystals": "main-hut",
     "backup-set": "main-hut",
@@ -251,21 +266,18 @@
     "engel-office",
     "generator-shed",
     "main-hut",
-    "radio-room"
+    "radio-room",
+    "rope-end"
    ],
    "last_seen": {
     "marit-engel": 32,
     "aki-lindqvist": 30,
-    "kit": 32,
+    "kit": 33,
     "rasmus-holt": 32,
     "teddy-vance": 32,
     "sam-okoye": 21
    },
-   "present": [
-    "marit-engel",
-    "rasmus-holt",
-    "teddy-vance"
-   ]
+   "present": []
   }
  },
  "ledger": [
@@ -2519,6 +2531,81 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[kit|Kit]] told [[rasmus-holt|Holt]] to make every shot count and to be sure who or what he is aiming at, and told everyone to stay close. Holt said he'll know Sam: Sam always stood too far from the stove.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[kit|Kit]] lit the diesel in @[[main-hut|the main hut]] with the blowlamp; it caught fast. Vance shut the north door on the fire. The main hut, with its rooms, is burning.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "Outside the storm has eased: visibility about forty metres, snow blowing at knee height. All four breaths show on the wind.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[kit|Kit]], [[teddy-vance|Vance]] (hauling the [[sled|sled]]), [[marit-engel|Engel]] and [[rasmus-holt|Holt]] followed the guide rope north past three red flags. Behind them the station burned orange under black smoke.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "sled",
+    "marit-engel",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "@[[rope-end|Rope's End]]: the guide rope ends 200 m out. Its end is frayed on one side and clean on the other. A half-buried flag stands beside it; a fifth flag shows faintly further north, across open ice. Kit, Vance, Engel and Holt are here with the [[sled|sled]] and [[snowcat-batteries|batteries]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rope-end",
+    "sled",
+    "snowcat-batteries"
+   ],
+   "at": [
+    "rope-end"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -2712,6 +2799,12 @@
    "turn": 32,
    "time": "10:51",
    "elapsed": 17.0,
+   "unit": "min"
+  },
+  {
+   "turn": 33,
+   "time": "11:07",
+   "elapsed": 16.0,
    "unit": "min"
   }
  ],
@@ -3014,11 +3107,20 @@
   {
    "turn": 33,
    "moves": {
-    "kit": "# Move: tom, Turn 033\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 033\n\nSay to Holt \"I hope you're a good shot with that thing. Make every shot count and make sure you can identify who or what you're looking at before you pull the trigger. If everybody is ready it's time to leave. Stay close\"\nTorch the building and head out the North door\n"
+   },
+   "narrations": {
+    "kit": "# Turn 033: Rope's End\n\n\"I hope you're a good shot with that thing. Make every shot count, and make sure you know who or what you're looking at before you pull the trigger.\" You look round at the three of them. \"If everybody's ready, it's time to leave. Stay close.\"\n\nHolt pats the pocket. \"I'll know him,\" he says. \"Sam always stood too far from the stove.\"\n\nVance hauls the north door open. The cold comes in at knee height like water over a sill. You pump the blowlamp, light it, and lay the flame on the mess floor.\n\nIn here the diesel has been warm for an hour, and it doesn't argue the way it did in the lab. It catches with a soft *whump* and runs away from you across the boards, under the benches and up the table legs. Heat slaps your face. You back out over the sill, and Vance kicks the door shut on a roar.\n\nThen you're outside, and the wind takes hold of you.\n\nIt's less than it was, but it is still everything. Snow streams sideways at knee height, and above it the air is a dirty white you can see into for perhaps forty metres. The guide rope runs off from its post, humming, furred with rime. You take it in your left glove. Vance leans into the sled harness behind you, then Engel, then Holt at the back. You can see all four breaths streaming away on the wind.\n\nYou walk. The first red flag comes up out of the murk on its bamboo pole and goes by. Behind you, the station is a smear of orange light under a column of black smoke laid flat by the wind. Then the snow takes that too.\n\nSecond flag. Third. The rope hums in your hand all the way.\n\nThen it stops humming. It goes slack in your glove, and you reel in the last metre and hold the end up to your headlamp. One side of it is frayed, and the other is clean.\n\nA fourth flag leans half-buried beside you. Beyond it is two hundred metres of open ice with nothing to hold on to. Far out in the white, thin as a scratch, a fifth flag shows red.\n\nYour watch says 11:07. Behind you there's nothing to go back to.\n"
+   }
+  },
+  {
+   "turn": 34,
+   "moves": {
+    "kit": "# Move: tom, Turn 034\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "12ad3f589f0a",
- "generated": "2026-12-13T16:13:11"
+ "version": "3669763db14f",
+ "generated": "2026-12-13T18:32:49"
 }
