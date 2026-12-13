@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 41,
- "time": "11:53",
+ "turn": 42,
+ "time": "11:56",
  "players": [
   {
    "id": "kit",
@@ -161,6 +161,11 @@
    "name": "Long-wire antenna"
   },
   {
+   "id": "hand-crank",
+   "type": "item",
+   "name": "Hand-crank generator"
+  },
+  {
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
@@ -230,6 +235,7 @@
     "field-notebook",
     "flare-gun",
     "generator-shed",
+    "hand-crank",
     "kit",
     "lab-notebook",
     "logbook",
@@ -287,7 +293,6 @@
    "present": [
     "marit-engel",
     "rasmus-holt",
-    "sam-okoye",
     "teddy-vance"
    ]
   }
@@ -3197,6 +3202,115 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 42,
+   "text": "[[kit|Kit]] signalled [[rasmus-holt|Holt]] to hold fire. Holt lowered the [[revolver|revolver]] an inch.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt",
+    "revolver"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 42,
+   "text": "[[kit|Kit]] told [[sam-okoye|Sam]] he'd see him at the plane, and to drop in if he feels cold. Sam laughed, saluted, told Kit to keep the heater going for the boss.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 42,
+   "text": "[[sam-okoye|Sam]] left @[[tern-one|Tern One]] walking south along the line of flags, unhurried, and went out of sight.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "tern-one"
+   ],
+   "at": [],
+   "from": [
+    "tern-one"
+   ]
+  },
+  {
+   "turn": 42,
+   "text": "Far to the south, the smoke of the burning station rises straight up: the wind has gone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 42,
+   "text": "[[rasmus-holt|Holt]] lowered the gun but kept it out. He said he'd have hit Sam, and hopes Kit knows what he's doing.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 42,
+   "text": "[[rasmus-holt|Holt]] said with both batteries gone, the only power is the old army [[hand-crank|hand-crank generator]] inside: two men turn it and the set talks, but its gearbox was rusted solid when he last saw it, in 1974.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "hand-crank"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 42,
+   "text": "Inside, [[teddy-vance|Vance]] is working on the cut [[long-wire|aerial]]; [[marit-engel|Engel]] is talking, by the heater.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "long-wire",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 42,
+   "text": "To the south the haze has split: blue sky shows for the first time in four days.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3444,6 +3558,12 @@
    "turn": 41,
    "time": "11:53",
    "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 42,
+   "time": "11:56",
+   "elapsed": 3.0,
    "unit": "min"
   }
  ],
@@ -3827,11 +3947,20 @@
   {
    "turn": 42,
    "moves": {
-    "kit": "# Move: tom, Turn 042\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 042\n\nSlowly raise your hand to Holt to say hold your fire. Say \"see you at the plane Sam. If you're feeling cold drop in any time\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 042: Hold Fire\n\nYou raise your hand slowly, palm out, toward the hatch.\n\nHolt's jaw works. For a long second the barrel doesn't move. Then it dips an inch, no more.\n\n\"See you at the plane, Sam. If you're feeling cold, drop in any time.\"\n\nSam laughs, delighted, the old Sam laugh. \"Ha! You always were funny, Kit.\" He sketches a little salute with two fingers off the edge of his hood. \"Keep the heater going. For the boss.\"\n\nHe turns his back on the revolver as if it isn't there and walks away south, toward the line of flags. He doesn't hurry. He doesn't look back. The snow takes him slowly in the bright haze. First his legs go, then he's a grey shape, then a smudge. Then there's nothing but the flags going away in a row, red, red, red, and the smoke of the station standing up far beyond them, straight now, because the wind has gone.\n\nHolt lets out a long breath that smokes in front of him. He lowers the gun the rest of the way, but he doesn't put it away.\n\n\"I hope you know what you're doing,\" he says. Then, more quietly: \"I'd have hit him.\"\n\nHe looks at the two batteries on the snow, split and steaming, and the acid eating little black holes in the crust.\n\n\"Well. That's the power gone.\" He climbs another rung so he can see you properly. \"There's the old crank generator down there, if Teddy hasn't fallen over it already. Army issue. Two men turn it and the set talks. Last time I saw it, the gearbox was rusted solid.\" He sniffs. \"That was 1974.\"\n\nFrom below, Vance swears at the aerial wire, steadily and without heat. The heater roars. Somewhere under it, Engel's voice asks something you don't catch.\n\nOver the ice to the south, the haze splits. For the first time in four days, a thin wedge of blue sky shows through.\n\nYour watch says 11:56.\n"
+   }
+  },
+  {
+   "turn": 43,
+   "moves": {
+    "kit": "# Move: tom, Turn 043\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "3e2f2dc538d2",
- "generated": "2026-12-13T21:49:56"
+ "version": "c54a3464f28d",
+ "generated": "2026-12-13T22:05:01"
 }
