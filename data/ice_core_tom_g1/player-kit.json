@@ -3343,7 +3343,7 @@
   },
   {
    "turn": 43,
-   "text": "[[marit-engel|Engel]] sits on the cot in an army blanket, recovering; she asked Kit if he let Sam go.",
+   "text": "[[marit-engel|Engel]] sits on the cot in an army blanket, recovering; she asked whether Kit let Sam go.",
    "belief": false,
    "thought": false,
    "dormant": false,
@@ -4073,6 +4073,6 @@
    "narrations": {}
   }
  ],
- "version": "3f4aa42f2b26",
- "generated": "2026-12-14T09:08:37"
+ "version": "46c6ef152a2d",
+ "generated": "2026-12-14T09:08:49"
 }
