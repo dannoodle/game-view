@@ -1111,7 +1111,7 @@ function gmStats(S, A) {
   const hist = (data.history || []).filter(h => h.turn !== undefined);
   return `<section class="gm-stats"><h2>GM analytics <span class="gm-tag">GM</span></h2>`
     + `<p class="muted small">Spoilers. Built from the history, the director's file, the threads and the clues, not from what ${esc(nameOf(pid))} saw. Never in a player view.</p>`
-    + gmTension(S, A, ix) + gmLikelihood(S, A, ix, hist) + gmThreads(S, A, ix) + gmClues(S, A, ix, hist) + gmScene(S, A, ix, hist) + '</section>';
+    + gmTension(S, A, ix) + gmLikelihood(S, A, ix, hist) + gmThreads(S, A, ix) + gmClues(S, A, ix, hist) + gmScene(S, A, ix, hist) + gmCost(S, A, ix) + '</section>';
 }
 
 // Slack on the followed path against the director's band (shaded floor to ceiling), with every beat below it as a
@@ -1284,6 +1284,186 @@ function gmScene(S, A, ix, hist) {
   return figure('Who was with the player', `NPCs at ${esc(nameOf(pid))}'s location at the end of each turn (${timed} recorded turns). Someone met mid-turn and gone by its end doesn't show (Scorecard M6).`, svg, A.W, H);
 }
 
+// ---------- Context and cost (GM view; K-52) ----------
+// From gm.json `cost` (Tools/engine/cost.py): per turn, the narrator's context and tokens from the session logs, each
+// agent's tokens, the size of each brief section and of the files that grow. Tokens are the API's own counts; brief
+// and file sizes are characters / 4. Series keep fixed slots: narrator 1, reader 2, minds 3, the rest 4.
+const fmtK = n => n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${+(n / 1e3).toFixed(n < 1e4 ? 1 : 0)}k` : fmtN(Math.round(n));
+const COST_AGENTS = [['narrator', 'Narrator', 'var(--s1)'], ['reader', 'Second reader', 'var(--s2)'], ['minds', 'NPC minds', 'var(--s3)'], ['rest', 'Director and other', 'var(--s4)']];
+const agentOf = k => ['reader', 'minds'].includes(k) ? k : 'rest';
+const BRIEF_GROUPS = [['state', 'State and plans', 'var(--s1)'], ['pencil', 'Pencil and beats', 'var(--s2)'], ['ink', 'Ink', 'var(--s3)'], ['minds', 'Minds', 'var(--s4)']];
+const briefGroup = sec => /^minds/i.test(sec) ? 'minds' : /pencil|director/i.test(sec) ? 'pencil' : /ink/i.test(sec) ? 'ink' : 'state';
+const GROWING = [['ledger.md', 'Ledger'], ['history.yaml', 'History'], ['minds.yaml', 'Minds'], ['story-so-far.md', 'Story so far']];
+
+function costIn(r) {
+  const out = { narrator: r.narrator?.input || 0, reader: 0, minds: 0, rest: 0 };
+  Object.entries(r.agents || {}).forEach(([k, v]) => { out[agentOf(k)] += v.input || 0; });
+  return out;
+}
+
+function gmCost(S, A, ix) {
+  const rows = (data.cost || []).filter(r => ix.has(r.turn));
+  if (!rows.length) return '';
+  return `<h2>Context and cost</h2><p class="muted small">What the narrator and its agents read each turn, from the session logs (Tools/engine/cost.py; recorded at every apply). Every model call re-reads the whole context, so a long session costs more each turn.</p>`
+    + costTiles(rows) + costContext(A, ix, rows) + costAgents(A, ix, rows) + costBrief(A, ix, rows) + costFiles(A, ix, rows) + costQuality(rows);
+}
+
+function costTiles(rows) {
+  const tile = (label, value, sub) => `<div class="tile"><div class="t-label">${label}</div><div class="t-value">${value}</div><div class="t-sub muted">${sub}</div></div>`;
+  const nr = rows.filter(r => r.narrator?.ctx);
+  const tot = rows.reduce((a, r) => a + Object.values(costIn(r)).reduce((x, y) => x + y, 0), 0);
+  const cached = rows.reduce((a, r) => a + (r.narrator?.cache_read || 0) + Object.values(r.agents || {}).reduce((x, v) => x + (v.cache_read || 0), 0), 0);
+  const steps = nr.slice(1).map((r, j) => r.narrator.new_session || r.narrator.session !== nr[j].narrator.session ? null : r.narrator.ctx - nr[j].narrator.ctx).filter(v => v !== null);
+  const growth = steps.length ? steps.reduce((a, b) => a + b, 0) / steps.length : null;
+  const sessions = new Set(nr.map(r => r.narrator.session)).size;
+  const runs = rows.reduce((a, r) => a + Object.values(r.agents || {}).reduce((x, v) => x + (v.runs || 0), 0), 0);
+  const last = nr[nr.length - 1];
+  return '<div class="tiles">'
+    + (last ? tile('Narrator context', fmtK(last.narrator.ctx), `at ${turnTag(last.turn)} · peak ${fmtK(Math.max(...nr.map(r => r.narrator.ctx)))}`) : '')
+    + (growth !== null ? tile('Growth per turn', `+${fmtK(growth)}`, 'tokens, within a session') : '')
+    + tile('Tokens read', fmtK(tot), `${tot ? Math.round(cached / tot * 100) : 0}% from cache · ${fmtK(tot / rows.length)} a turn`)
+    + tile('Sessions · agent runs', `${sessions} · ${runs}`, `${nr.length} turns with narrator logs`)
+    + '</div>';
+}
+
+function costContext(A, ix, rows) {
+  const pts = rows.filter(r => r.narrator?.ctx).map(r => ({ r, i: ix.get(r.turn), v: r.narrator.ctx }));
+  if (!pts.length) return '';
+  const H = 180, T0 = 18, B = 22, y0 = H - B;
+  const ticks = niceTicks(Math.max(1, ...pts.map(p => p.v / 1000))), y = v => y0 - v / 1000 / ticks[ticks.length - 1] * (y0 - T0);
+  let svg = yGrid(A, ticks, v => y0 - v / ticks[ticks.length - 1] * (y0 - T0), v => `${fmtN(v)}k`);
+  pts.forEach((p, j) => {
+    if (j && !p.r.narrator.new_session && p.r.narrator.session === pts[j - 1].r.narrator.session) return;
+    const xx = A.x(p.i) - A.cw / 2;
+    svg += `<line x1="${xx}" x2="${xx}" y1="${T0 - 6}" y2="${y0}" class="grid"/><text x="${xx + 3}" y="${T0 - 8}" class="axis">new session</text>`;
+  });
+  const d = pts.map((p, j) => `${j && !p.r.narrator.new_session && p.r.narrator.session === pts[j - 1].r.narrator.session ? 'L' : 'M'}${A.x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+  svg += `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach(p => {
+    const n = p.r.narrator;
+    svg += hitCol(A, p.i, T0, y0, `${turnName(p.r.turn)}: ${fmtN(n.ctx)} tokens in context when the turn was applied · session ${n.session} · ${n.calls} calls this turn, ${fmtK(n.input)} tokens read (${n.input ? Math.round(n.cache_read / n.input * 100) : 0}% from cache), ${fmtK(n.output)} written · ${n.model}`, p.r.turn);
+  });
+  const last = pts[pts.length - 1];
+  svg += `<circle cx="${A.x(last.i)}" cy="${y(last.v)}" r="4" fill="var(--s1)" class="dot" data-turn="${last.r.turn}" data-tip="${esc(`${turnName(last.r.turn)}: ${fmtN(last.v)} tokens`)}"/>`
+    + `<text x="${A.x(last.i) - 8}" y="${y(last.v) - 4}" class="axis lbl" text-anchor="end">${fmtK(last.v)}</text>`;
+  svg += A.labels(H - 6);
+  return figure('Narrator context', 'Tokens in the narrator\'s context when it applied each turn. Each call re-reads all of it; a new session starts small again (turn.md "Compaction": a fresh narrator every 10 turns).', svg, A.W, H);
+}
+
+function costAgents(A, ix, rows) {
+  const vals = rows.map(r => ({ r, i: ix.get(r.turn), v: costIn(r) }));
+  const max = Math.max(1, ...vals.map(x => Object.values(x.v).reduce((a, b) => a + b, 0)));
+  if (max <= 1) return '';
+  const H = 170, T0 = 10, B = 22, y0 = H - B;
+  const ticks = niceTicks(max / 1000), top = ticks[ticks.length - 1] * 1000, y = v => y0 - v / top * (y0 - T0);
+  let svg = yGrid(A, ticks, v => y0 - v / ticks[ticks.length - 1] * (y0 - T0), v => v >= 1000 ? `${fmtN(v / 1000)}M` : `${fmtN(v)}k`);
+  vals.forEach(({ r, i, v }) => {
+    let base = 0;
+    const segs = COST_AGENTS.filter(([k]) => v[k]);
+    segs.forEach(([k, , color], j) => {
+      const t = y(base + v[k]), b = y(base) - (base ? 2 : 0);
+      svg += `<path d="${colPath(A.x(i), A.bw, b, t, j === segs.length - 1 ? 4 : 0)}" fill="${color}"/>`;
+      base += v[k];
+    });
+    const parts = [`narrator ${fmtK(v.narrator)}${r.narrator ? ` (${r.narrator.calls} calls)` : ''}`]
+      .concat(Object.entries(r.agents || {}).map(([k, a]) => `${k} ${fmtK(a.input)} (${a.runs} run${a.runs === 1 ? '' : 's'}, peak ${fmtK(a.peak)}, ${a.model})`));
+    svg += hitCol(A, i, T0, y0, `${turnName(r.turn)}: ${fmtK(base)} tokens read · ${parts.join(' · ')}`, r.turn);
+  });
+  svg += A.labels(H - 6);
+  return figure('Tokens read each turn, by agent', 'Input tokens over every call of the turn (fresh, cache write and cache read; cache reads cost about a tenth). The reader counts toward the turn it checked; the director and minds toward the turn they ran after.',
+    svg, A.W, H, legend(COST_AGENTS.map(([, n, c]) => [n, c])));
+}
+
+function costBrief(A, ix, rows) {
+  const vals = rows.filter(r => r.brief).map(r => {
+    const g = { state: 0, pencil: 0, ink: 0, minds: 0 };
+    Object.entries(r.brief).forEach(([sec, n]) => { g[briefGroup(sec)] += n / 4; });
+    return { r, i: ix.get(r.turn), g };
+  });
+  if (!vals.length) return '';
+  const H = 150, T0 = 10, B = 22, y0 = H - B;
+  const ticks = niceTicks(Math.max(1, ...vals.map(x => Object.values(x.g).reduce((a, b) => a + b, 0)))), y = v => y0 - v / ticks[ticks.length - 1] * (y0 - T0);
+  let svg = yGrid(A, ticks, y);
+  vals.forEach(({ r, i, g }) => {
+    let base = 0;
+    const segs = BRIEF_GROUPS.filter(([k]) => g[k] >= 1);
+    segs.forEach(([k, , color], j) => {
+      const t = y(base + g[k]), b = y(base) - (base ? 2 : 0);
+      svg += `<path d="${colPath(A.x(i), A.bw, b, t, j === segs.length - 1 ? 4 : 0)}" fill="${color}"/>`;
+      base += g[k];
+    });
+    const secs = Object.entries(r.brief).sort((a, b) => b[1] - a[1]).map(([sec, n]) => `${sec} ${fmtK(n / 4)}`);
+    svg += hitCol(A, i, T0, y0, `${turnName(r.turn)}: brief ≈${fmtK(base)} tokens · ${secs.join(' · ')}`, r.turn);
+  });
+  svg += A.labels(H - 6);
+  return figure('What the brief is made of', 'apply.py --brief as the game stood after each turn, in tokens (characters / 4). It should follow the scene, not the length of the game. Turns before the record began are replayed (cost.py --backfill); their pencil is today\'s.',
+    svg, A.W, H, legend(BRIEF_GROUPS.map(([, n, c]) => [n, c])));
+}
+
+function costFiles(A, ix, rows) {
+  const series = GROWING.map(([f, n], k) => [f, n, `var(--s${k + 1})`]).filter(([f]) => rows.some(r => r.files?.[f]));
+  if (!series.length) return '';
+  const H = 156, T0 = 18, B = 22, y0 = H - B;
+  const max = Math.max(1, ...rows.flatMap(r => series.map(([f]) => (r.files?.[f] || 0) / 4)));
+  const ticks = niceTicks(max / 1000), top = ticks[ticks.length - 1] * 1000, y = v => y0 - v / top * (y0 - T0);
+  let svg = yGrid(A, ticks, v => y0 - v / ticks[ticks.length - 1] * (y0 - T0), v => `${fmtN(v)}k`);
+  const ends = [];
+  series.forEach(([f, n, color]) => {
+    const pts = rows.filter(r => r.files?.[f]).map(r => ({ i: ix.get(r.turn), v: r.files[f] / 4, t: r.turn }));
+    if (!pts.length) return;
+    svg += `<path d="${pts.map((p, j) => `${j ? 'L' : 'M'}${A.x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+    const last = pts[pts.length - 1];
+    ends.push({ n, x: A.x(last.i) - 6, y: y(last.v) });
+  });
+  // End labels: the top line's above it, the rest below theirs, pushed apart where they would touch.
+  ends.sort((a, b) => a.y - b.y).forEach((e, k) => {
+    e.ly = k === 0 ? e.y - 6 : Math.max(e.y + 14, ends[k - 1].ly + 13);
+    svg += `<text x="${e.x}" y="${e.ly}" class="axis lbl" text-anchor="end">${e.n}</text>`;
+  });
+  rows.forEach(r => {
+    if (!r.files) return;
+    const tip = series.filter(([f]) => r.files[f]).map(([f, n]) => `${n} ≈${fmtK(r.files[f] / 4)}`).join(' · ');
+    if (tip) svg += hitCol(A, ix.get(r.turn), T0, y0, `${turnName(r.turn)}: ${tip} tokens`, r.turn);
+  });
+  svg += A.labels(H - 6);
+  return figure('Files that grow with the game', 'Their size in tokens (characters / 4). They cost the narrator only when read in full: at the start of a session, or on demand; the brief takes only what the scene needs.',
+    svg, A.W, H, series.length > 1 ? legend(series.map(([, n, c]) => [n, c])) : '');
+}
+
+// Quality against context: each turn's narrator context (x) against what the second reader found in its draft, and the
+// narrator's self-critique where the changelog has one. Not on the turn axis: the question is the relation.
+function costQuality(rows) {
+  const scatter = (pts, yMax, yFmt, series) => {
+    const W = 520, H = 196, L = 44, R = 16, T0 = 16, B = 34, y0 = H - B;
+    const xt = niceTicks(Math.max(1, ...pts.map(p => p.x / 1000))), x = v => L + v / 1000 / xt[xt.length - 1] * (W - L - R);
+    const yt = niceTicks(yMax), y = v => y0 - v / yt[yt.length - 1] * (y0 - T0);
+    let svg = yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 6}" y="${y(v) + 3}" class="axis" text-anchor="end">${yFmt(v)}</text>`).join('')
+      + xt.map(v => `<text x="${x(v * 1000)}" y="${y0 + 14}" class="axis" text-anchor="middle">${fmtN(v)}k</text>`).join('')
+      + `<text x="${(L + W - R) / 2}" y="${H - 4}" class="axis" text-anchor="middle">narrator context when the turn was applied (tokens)</text>`;
+    series.forEach(([key, , color, hollow]) => pts.forEach(p => {
+      if (p[key] == null) return;
+      svg += hollow   // a ring (the .dot class would paint its stroke in the page colour)
+        ? `<circle cx="${x(p.x)}" cy="${y(p[key])}" r="5" fill="none" stroke="${color}" stroke-width="2" data-turn="${p.turn}" data-tip="${esc(p.tip)}" style="cursor:pointer"/>`
+        : `<circle cx="${x(p.x)}" cy="${y(p[key])}" r="5.5" fill="${color}" class="dot" data-turn="${p.turn}" data-tip="${esc(p.tip)}"/>`;
+    }));
+    return `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${W} ${H}" style="--w:${W}px" role="img" aria-label="Quality against context">${svg}</svg></div>`;
+  };
+  const rd = rows.filter(r => r.quality?.findings != null && r.narrator?.ctx).map(r => ({ turn: r.turn, x: r.narrator.ctx,
+    findings: r.quality.findings, must: r.quality.must_fix ?? 0,
+    tip: `${turnName(r.turn)}: ${fmtN(r.narrator.ctx)} tokens · second reader: ${r.quality.findings} findings, ${r.quality.must_fix ?? 0} must-fix` }));
+  const cr = rows.filter(r => r.quality?.critique != null && r.narrator?.ctx).map(r => ({ turn: r.turn, x: r.narrator.ctx, c: r.quality.critique,
+    tip: `${turnName(r.turn)}: ${fmtN(r.narrator.ctx)} tokens · self-critique mean ${r.quality.critique}` }));
+  const few = n => n < 5 ? ` Only ${n} turn${n === 1 ? '' : 's'} so far: too few to read a trend.` : '';
+  let body = '';
+  if (rd.length) body += `<div class="sub-label">Second reader's findings on the draft (${rd.length} turn${rd.length === 1 ? '' : 's'}).${few(rd.length)}</div>`
+    + scatter(rd, Math.max(1, ...rd.map(p => p.findings)), fmtN, [['findings', 'Findings', 'var(--s2)', true], ['must', 'Must-fix', 'var(--s2)', false]])
+    + `<div class="chart-legend"><span><span class="swatch" style="background:transparent;box-shadow:inset 0 0 0 2px var(--s2);border-radius:50%"></span>All findings</span><span><span class="swatch" style="background:var(--s2);border-radius:50%"></span>Must-fix</span></div>`;
+  if (cr.length) body += `<div class="sub-label">Narrator's self-critique, mean of its scores (${cr.length} turn${cr.length === 1 ? '' : 's'}).${few(cr.length)}</div>`
+    + scatter(cr, 5, fmtN, [['c', 'Self-critique', 'var(--s1)', false]]);
+  if (!body) body = '<p class="muted small">No turn has a second-reader report or a self-critique yet.</p>';
+  return `<figure class="stat"><figcaption><h3>Does quality fall as context grows?</h3><p class="muted">Each dot is a turn. If findings climb with context, restart the narrator sooner than every 10 turns.</p></figcaption>${body}</figure>`;
+}
+
 // ---------- debrief (after the game; I-16, K-44) ----------
 // data.debrief is in a player snapshot only once the game has ended (build.py, checked again by publish.py), so a
 // player sees this tab only then. The GM view always has it, marked as a preview while the game runs.
@@ -1296,7 +1476,7 @@ function renderDebrief(force) {
   const D = data.debrief, hT = Math.max(1, D.turns);
   const turnA = t => `<a data-turn="${t}">${t === 0 ? 'the briefing' : 'turn ' + t}</a>`;
   const end = D.ended
-    ? `<p class="db-end">${D.ended.reason === 'cap' ? `The game stopped at the turn limit, turn ${D.ended.turn}.` : `The game ended at turn ${D.ended.turn}: <b>${esc(D.ended.endings.join(' and '))}</b>.`}</p>`
+    ? `<p class="db-end">${D.ended.reason === 'cap' ? `The game stopped at the turn limit, turn ${D.ended.turn}.` : (D.ended.endings || []).length ? `The game ended at turn ${D.ended.turn}: <b>${esc(D.ended.endings.join(' and '))}</b>.` : `The game ended at turn ${D.ended.turn}, in an outcome no ending names.`}</p>`
     : '';
   const preview = data.debrief.preview ? '<p class="preview">GM preview: this game hasn\'t ended, so players don\'t see this tab yet.</p>' : '';
   const icon = { met: '✓', open: '○', blocked: '✗' };

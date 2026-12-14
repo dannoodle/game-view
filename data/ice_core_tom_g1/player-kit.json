@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 42,
- "time": "11:56",
+ "turn": 43,
+ "time": "12:03",
  "players": [
   {
    "id": "kit",
@@ -285,8 +285,8 @@
    "last_seen": {
     "marit-engel": 39,
     "aki-lindqvist": 30,
-    "kit": 39,
-    "rasmus-holt": 37,
+    "kit": 43,
+    "rasmus-holt": 43,
     "teddy-vance": 40,
     "sam-okoye": 39
    },
@@ -3311,6 +3311,103 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 43,
+   "text": "[[kit|Kit]] said bullets wouldn't have stopped it, and that there is still time to make a plan. [[kit|Kit]] and [[rasmus-holt|Holt]] went down into @[[tern-one|Tern One]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "kit",
+    "rasmus-holt",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 43,
+   "text": "Tern One is one long room under the snow, frost on a tin roof, lit by the kerosene heater and Vance's torch: army rations, a cot, a table with a damp 1974 logbook. Everyone's breath shows.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 43,
+   "text": "[[marit-engel|Engel]] sits on the cot in an army blanket, recovering; she asked Kit if he let Sam go.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 43,
+   "text": "The [[backup-set|set]] is an olive steel box on a bench with a tuning dial; the crystal slot is scraped clean. [[teddy-vance|Vance]] has done two of three splices on the [[long-wire|aerial]]: ten minutes more, then it must be strung outside.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "backup-set",
+    "teddy-vance",
+    "long-wire"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 43,
+   "text": "The [[hand-crank|hand-crank generator]] is a cast-iron box under the bench with two crank handles. It won't move. [[rasmus-holt|Holt]] said it needs oil in the gearbox and someone strong; the diesel on the [[sled|sled]] might do.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "hand-crank",
+    "rasmus-holt",
+    "sled"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 43,
+   "text": "[[marit-engel|Engel]] counted 37 minutes to the plane. She knows Sondrestrom's frequency by heart (5.680, on the [[crystals|crystals]]), held out her hand for the tin, and asked who does what.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 43,
+   "text": "The sky through the hatch is clear blue: the storm has broken.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3564,6 +3661,12 @@
    "turn": 42,
    "time": "11:56",
    "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 43,
+   "time": "12:03",
+   "elapsed": 7.0,
    "unit": "min"
   }
  ],
@@ -3956,11 +4059,20 @@
   {
    "turn": 43,
    "moves": {
-    "kit": "# Move: tom, Turn 043\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Free questions take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean? -->\n"
+    "kit": "# Move: tom, Turn 043\n\nSay \"I don't think bullets would have stopped it. Let's get inside  get warm and make a plan. There's still time\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 043: Tern One\n\n\"I don't think bullets would have stopped it.\" Holt grunts but doesn't argue. \"Let's get inside, get warm, and make a plan. There's still time.\"\n\nYou go down the ladder after him.\n\nTern One is a single long room under the snow, ten paces by four, with a curved tin roof sweating frost. One bulkhead light is dead, and the only light is the heater's orange mouth and Vance's torch. It smells of kerosene, old canvas and mouse. Shelves of rations in faded army cartons. A cot. A table with a 1974 logbook on it, its pages swollen with damp.\n\nThe heater has taken the edge off, barely. Everyone's breath still shows, four plumes in the torchlight. You count them without meaning to.\n\nEngel sits on the cot wrapped in a grey army blanket, her hands in Holt's armpits now while he crouches in front of her. Her colour is coming back in blotches. \"Moran,\" she says. Her voice is steadier than before. \"Did you let him go?\"\n\nThe set is on a bench at the far end: an olive steel box the size of a suitcase, its face all knobs and a big tuning dial. The crystal slot gapes open, scraped clean and bright. Vance stands over it with the aerial wire across his knees, the cut ends bared, twisting a splice with pliers and his teeth.\n\n\"Two splices done. One to go,\" he says, not looking up. \"Ten minutes. Then it's got to go up outside. Long as we can string it.\"\n\nUnder the bench sits the generator: a squat cast-iron box with two crank handles sticking out on either side, like a mangle. Holt reaches past Engel and leans on one handle with his whole weight. It doesn't move at all.\n\n\"Rusted solid, like I said.\" He wipes his glove on his knee. \"Needs oil in the gearbox and someone strong to break it loose. There's a can of diesel on the sled. Won't be pretty, but it's wet.\"\n\nEngel looks at her watch, then at you, and her lips move as she counts.\n\n\"Twelve oh three. Thirty-seven minutes.\" She tightens the blanket. \"The frequency's on the crystals. Five six eight oh. I know it by heart.\" She holds out a shaking hand, palm up, for the tin. \"So. Who does what?\"\n\nAbove you, through the open hatch, the sky has gone a clean hard blue.\n\nYour watch says 12:03.\n"
+   }
+  },
+  {
+   "turn": 44,
+   "moves": {
+    "kit": "# Move: tom, Turn 044\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "e5e23dc0782d",
- "generated": "2026-12-13T22:05:11"
+ "version": "3f4aa42f2b26",
+ "generated": "2026-12-14T09:08:37"
 }
