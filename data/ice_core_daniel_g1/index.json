@@ -1,0 +1,14 @@
+{
+ "game": "ice_core_daniel_g1",
+ "title": "Ice Core: Daniel, game 1",
+ "turn": 50,
+ "time": "15:01",
+ "players": [
+  {
+   "id": "kit",
+   "name": "Kit Moran"
+  }
+ ],
+ "version": "8f054ce86e0b",
+ "generated": "2026-12-14T18:39:02"
+}

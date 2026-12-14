@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* theme before first paint: no flash */document.documentElement.dataset.theme = localStorage.getItem('viewer.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+<title>Game Viewer</title>
+<link rel="stylesheet" href="../../style.css?v=a5ce26bdd1">
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="https://unpkg.com/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<header>
+  <h1 id="title">Game Viewer</h1>
+  <nav id="tabs" role="tablist" aria-label="View">
+    <button role="tab" data-view="map">Map</button>
+    <button role="tab" data-view="story">Story</button>
+    <button role="tab" data-view="stats">Stats</button>
+    <button role="tab" data-view="debrief" id="debrief-tab" hidden title="After the game: what really happened">Debrief</button>
+    <button role="tab" data-view="info" class="mobile-only">Info</button>
+  </nav>
+  <span id="meta"></span>
+  <button id="theme" class="icon-btn" title="Light / dark" aria-label="Toggle light or dark mode"></button>
+  <div class="controls">
+  <select id="player" hidden title="Whose knowledge to show"></select>
+  <label><input type="checkbox" id="items"> Items</label>
+  <label title="Show the ledger facts in the detail panel"><input type="checkbox" id="facts"> Facts</label>
+  <label id="gm-wrap"><input type="checkbox" id="gm"> GM view</label>
+  <a id="explore" hidden target="_blank" title="World Explorer: every game file as a window (GM, desktop)">Explorer ↗</a>
+  </div>
+</header>
+<main>
+  <section id="map-panel">
+    <div id="map"></div>
+    <div id="asof" hidden></div>
+    <div id="legend"></div>
+  </section>
+  <section id="story-panel">
+    <div class="story-bar">
+      <div class="seg-ctl" role="group" aria-label="Transcript length">
+        <button data-story="full">Full<span class="long"> transcript</span></button>
+        <button data-story="latest">Latest</button>
+      </div>
+      <button id="chapters-btn" aria-expanded="false" aria-controls="chapters" title="Jump to a turn">Chapters</button>
+      <div class="reveal-ctl">
+        <button id="reveal" title="Play the latest narration word by word with the chosen effect; press again to restart (tap the text to skip)">Effect</button>
+        <select id="reveal-fx" title="Which effect" aria-label="Effect">
+          <option value="redact">Redact</option>
+          <option value="scramble">Scramble</option>
+          <option value="blur">Blur</option>
+          <option value="pixel">Pixel</option>
+          <option value="decode">Decode</option>
+        </select>
+      </div>
+      <div class="font-ctl" role="group" aria-label="Text size">
+        <button id="font-down" title="Smaller text" aria-label="Smaller text">A−</button>
+        <button id="font-up" title="Larger text" aria-label="Larger text">A+</button>
+      </div>
+    </div>
+    <nav id="chapters" hidden aria-label="Chapters"></nav>
+    <div id="story-scroll"><article id="story"></article></div>
+  </section>
+  <section id="stats-panel"><div id="stats-scroll"><article id="stats"></article></div></section>
+  <section id="debrief-panel"><div id="debrief-scroll"><article id="debrief"></article></div></section>
+  <aside>
+    <section id="tl-panel" hidden><h2>Timeline <span class="gm-tag">GM</span></h2>
+      <div id="tl-bar">
+        <div class="tl-ctl">
+          <button id="tl-prev" title="Previous turn" aria-label="Previous turn">‹</button>
+          <button id="tl-play" title="Step through the turns">Play</button>
+          <button id="tl-next" title="Next turn" aria-label="Next turn">›</button>
+          <input type="range" id="tl-range" min="0" max="0" step="1" aria-label="Turn">
+          <button id="tl-latest" title="Back to the latest turn">Latest</button>
+        </div>
+        <div id="tl-label"></div>
+      </div>
+      <div id="tl-changes"></div>
+    </section>
+    <section><h2>Detail</h2><div id="detail"></div></section>
+    <section><h2>Inventory</h2><div id="inventory"></div></section>
+    <section id="paths-panel" hidden><h2>Paths <span class="gm-tag">GM</span></h2><div id="paths"></div></section>
+    <section id="warn-panel" hidden><h2>Warnings</h2><ul id="warnings"></ul></section>
+  </aside>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>window.VIEWER_PUBLISHED = {"game": "ice_core_daniel_g1", "player": "kit", "root": "../../"};</script>
+<script src="../../app.js?v=d8ed623812"></script>
+</body>
+</html>

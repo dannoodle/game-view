@@ -15,6 +15,7 @@ body.gm #meta { color:var(--gm); }
 #gm-wrap { cursor:pointer; user-select:none; }
 #explore { color:var(--gm); text-decoration:none; border:1px solid var(--gm); border-radius:6px; padding:2px 8px; white-space:nowrap; }
 #explore[hidden] { display:none; }
+.other-game { color:var(--text); text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:2px 8px; white-space:nowrap; }
 main { flex:1; display:flex; min-height:0; }
 #map-panel { flex:1; position:relative; }
 #map { position:absolute; inset:0; }

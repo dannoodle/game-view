@@ -15,6 +15,12 @@ const factsBox = document.getElementById('facts');
 const picker = document.getElementById('player');
 if (PLAYER_ONLY) document.getElementById('gm-wrap').hidden = true;
 else if (params.get('gm') === '1') gmBox.checked = true;
+// Links to other people's finished games on the same site (game.yaml `publish.links`, checked by publish.py).
+for (const l of PUB?.links || []) {
+  const a = document.createElement('a');
+  a.className = 'other-game'; a.href = `${ROOT}${l.to}/?view=story`; a.textContent = `${l.label} ↗`; a.target = '_blank';
+  document.querySelector('header .controls').append(a);
+}
 itemsBox.checked = params.get('items') === '1';
 factsBox.checked = params.get('facts') !== '0';
 
