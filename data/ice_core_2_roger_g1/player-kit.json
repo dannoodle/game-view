@@ -1,0 +1,491 @@
+{
+ "game": "ice_core_2_roger_g1",
+ "title": "Ice Core 2 (Camp Tern)",
+ "turn": 0,
+ "time": "07:40",
+ "players": [
+  {
+   "id": "kit",
+   "name": "Kit Moran"
+  }
+ ],
+ "view": "player",
+ "player": "kit",
+ "nodes": [
+  {
+   "id": "boot-room",
+   "type": "location",
+   "name": "Boot Room",
+   "pos": {
+    "x": 0.0,
+    "y": -190.0
+   }
+  },
+  {
+   "id": "cold-lab",
+   "type": "location",
+   "name": "Cold Lab",
+   "pos": {
+    "x": 190.0,
+    "y": 310.0
+   }
+  },
+  {
+   "id": "crew-quarters",
+   "type": "location",
+   "name": "Crew Quarters",
+   "pos": {
+    "x": -240.0,
+    "y": -100.0
+   }
+  },
+  {
+   "id": "drill-site",
+   "type": "location",
+   "name": "Drill Site",
+   "pos": {
+    "x": -600.0,
+    "y": -290.0
+   }
+  },
+  {
+   "id": "engel-office",
+   "type": "location",
+   "name": "Engel's Office",
+   "pos": {
+    "x": 390.0,
+    "y": 30.0
+   }
+  },
+  {
+   "id": "fuel-store",
+   "type": "location",
+   "name": "Fuel Store",
+   "pos": {
+    "x": -540.0,
+    "y": 310.0
+   }
+  },
+  {
+   "id": "generator-shed",
+   "type": "location",
+   "name": "Generator Shed",
+   "pos": {
+    "x": -250.0,
+    "y": 250.0
+   }
+  },
+  {
+   "id": "main-hut",
+   "type": "location",
+   "name": "Main Hut",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "id": "mast",
+   "type": "location",
+   "name": "Mast",
+   "pos": {
+    "x": -620.0,
+    "y": -50.0
+   }
+  },
+  {
+   "id": "pantry",
+   "type": "location",
+   "name": "Pantry",
+   "pos": {
+    "x": 240.0,
+    "y": -100.0
+   }
+  },
+  {
+   "id": "radio-room",
+   "type": "location",
+   "name": "Radio Room",
+   "pos": {
+    "x": -380.0,
+    "y": 40.0
+   }
+  },
+  {
+   "id": "skiway",
+   "type": "location",
+   "name": "Skiway",
+   "pos": {
+    "x": 620.0,
+    "y": -300.0
+   }
+  },
+  {
+   "id": "toilet",
+   "type": "location",
+   "name": "Toilet",
+   "pos": {
+    "x": 330.0,
+    "y": 170.0
+   }
+  },
+  {
+   "id": "aki-lindqvist",
+   "type": "character",
+   "name": "Aki Lindqvist"
+  },
+  {
+   "id": "marit-engel",
+   "type": "character",
+   "name": "Marit Engel"
+  },
+  {
+   "id": "rasmus-holt",
+   "type": "character",
+   "name": "Rasmus Holt"
+  },
+  {
+   "id": "sam-okoye",
+   "type": "character",
+   "name": "Sam Okoye"
+  },
+  {
+   "id": "teddy-vance",
+   "type": "character",
+   "name": "Teddy Vance"
+  },
+  {
+   "id": "main-set",
+   "type": "item",
+   "name": "Main HF set"
+  },
+  {
+   "id": "snowcat",
+   "type": "item",
+   "name": "Snowcat"
+  },
+  {
+   "id": "kit",
+   "type": "player",
+   "name": "Kit Moran",
+   "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+  }
+ ],
+ "edges": [
+  {
+   "source": "boot-room",
+   "target": "drill-site",
+   "label": "guide rope, 300 m"
+  },
+  {
+   "source": "boot-room",
+   "target": "skiway",
+   "label": "flagged track, 600 m"
+  },
+  {
+   "source": "generator-shed",
+   "target": "fuel-store",
+   "label": "hand line outside, 40 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "boot-room",
+   "label": "door, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "crew-quarters",
+   "label": "curtained doorway, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "pantry",
+   "label": "door off the galley, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "toilet",
+   "label": "unheated trench, 15 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "radio-room",
+   "label": "door, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "engel-office",
+   "label": "door, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "generator-shed",
+   "label": "snow trench, 40 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "cold-lab",
+   "label": "snow trench, 70 m"
+  },
+  {
+   "source": "radio-room",
+   "target": "mast",
+   "label": "outside, 15 m"
+  }
+ ],
+ "playerState": {
+  "kit": {
+   "id": "kit",
+   "name": "Kit Moran",
+   "location": "main-hut",
+   "inventory": [
+    "Parka",
+    "Gloves",
+    "Headlamp",
+    "Multitool",
+    "Wristwatch"
+   ]
+  }
+ },
+ "knowledge": {
+  "kit": {
+   "known": [
+    "aki-lindqvist",
+    "boot-room",
+    "cold-lab",
+    "crew-quarters",
+    "drill-site",
+    "engel-office",
+    "fuel-store",
+    "generator-shed",
+    "kit",
+    "main-hut",
+    "main-set",
+    "marit-engel",
+    "mast",
+    "pantry",
+    "radio-room",
+    "rasmus-holt",
+    "sam-okoye",
+    "skiway",
+    "snowcat",
+    "teddy-vance",
+    "toilet"
+   ],
+   "last_at": {
+    "marit-engel": "engel-office",
+    "aki-lindqvist": "cold-lab",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
+    "teddy-vance": "main-hut",
+    "sam-okoye": "main-hut"
+   },
+   "visited": [
+    "boot-room",
+    "cold-lab",
+    "crew-quarters",
+    "drill-site",
+    "engel-office",
+    "fuel-store",
+    "generator-shed",
+    "main-hut",
+    "mast",
+    "pantry",
+    "radio-room",
+    "skiway",
+    "toilet"
+   ],
+   "last_seen": {
+    "marit-engel": 0,
+    "aki-lindqvist": 0,
+    "kit": 0,
+    "rasmus-holt": 0,
+    "teddy-vance": 0,
+    "sam-okoye": 0
+   },
+   "present": [
+    "rasmus-holt",
+    "sam-okoye",
+    "teddy-vance"
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "turn": 0,
+   "text": "It is Monday 14 February 1983 at Camp Tern on the Greenland ice sheet. A storm has blown for 2 days, with no flights possible.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "[[kit|Kit Moran]] (the player) is the station mechanic, in a second season. Comms upkeep is part of the job; [[sam-okoye|Okoye]] operates the set.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "Crew on station: [[marit-engel|Dr. Marit Engel]] (lead), [[sam-okoye|Sam Okoye]] (radio), [[teddy-vance|Teddy Vance]] (driller), [[rasmus-holt|Rasmus Holt]] (cook/medic).",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "On 7 Feb a core from about 2,000 m came up with a dark inclusion. [[marit-engel|Engel]] ordered that nobody mention it on the radio. [[aki-lindqvist|Aki Lindqvist]] has studied it in @[[cold-lab|the cold lab]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "aki-lindqvist",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "At dinner last night [[aki-lindqvist|Aki]] said the inclusion was warm to the touch in a minus-twenty room. Nobody has seen Aki since dinner; the bunk wasn't slept in.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "The [[main-set|main radio]] went dead overnight. [[sam-okoye|Okoye]] says the storm brought the mast down and it took the set with it. Camp missed the 07:00 sked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-set",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "The supply flight was due on Saturday 19 February. When camp goes quiet, Sondrestrom sends the Twin Otter as soon as the weather allows, about 40 minutes' flight. [[marit-engel|Engel]] forecasts the storm will break around midday.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "[[marit-engel|Engel]] has forbidden anyone to go outside until there's light to see by.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "The generator is running slightly fast: some time before breakfast a load dropped off it and hasn't come back.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "Breakfast in @[[main-hut|the main hut]]: [[kit|Kit]], [[rasmus-holt|Holt]], [[teddy-vance|Vance]]. [[sam-okoye|Okoye]] came in by the trench from the generator shed and stayed near the door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "rasmus-holt",
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "[[marit-engel|Engel]] stands in the doorway of @[[engel-office|her office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  }
+ ],
+ "clock": [],
+ "transcript": [
+  {
+   "turn": 0,
+   "moves": {},
+   "narrations": {
+    "kit": "# Turn 000: A Shade Fast\n\n## Briefing\n\n**Camp Tern, Greenland ice sheet. Monday 14 February 1983.**\n\nYou are **Kit Moran**, the station mechanic, in your second season on the ice. You keep the machines alive: the generator, the snowcat, the skidoos and the drill rig. The radio is part of that job too. Sam Okoye operates the set, but when it breaks, you fix it.\n\n**The situation.** A storm has pinned the camp down for two days. Outside it's −35 °C, you can see a few metres, and thirty minutes without shelter will kill you. Overnight, two things went wrong. The main radio died, and Aki Lindqvist, the core technician, vanished.\n\n**What you know that matters.**\n- A week ago the drill brought up a core from 2,000 metres with a dark knot of something frozen inside it. Dr. Engel, the station lead, called it an *inclusion* and ordered that nobody mention it on the radio. Aki has been studying it in the cold lab ever since, and at dinner last night said the thing was *warm to the touch*, in a room kept at minus twenty.\n- The supply flight isn't due until Saturday. But when Camp Tern goes quiet, Sondrestrom doesn't wait. They'll send the Twin Otter as soon as the weather allows, expecting an emergency. Engel's forecast is that the storm breaks around midday, and it's a forty-minute flight.\n\n**Your aim.** Find out what happened to Aki. And before that plane lands, decide what Sondrestrom needs to know, and find a way to tell them. You've lived with the other four in a few prefab huts all winter. Not all of them may be telling you the truth.\n\nYou can try anything. Looking, asking and examining are quick; travel, repairs and searches take real time. Three kinds of question are free and take no time; start a line of your move with **Look:** for what you can see at a glance, **Think:** for what you know or remember, or **GM:** to ask what something in the story means. Say what you're after: a line starting **Plan:** tells the narrator what you intend or suspect, and nobody in the story hears it.\n\n---\n\nThe generator is running a shade fast.\n\nNobody else at the table has noticed. You have, because keeping it alive is your job and this is your second winter of listening to it. Some time before breakfast a load came off the line. It hasn't come back on.\n\nThe wall clock says 07:40, four minutes slow as always. Outside it's black, and the wind leans on the hut like something trying the door.\n\n\"Lindqvist's bunk wasn't slept in,\" Vance says. His elbows are planted either side of a full plate. \"Nobody's seen Aki since dinner.\"\n\n\"Nobody goes outside until there's light to see by.\" Engel is in the doorway of her office with her arms folded. \"I'm not losing two people.\"\n\n\"Then we call it in,\" Holt says from the stove. \"Someone is missing. We tell Sondrestrom.\"\n\n\"Can't.\" Okoye has come up the trench from the generator shed. He stops just inside the door and stays there, wiping his hands on a rag. \"Mast came down in the night and the set went with it. She's dead, man. Fried. We already missed the seven o'clock.\" He finds you across the room and gives you a tired grin. \"Which is kind of the good news. Camp goes quiet, they don't wait for Saturday. They send the Otter the minute this blows out. We sit tight, we stay warm, we go home.\"\n\nVance nods. It's the first thing anyone has agreed on in a week.\n\nHolt looks as if he might add something. He looks at Engel instead, then turns an egg that didn't need turning, and sets the plate in front of you.\n\nSomewhere under the floor the ice cracks, one long low groan that comes up through your boots. Everybody waits for it to finish.\n\n*What do you do?*\n"
+   }
+  },
+  {
+   "turn": 1,
+   "moves": {
+    "kit": "# Move: Kit, Turn 001\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+   },
+   "narrations": {}
+  }
+ ],
+ "version": "0c3d3a184789",
+ "generated": "2026-12-14T21:51:03"
+}

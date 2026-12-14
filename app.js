@@ -208,7 +208,11 @@ function layout(locs) {
 
 function elements(gm, { known, lastAt, visited, lastSeen, present }) {
   const els = [], placed = {};
-  const locs = data.nodes.filter(n => n.type === 'location' && (gm || known.has(n.id)));
+  const personAt = n => gm ? castOf(n.id)?.location : n.id === pid ? data.playerState[pid].location : lastAt[n.id];
+  const persons = data.nodes.filter(n => n.type === 'character' || n.type === 'player');
+  // A route (`a>b`: someone on the way) is drawn only while someone is on it.
+  const locs = data.nodes.filter(n => n.type === 'location' && (gm || known.has(n.id))
+    && (!n.route || persons.some(p => (gm || known.has(p.id)) && personAt(p) === n.id)));
   const { pos, isParent } = layout(locs);
   const shown = new Set(locs.map(n => n.id));
   [...locs].sort((a, b) => isParent.has(b.id) - isParent.has(a.id)).forEach(n => {
@@ -237,7 +241,7 @@ function elements(gm, { known, lastAt, visited, lastSeen, present }) {
   const groups = {}, unplaced = [];
   for (const n of people) {
     if (!gm && !known.has(n.id)) continue;
-    const loc = gm ? castOf(n.id)?.location : n.id === pid ? data.playerState[pid].location : lastAt[n.id];
+    const loc = personAt(n);
     (placed[loc] ? (groups[loc] ||= []) : unplaced).push(n);
   }
   const personEl = (n, x, y) => {
@@ -817,7 +821,7 @@ function statsData() {
     for (const id of e.links) if (first[id] === undefined && k.known.has(id) && id !== pid) first[id] = e.turn;
   const kinds = [['character', 'People'], ['location', 'Places'], ['item', 'Things']];
   const finds = kinds.map(([type, label]) => ({ type, label,
-    byTurn: T.map(t => data.nodes.filter(n => n.type === type && first[n.id] === t).map(n => n.name)) }));
+    byTurn: T.map(t => data.nodes.filter(n => n.type === type && !n.route && first[n.id] === t).map(n => n.name)) }));
   // Known characters named in each narration (any name part of 3+ letters, titles dropped), plus ledger links.
   const people = data.nodes.filter(n => n.type === 'character' && k.known.has(n.id) && n.id !== pid).map(n => {
     const parts = n.name.replace(/[.,"“”()]/g, ' ').split(/\s+/).filter(p => p.length >= 3 && !TITLES.has(p.toLowerCase()));
@@ -996,7 +1000,7 @@ const figure = (title, sub, svg, W, H, extra = '') =>
 function tiles(S) {
   const played = S.rows.filter(r => r.turn > 0 && r.narr).length;
   const elapsed = S.rows.reduce((a, r) => a + (r.clock?.elapsed || 0), 0);
-  const known = type => data.nodes.filter(n => n.type === type && S.k.known.has(n.id) && n.id !== pid).length;
+  const known = type => data.nodes.filter(n => n.type === type && !n.route && S.k.known.has(n.id) && n.id !== pid).length;
   const visited = data.nodes.filter(n => n.type === 'location' && S.k.visited.has(n.id)).length;
   const beliefs = S.ledger.filter(e => e.belief).length, thoughts = S.ledger.filter(e => e.thought && !e.belief).length;
   const you = S.rows.reduce((a, r) => a + r.moveWords, 0), them = S.rows.reduce((a, r) => a + r.narrWords, 0);
