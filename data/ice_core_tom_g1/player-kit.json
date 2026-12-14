@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 45,
- "time": "12:27",
+ "turn": 46,
+ "time": "12:32",
  "players": [
   {
    "id": "kit",
@@ -267,7 +267,7 @@
     "flare-gun": "generator-shed",
     "snowcat-batteries": "tern-one",
     "engel-office": "main-hut",
-    "crystals": "main-hut",
+    "crystals": "tern-one",
     "backup-set": "tern-one",
     "core-jar": "main-hut",
     "lab-notebook": "cold-lab"
@@ -282,11 +282,11 @@
     "tern-one"
    ],
    "last_seen": {
-    "marit-engel": 45,
+    "marit-engel": 46,
     "aki-lindqvist": 30,
-    "kit": 45,
-    "rasmus-holt": 43,
-    "teddy-vance": 40,
+    "kit": 46,
+    "rasmus-holt": 46,
+    "teddy-vance": 46,
     "sam-okoye": 39
    },
    "present": [
@@ -3558,6 +3558,52 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 46,
+   "text": "[[kit|Kit]] seated the 5.680 [[crystals|crystal]] in the [[backup-set|set]] @[[tern-one|Tern One]] and raised Sondrestrom by voice, with [[teddy-vance|Vance]] and [[rasmus-holt|Holt]] cranking and [[marit-engel|Engel]] tuning.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "crystals",
+    "backup-set",
+    "tern-one",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 46,
+   "text": "[[kit|Kit]] told Sondrestrom there has been an emergency, that the plane leaves only when [[marit-engel|Dr. Engel]] says so, and that Sam Okoye is not to board. Sondrestrom copied: the aircraft will hold on the ground for Engel.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 46,
+   "text": "Sondrestrom said the Twin Otter is eight minutes out; its pilot reports smoke and one man on the skiway waving him in. The operator asked what kind of emergency it is and whether the plane is okay to land.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3829,6 +3875,12 @@
    "turn": 45,
    "time": "12:27",
    "elapsed": 12.0,
+   "unit": "min"
+  },
+  {
+   "turn": 46,
+   "time": "12:32",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -4248,11 +4300,20 @@
   {
    "turn": 46,
    "moves": {
-    "kit": "# Move: tom, Turn 046\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: tom, Turn 046\n\nIndicate that there has been an emergency. The Plane leaves only when Dr Engel says so. Sam is not to get on the plane.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 046: Five Six Eight Oh\n\nThe tin is warm from your chest. You find the crystal stamped 5.680 and press it into the slot, and it seats with a small, neat click.\n\nEngel reaches past you and works the tuning dial with the side of her hand. Static. A whistle that slides down and away. Then the hiss opens out, deep and wide, like a door onto a big room.\n\nYou take the handset off its hook and call Sondrestrom.\n\nNothing. The crank growls. Vance and Holt have found a rhythm, heads down, breath smoking. You call again. On the third try a voice comes up out of the hiss, young, American and wide awake.\n\n\"*Station calling, this is Sondrestrom. Camp Tern, is that you? We've had nothing from you since yesterday. Go ahead.*\"\n\nYou tell him. There's been an emergency at the camp. The plane leaves only when Dr. Engel says so. Sam Okoye is not to get on it.\n\nEngel's head turns at her own name. She doesn't say anything.\n\nFor a few seconds there is only static.\n\n\"*Copy emergency, Tern. Copy, aircraft holds on the ground for Dr. Engel.*\" You can hear a pencil going. \"*Say again the last? Okoye does not board? He's your radio man, isn't he?*\" A muffled exchange, a hand over a microphone. When the voice comes back it has slowed down. \"*Tern, the Otter's eight minutes out from you. The pilot's reporting smoke, and one man on the skiway, waving him in. I've got to tell him something. What kind of emergency is it? And is he okay to put down there?*\"\n\nThe lamp dips. Holt's boot has slipped in the diesel on the floor. He swears in Danish, gets his feet under him, and the light climbs again.\n\n\"Can't do this all day,\" Vance says through his teeth.\n\nEngel is watching your face. The handset hisses in your hand, waiting.\n\nYour watch says 12:32.\n"
+   }
+  },
+  {
+   "turn": 47,
+   "moves": {
+    "kit": "# Move: tom, Turn 047\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "b9e1410391aa",
- "generated": "2026-12-14T17:21:36"
+ "version": "c1ba6ff3dcea",
+ "generated": "2026-12-14T17:47:08"
 }
