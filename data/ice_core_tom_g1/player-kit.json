@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 44,
- "time": "12:15",
+ "turn": 45,
+ "time": "12:27",
  "players": [
   {
    "id": "kit",
@@ -169,7 +169,7 @@
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
-   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Paraffin blowlamp\n- Storm matches\n- Thermos of sweet tea\n- Backup set crystals\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+   "body": "# Player: Tom\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Paraffin blowlamp\n- Storm matches\n- Backup set crystals\n- Flare gun\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   }
  ],
  "edges": [
@@ -217,7 +217,6 @@
     "Wristwatch",
     "Paraffin blowlamp",
     "Storm matches",
-    "Thermos of sweet tea",
     "[[crystals|Backup set crystals]]",
     "[[flare-gun|Flare gun]]"
    ]
@@ -283,9 +282,9 @@
     "tern-one"
    ],
    "last_seen": {
-    "marit-engel": 39,
+    "marit-engel": 45,
     "aki-lindqvist": 30,
-    "kit": 44,
+    "kit": 45,
     "rasmus-holt": 43,
     "teddy-vance": 40,
     "sam-okoye": 39
@@ -3483,6 +3482,82 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 45,
+   "text": "[[kit|Kit]] gave [[marit-engel|Engel]] the Thermos of sweet tea and sent her to the heater @[[tern-one|Tern One]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 45,
+   "text": "[[kit|Kit]] and [[teddy-vance|Vance]] strung the [[long-wire|aerial]] outside, from the vent pipe to the [[sled|sled]] stood on end forty metres off, and led the tail down the hatch to the [[backup-set|set]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "long-wire",
+    "sled",
+    "backup-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 45,
+   "text": "From outside, Kit and Vance saw a dark upright speck standing still on the skiway, past the smoke of the station. Vance asked if it was him.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 45,
+   "text": "[[rasmus-holt|Holt]] freed the [[hand-crank|hand-crank]] with [[marit-engel|Engel]] on the second handle, against his advice, her fingers too numb to close. [[teddy-vance|Vance]] has taken over from her; he and Holt are cranking and the [[backup-set|set]]'s lamp is lit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "hand-crank",
+    "marit-engel",
+    "teddy-vance",
+    "backup-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 45,
+   "text": "The [[backup-set|set]] now needs only a crystal in its slot and someone to speak. [[marit-engel|Engel]] asked Kit what exactly Kit proposes to tell them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "backup-set",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3747,6 +3822,12 @@
   {
    "turn": 44,
    "time": "12:15",
+   "elapsed": 12.0,
+   "unit": "min"
+  },
+  {
+   "turn": 45,
+   "time": "12:27",
    "elapsed": 12.0,
    "unit": "min"
   }
@@ -4158,11 +4239,20 @@
   {
    "turn": 45,
    "moves": {
-    "kit": "# Move: tom, Turn 045\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: tom, Turn 045\n\nSay \"Vance, you're with me. Let's string up the radio. Holt see if you can get that thing turning. Engel come in close to the heater and drink this\"\nHand her the sweet tea.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 045: Forty Metres of Wire\n\nEngel takes the Thermos in both hands. She shuffles to the heater with the blanket trailing and drinks, and some of it runs down her chin, and she doesn't seem to care.\n\nHolt is already on his knees at the crank, spitting on his gloves.\n\nOutside, Vance pays out wire while you look for something tall. There isn't much. You lash one end to the rusted vent pipe, as high as you can reach, with a twist of tarp between wire and metal. For the other end the two of you drag the sled forty metres over the crust, stand it on its tail and stamp snow around it until it stays up by itself. Vance hauls the wire in hand over hand. It lifts off the snow, sags, and hums once as it comes tight.\n\n\"Ugliest thing I ever put up,\" he says. He sounds almost happy.\n\nThen he stops, one glove still on the knot, looking south.\n\nThe smoke of the station goes straight up into the blue. Out past it, where the skiway runs, there is a dark upright speck on the white. You watch it for a slow count of ten. It doesn't move.\n\n\"That him?\" Vance says. \"Just *standing* there?\"\n\nYou feed the tail of the wire down through the hatch and follow it.\n\nThe noise meets you on the ladder: a low, grinding, uneven growl. Holt is on one handle, his hood off and his grey hair stuck to his forehead. On the other, blanket on the floor behind her, is Engel. Her lips are pressed white. She has her wrists hooked over the handle, because her fingers won't close.\n\n\"I told her to sit,\" Holt says, between turns.\n\n\"You needed two,\" says Engel.\n\nOn the bench, behind the tuning dial, a small yellow lamp swells, fades, and swells again. Vance twists the aerial onto its terminal, then shoulders Engel gently aside and takes her handle. The lamp steadies.\n\nEngel leans on the bench, breathing hard. The crystal slot gapes beside her hand. The handset hangs on its hook.\n\n\"It needs its crystal,\" she says. \"And somebody to speak. What exactly do you propose to tell them, Moran?\"\n\nYour watch says 12:27.\n"
+   }
+  },
+  {
+   "turn": 46,
+   "moves": {
+    "kit": "# Move: tom, Turn 046\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "d5bdc77ba4cf",
- "generated": "2026-12-14T13:09:31"
+ "version": "b9e1410391aa",
+ "generated": "2026-12-14T17:21:36"
 }
