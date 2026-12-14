@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 46,
- "time": "12:32",
+ "turn": 47,
+ "time": "12:37",
  "players": [
   {
    "id": "kit",
@@ -282,11 +282,11 @@
     "tern-one"
    ],
    "last_seen": {
-    "marit-engel": 46,
+    "marit-engel": 47,
     "aki-lindqvist": 30,
-    "kit": 46,
-    "rasmus-holt": 46,
-    "teddy-vance": 46,
+    "kit": 47,
+    "rasmus-holt": 47,
+    "teddy-vance": 47,
     "sam-okoye": 39
    },
    "present": [
@@ -3604,6 +3604,66 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 47,
+   "text": "[[kit|Kit]] warned Sondrestrom over the [[backup-set|set]] @[[tern-one|Tern One]]: a contagion, Lindqvist dead, Okoye contagious and highly dangerous, hold off landing, four coming on foot.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "backup-set",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 47,
+   "text": "Sondrestrom's duty officer turned the Twin Otter back and put the camp under quarantine, the four included, until a medical team comes.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 47,
+   "text": "[[marit-engel|Engel]] took the handset and said it came out of her core, that nobody is to touch Okoye or let him near an aircraft, and asked for her name to be put on it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 47,
+   "text": "The Twin Otter turned away over the skiway, where a figure was waving it in. [[kit|Kit]], [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] shut themselves in @[[tern-one|Tern One]] to wait.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -3880,6 +3940,12 @@
   {
    "turn": 46,
    "time": "12:32",
+   "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 47,
+   "time": "12:37",
    "elapsed": 5.0,
    "unit": "min"
   }
@@ -4309,11 +4375,1305 @@
   {
    "turn": 47,
    "moves": {
-    "kit": "# Move: tom, Turn 047\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: tom, Turn 047\n\nSay \"there has been a contagion. Lindqvist dead. Okoye contagious and highly dangerous. Hold your pattern. 4 coming on foot imminently. Land when Okoye is at safe distance.\"\n"
    },
-   "narrations": {}
+   "narrations": {
+    "kit": "# Turn 047: Hold Your Pattern\n\n\"There has been a contagion. Lindqvist dead. Okoye contagious and highly dangerous. Hold your pattern. Four coming on foot imminently. Land when Okoye is at safe distance.\"\n\nYou let go of the key. The hiss comes back, and goes on and on.\n\n\"*Tern, Sondrestrom.*\" The young voice has gone very careful. \"*Copy contagion. Copy one dead. Copy Okoye, contagious and dangerous. Wait one.*\"\n\nThe crank growls. Vance has his eyes shut. Sweat drips off the end of Holt's nose and he lets it.\n\nThen there's a different voice, older, a man who has been handed something and is reading it as he talks.\n\n\"*Camp Tern, this is the duty officer. The Otter is breaking off. He won't hold and he won't land, not with a contagion on the ground. Who's had contact with Okoye?*\"\n\nYou look round the room. Nobody needs to say it.\n\n\"*Then nobody comes out and nobody goes in until there's a medical team with the right gear. That's you four as well. Do you have shelter? Heat? Food?*\"\n\nEngel holds out her hand. This time it's for the handset. You can see her deciding something.\n\n\"This is Dr. Engel,\" she says. \"We have all three. Listen to me carefully. It came out of the core. My core. Nobody is to touch Okoye, or let him near an aircraft, whatever he tells them. He will be very convincing.\" She stops, and swallows. \"Write that down, please. Put my name on it.\"\n\n\"*Written down, Doctor.*\"\n\nThrough the open hatch, thin and high in the still air, comes the sound of engines.\n\n---\n\n## Epilogue\n\nYou go up the ladder to see it.\n\nThe Twin Otter is a bright chip over the smoke, low, its skis hanging. On the skiway the dark speck has both arms up. It waves the way you'd wave to a friend across a station platform. The plane comes on, and on, and then one wing dips. It leans round in a long, slow turn, and the sun runs down its side, and it goes back the way it came.\n\nThe speck keeps waving for some time after that.\n\nWhen the sound has gone, it lowers its arms. It stands there. It's too far off to see a face, but you know when it turns to look north.\n\nYou pull the hatch shut and Vance ropes the inside handle to the ladder.\n\nThey call on the hour, and on the hour two of you turn the handles. Three days, Sondrestrom says, maybe four. Men in suits, and a doctor. Holt finds a carton of army stew with 1969 stamped on the lid, and hums while it heats. Vance takes first watch under the hatch with the revolver and doesn't complain. Engel sits at the table with her field notebook and writes it all out from the beginning, and on the first line, beside her own name, she puts *A. Lindqvist*.\n\nOnce, in the night, something walks across the snow overhead. It stops by the vent pipe, where the warmth comes out, and then it moves away again. In the morning there are tracks going south, and no one at the end of them that you can see.\n\nYou turn the heater down to save fuel. The cold comes back in from the walls. By torchlight you count the breath in the room, as you will every hour until they come.\n\nOne. Two. Three. And your own.\n"
+   }
   }
  ],
- "version": "c1ba6ff3dcea",
- "generated": "2026-12-14T17:47:08"
+ "debrief": {
+  "aims": [],
+  "stakes": [],
+  "curtains": [],
+  "briefing_won": true,
+  "ended": {
+   "turn": 47,
+   "reason": "ending",
+   "endings": [
+    "Clean Signal"
+   ]
+  },
+  "turns": 47,
+  "endings": [
+   {
+    "id": "clean-signal",
+    "name": "Clean Signal",
+    "kind": "win",
+    "reached": true,
+    "player": null,
+    "closed": false,
+    "done": 7,
+    "total": 7,
+    "peak_done": 7,
+    "peak": {
+     "turn": 47,
+     "v": "very high"
+    },
+    "likelihood": [
+     {
+      "turn": 1,
+      "v": "low-medium"
+     },
+     {
+      "turn": 2,
+      "v": "low-medium"
+     },
+     {
+      "turn": 3,
+      "v": "low-medium"
+     },
+     {
+      "turn": 5,
+      "v": "low-medium"
+     },
+     {
+      "turn": 6,
+      "v": "low-medium"
+     },
+     {
+      "turn": 7,
+      "v": "low-medium"
+     },
+     {
+      "turn": 8,
+      "v": "medium"
+     },
+     {
+      "turn": 9,
+      "v": "medium"
+     },
+     {
+      "turn": 10,
+      "v": "medium"
+     },
+     {
+      "turn": 11,
+      "v": "medium"
+     },
+     {
+      "turn": 12,
+      "v": "medium"
+     },
+     {
+      "turn": 13,
+      "v": "medium"
+     },
+     {
+      "turn": 14,
+      "v": "medium"
+     },
+     {
+      "turn": 16,
+      "v": "medium"
+     },
+     {
+      "turn": 17,
+      "v": "medium"
+     },
+     {
+      "turn": 18,
+      "v": "medium"
+     },
+     {
+      "turn": 19,
+      "v": "medium"
+     },
+     {
+      "turn": 20,
+      "v": "medium"
+     },
+     {
+      "turn": 21,
+      "v": "medium"
+     },
+     {
+      "turn": 22,
+      "v": "medium"
+     },
+     {
+      "turn": 23,
+      "v": "medium"
+     },
+     {
+      "turn": 24,
+      "v": "medium"
+     },
+     {
+      "turn": 25,
+      "v": "medium"
+     },
+     {
+      "turn": 26,
+      "v": "low-medium"
+     },
+     {
+      "turn": 27,
+      "v": "low-medium"
+     },
+     {
+      "turn": 28,
+      "v": "low-medium"
+     },
+     {
+      "turn": 29,
+      "v": "low-medium"
+     },
+     {
+      "turn": 30,
+      "v": "low-medium"
+     },
+     {
+      "turn": 31,
+      "v": "low-medium"
+     },
+     {
+      "turn": 32,
+      "v": "low-medium"
+     },
+     {
+      "turn": 33,
+      "v": "low-medium"
+     },
+     {
+      "turn": 34,
+      "v": "low-medium"
+     },
+     {
+      "turn": 35,
+      "v": "low-medium"
+     },
+     {
+      "turn": 36,
+      "v": "low-medium"
+     },
+     {
+      "turn": 37,
+      "v": "low-medium"
+     },
+     {
+      "turn": 38,
+      "v": "low-medium"
+     },
+     {
+      "turn": 39,
+      "v": "low-medium"
+     },
+     {
+      "turn": 40,
+      "v": "low-medium"
+     },
+     {
+      "turn": 41,
+      "v": "low"
+     },
+     {
+      "turn": 42,
+      "v": "low"
+     },
+     {
+      "turn": 43,
+      "v": "low-medium"
+     },
+     {
+      "turn": 44,
+      "v": "low-medium"
+     },
+     {
+      "turn": 45,
+      "v": "high"
+     },
+     {
+      "turn": 46,
+      "v": "medium-high"
+     },
+     {
+      "turn": 47,
+      "v": "very high"
+     }
+    ],
+    "text": "- **Looks like:** the backup set crackles to life, Sondrestrom acknowledges a quarantine warning, and the Twin Otter turns back. Camp Tern waits, sealed, with whatever is still inside.\n- **Conditions:**\n  - The backup radio is working: power, crystals, antenna.\n  - Before the Twin Otter lands (plane clock, ~40 min after the storm breaks), the outside world is warned that Camp Tern is a hazard and not a rescue: something from the core kills or copies people, so nobody comes in and nobody leaves unchecked. Judge the idea, not the wording (`narrator.md` \"Goal conditions\").\n  - The player is alive and still themselves.\n- **Spine route:** the measured steps and routes are in `goals.yaml`.\n- **Closes off if:** the backup set is destroyed, or the player dies or is copied.",
+    "steps": [
+     {
+      "name": "Learn of Tern One and the way there",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Holt's memories",
+        "open": true
+       },
+       {
+        "name": "The 1971 map in Engel's office",
+        "open": true
+       },
+       {
+        "name": "The logbook's monthly check entry",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Find hard evidence of the organism",
+      "status": "met",
+      "routes": [
+       {
+        "name": "The logbook's block capitals",
+        "open": true
+       },
+       {
+        "name": "Lindqvist's remains in the cold lab",
+        "open": true
+       },
+       {
+        "name": "A breath test in unheated air",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Get the crystals",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Convince Engel with hard evidence",
+        "open": false
+       },
+       {
+        "name": "Open or force the safe (combination in Engel's field notebook)",
+        "open": false
+       },
+       {
+        "name": "Take them from whoever has them",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Get power to the backup set",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Haul a snowcat battery on the sled",
+        "open": false
+       },
+       {
+        "name": "Free the hand-crank's gearbox (tools and oil)",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Reach Tern One despite the cut rope",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Follow the old route flags from Rope's End",
+        "open": true
+       },
+       {
+        "name": "Drive the snowcat (loud; fix the fuel line first)",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Backup set undamaged (repair if Okoye disabled it)",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Repair with tools (about an hour)",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Rig the antenna, seat a crystal, warn the outside world the camp is a hazard",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Long-wire antenna on 5.680 MHz",
+        "open": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hitchhiker",
+    "name": "Hitchhiker",
+    "kind": "lose",
+    "reached": false,
+    "player": null,
+    "closed": true,
+    "done": null,
+    "total": null,
+    "peak_done": null,
+    "peak": {
+     "turn": 1,
+     "v": "medium-high"
+    },
+    "likelihood": [
+     {
+      "turn": 1,
+      "v": "medium-high"
+     },
+     {
+      "turn": 2,
+      "v": "medium-high"
+     },
+     {
+      "turn": 3,
+      "v": "medium-high"
+     },
+     {
+      "turn": 5,
+      "v": "medium-high"
+     },
+     {
+      "turn": 6,
+      "v": "medium-high"
+     },
+     {
+      "turn": 7,
+      "v": "medium-high"
+     },
+     {
+      "turn": 8,
+      "v": "medium"
+     },
+     {
+      "turn": 9,
+      "v": "medium"
+     },
+     {
+      "turn": 10,
+      "v": "medium"
+     },
+     {
+      "turn": 11,
+      "v": "medium"
+     },
+     {
+      "turn": 12,
+      "v": "medium"
+     },
+     {
+      "turn": 13,
+      "v": "medium"
+     },
+     {
+      "turn": 14,
+      "v": "medium"
+     },
+     {
+      "turn": 16,
+      "v": "medium"
+     },
+     {
+      "turn": 17,
+      "v": "medium"
+     },
+     {
+      "turn": 18,
+      "v": "medium"
+     },
+     {
+      "turn": 19,
+      "v": "medium"
+     },
+     {
+      "turn": 20,
+      "v": "low-medium"
+     },
+     {
+      "turn": 21,
+      "v": "low-medium"
+     },
+     {
+      "turn": 22,
+      "v": "low-medium"
+     },
+     {
+      "turn": 23,
+      "v": "low-medium"
+     },
+     {
+      "turn": 24,
+      "v": "low-medium"
+     },
+     {
+      "turn": 25,
+      "v": "medium"
+     },
+     {
+      "turn": 26,
+      "v": "medium"
+     },
+     {
+      "turn": 27,
+      "v": "medium"
+     },
+     {
+      "turn": 28,
+      "v": "medium"
+     },
+     {
+      "turn": 29,
+      "v": "medium"
+     },
+     {
+      "turn": 30,
+      "v": "medium"
+     },
+     {
+      "turn": 31,
+      "v": "medium"
+     },
+     {
+      "turn": 32,
+      "v": "medium"
+     },
+     {
+      "turn": 33,
+      "v": "medium"
+     },
+     {
+      "turn": 34,
+      "v": "medium"
+     },
+     {
+      "turn": 35,
+      "v": "medium"
+     },
+     {
+      "turn": 36,
+      "v": "medium"
+     },
+     {
+      "turn": 37,
+      "v": "medium"
+     },
+     {
+      "turn": 38,
+      "v": "medium"
+     },
+     {
+      "turn": 39,
+      "v": "medium"
+     },
+     {
+      "turn": 40,
+      "v": "medium"
+     },
+     {
+      "turn": 41,
+      "v": "medium"
+     },
+     {
+      "turn": 42,
+      "v": "medium"
+     },
+     {
+      "turn": 43,
+      "v": "medium"
+     },
+     {
+      "turn": 44,
+      "v": "medium"
+     },
+     {
+      "turn": 45,
+      "v": "low-medium"
+     },
+     {
+      "turn": 46,
+      "v": "medium"
+     },
+     {
+      "turn": 47,
+      "v": "very low"
+     }
+    ],
+    "text": "- **Looks like:** the plane lands, everyone boards, and the player is relieved. The final line hints that someone's breath didn't fog on the airstrip.\n- **Conditions:** the Twin Otter lands with no warning sent and copies still alive, or the message only asks for evacuation or help, with nothing to tell the outside world that the camp itself is the danger.\n- **Closes off if:** a warning is sent, or every copy is destroyed and the cold lab is burned.",
+    "steps": []
+   },
+   {
+    "id": "white-out",
+    "name": "White Out",
+    "kind": "lose",
+    "reached": false,
+    "player": null,
+    "closed": false,
+    "done": null,
+    "total": null,
+    "peak_done": null,
+    "peak": {
+     "turn": 39,
+     "v": "medium"
+    },
+    "likelihood": [
+     {
+      "turn": 1,
+      "v": "low"
+     },
+     {
+      "turn": 2,
+      "v": "low"
+     },
+     {
+      "turn": 3,
+      "v": "low"
+     },
+     {
+      "turn": 5,
+      "v": "low"
+     },
+     {
+      "turn": 6,
+      "v": "low"
+     },
+     {
+      "turn": 7,
+      "v": "low"
+     },
+     {
+      "turn": 8,
+      "v": "low"
+     },
+     {
+      "turn": 9,
+      "v": "low"
+     },
+     {
+      "turn": 10,
+      "v": "low"
+     },
+     {
+      "turn": 11,
+      "v": "low"
+     },
+     {
+      "turn": 12,
+      "v": "low"
+     },
+     {
+      "turn": 13,
+      "v": "low"
+     },
+     {
+      "turn": 14,
+      "v": "low"
+     },
+     {
+      "turn": 16,
+      "v": "low"
+     },
+     {
+      "turn": 17,
+      "v": "low"
+     },
+     {
+      "turn": 18,
+      "v": "low"
+     },
+     {
+      "turn": 19,
+      "v": "low"
+     },
+     {
+      "turn": 20,
+      "v": "low"
+     },
+     {
+      "turn": 21,
+      "v": "low"
+     },
+     {
+      "turn": 22,
+      "v": "low-medium"
+     },
+     {
+      "turn": 23,
+      "v": "low-medium"
+     },
+     {
+      "turn": 24,
+      "v": "low-medium"
+     },
+     {
+      "turn": 25,
+      "v": "low-medium"
+     },
+     {
+      "turn": 26,
+      "v": "low-medium"
+     },
+     {
+      "turn": 27,
+      "v": "low-medium"
+     },
+     {
+      "turn": 28,
+      "v": "low-medium"
+     },
+     {
+      "turn": 29,
+      "v": "low-medium"
+     },
+     {
+      "turn": 30,
+      "v": "low-medium"
+     },
+     {
+      "turn": 31,
+      "v": "low-medium"
+     },
+     {
+      "turn": 32,
+      "v": "low-medium"
+     },
+     {
+      "turn": 33,
+      "v": "low-medium"
+     },
+     {
+      "turn": 34,
+      "v": "low-medium"
+     },
+     {
+      "turn": 35,
+      "v": "low-medium"
+     },
+     {
+      "turn": 36,
+      "v": "low-medium"
+     },
+     {
+      "turn": 37,
+      "v": "low-medium"
+     },
+     {
+      "turn": 38,
+      "v": "low-medium"
+     },
+     {
+      "turn": 39,
+      "v": "medium"
+     },
+     {
+      "turn": 40,
+      "v": "medium"
+     },
+     {
+      "turn": 41,
+      "v": "medium"
+     },
+     {
+      "turn": 42,
+      "v": "low-medium"
+     },
+     {
+      "turn": 43,
+      "v": "low"
+     },
+     {
+      "turn": 44,
+      "v": "low"
+     },
+     {
+      "turn": 45,
+      "v": "very low"
+     },
+     {
+      "turn": 46,
+      "v": "very low"
+     },
+     {
+      "turn": 47,
+      "v": "very low"
+     }
+    ],
+    "text": "- **Looks like:** the player is lost on the ice, killed or copied. Narrate the end with restraint.\n- **Conditions:** the player is caught alone by a copy, leaves the rope in the storm without a plan, or the Spread clock fills.",
+    "steps": []
+   },
+   {
+    "id": "scorched-earth",
+    "name": "Scorched Earth",
+    "kind": "mixed",
+    "reached": false,
+    "player": null,
+    "closed": true,
+    "done": 2,
+    "total": 3,
+    "peak_done": 2,
+    "peak": {
+     "turn": 37,
+     "v": "medium"
+    },
+    "likelihood": [
+     {
+      "turn": 1,
+      "v": "low"
+     },
+     {
+      "turn": 2,
+      "v": "low"
+     },
+     {
+      "turn": 3,
+      "v": "low"
+     },
+     {
+      "turn": 5,
+      "v": "low"
+     },
+     {
+      "turn": 6,
+      "v": "low"
+     },
+     {
+      "turn": 7,
+      "v": "low"
+     },
+     {
+      "turn": 8,
+      "v": "low"
+     },
+     {
+      "turn": 9,
+      "v": "low"
+     },
+     {
+      "turn": 10,
+      "v": "low"
+     },
+     {
+      "turn": 11,
+      "v": "low"
+     },
+     {
+      "turn": 12,
+      "v": "low"
+     },
+     {
+      "turn": 13,
+      "v": "low"
+     },
+     {
+      "turn": 14,
+      "v": "low"
+     },
+     {
+      "turn": 16,
+      "v": "low"
+     },
+     {
+      "turn": 17,
+      "v": "low"
+     },
+     {
+      "turn": 18,
+      "v": "low"
+     },
+     {
+      "turn": 19,
+      "v": "low-medium"
+     },
+     {
+      "turn": 20,
+      "v": "low-medium"
+     },
+     {
+      "turn": 21,
+      "v": "low-medium"
+     },
+     {
+      "turn": 22,
+      "v": "low"
+     },
+     {
+      "turn": 23,
+      "v": "low"
+     },
+     {
+      "turn": 24,
+      "v": "low"
+     },
+     {
+      "turn": 25,
+      "v": "low"
+     },
+     {
+      "turn": 26,
+      "v": "low"
+     },
+     {
+      "turn": 27,
+      "v": "low"
+     },
+     {
+      "turn": 28,
+      "v": "low-medium"
+     },
+     {
+      "turn": 29,
+      "v": "low-medium"
+     },
+     {
+      "turn": 30,
+      "v": "low-medium"
+     },
+     {
+      "turn": 31,
+      "v": "low-medium"
+     },
+     {
+      "turn": 32,
+      "v": "low-medium"
+     },
+     {
+      "turn": 33,
+      "v": "low-medium"
+     },
+     {
+      "turn": 34,
+      "v": "low-medium"
+     },
+     {
+      "turn": 35,
+      "v": "low-medium"
+     },
+     {
+      "turn": 36,
+      "v": "low-medium"
+     },
+     {
+      "turn": 37,
+      "v": "medium"
+     },
+     {
+      "turn": 38,
+      "v": "medium"
+     },
+     {
+      "turn": 39,
+      "v": "medium"
+     },
+     {
+      "turn": 40,
+      "v": "medium"
+     },
+     {
+      "turn": 41,
+      "v": "medium"
+     },
+     {
+      "turn": 42,
+      "v": "low-medium"
+     },
+     {
+      "turn": 43,
+      "v": "low-medium"
+     },
+     {
+      "turn": 44,
+      "v": "low"
+     },
+     {
+      "turn": 45,
+      "v": "very low"
+     },
+     {
+      "turn": 46,
+      "v": "very low"
+     },
+     {
+      "turn": 47,
+      "v": "very low"
+     }
+    ],
+    "text": "- **Looks like:** there's no radio, but the player burns the copies and the cold lab. The plane lands to find a burnt camp and a story nobody believes. Did it all die?\n- **Conditions:** before the Twin Otter lands, every copy is destroyed by fire and the core material is burned (including Vance's jar), with no warning sent.",
+    "steps": [
+     {
+      "name": "Know who is a copy",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Breath test in unheated air",
+        "open": true
+       },
+       {
+        "name": "Logbook handwriting",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Burn every copy",
+      "status": "open",
+      "routes": [
+       {
+        "name": "Flare gun",
+        "open": true
+       },
+       {
+        "name": "Diesel from the generator shed",
+        "open": true
+       }
+      ]
+     },
+     {
+      "name": "Burn the core material, including Vance's jar",
+      "status": "met",
+      "routes": [
+       {
+        "name": "Fire in the cold lab",
+        "open": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "truth": "- **The find:** at 2,040 m the drill brought up a core section with a dark inclusion: an organism frozen for about 100,000 years. It thawed in the cold lab.\n- **What it is:** a cellular mimic. It absorbs a living body and copies it perfectly in appearance, memory and voice.\n- **Who it has taken:**\n  - **Sam Okoye (radio operator), first, on the night of 8–9 Feb.** He was alone on the late radio sked. The copy has worn him for five days, keeping up the skeds and the jokes. Its logbook entries have been in block capitals ever since.\n  - **Aki Lindqvist (core tech), last night (13–14 Feb), killed, not copied.** Lindqvist had been studying the inclusion and grew uneasy (\"warm to the touch\"). After dinner Lindqvist went back to the cold lab and said they wanted to radio Sondrestrom about the find. The copy followed. Lindqvist's half-absorbed remains are wedged behind the core racks: the absorption was hurried and the cold slowed it.\n  - **The same night** the Okoye copy cut and scorched the main HF set's wires to look like a storm short, slackened the antenna guy line and cut the Tern One guide rope. It waited five days to sabotage anything; Lindqvist's plan to call out forced its hand.\n- **What it wants:** to leave on the supply plane, undetected. A warning must never go out. It would welcome a request for \"evacuation\".\n- **The tell:** copies regulate heat imperfectly, and in deep cold **their breath doesn't fog**. It shows only outdoors or in unheated spaces.\n- **Second tell:** after taking a body, the copy's handwriting is careful block capitals. Okoye always wrote a messy cursive.",
+  "timeline": "- **~7 Feb:** the inclusion core comes up at 2,040 m and goes to the cold lab.\n- **Night of 8–9 Feb:** the organism takes Okoye on the late radio sked. Logbook entries are in block capitals from 9 Feb.\n- **11 Feb:** Engel removes the Tern One crystals to her office safe.\n- **13 Feb, evening:** after dinner, Lindqvist goes back to the cold lab, meaning to radio Sondrestrom about the find.\n- **Night of 13–14 Feb:** the copy kills Lindqvist in the cold lab. It cuts and scorches the main set (logged \"MAST DOWN 0310\"), slackens the guy line and cuts the guide rope.\n- **14 Feb, 07:40:** play begins.",
+  "secrets": [
+   {
+    "id": "marit-engel",
+    "name": "Marit Engel",
+    "secret": "she saw the inclusion in the core first and told no one outside the station. Three days ago she took the crystals from the Tern One backup set and locked them in her office safe, \"so nobody panics on an open channel.\"",
+    "wants": "to bring the discovery home under her name"
+   },
+   {
+    "id": "rasmus-holt",
+    "name": "Rasmus Holt",
+    "secret": "he keeps a revolver for polar bears in the pantry, under the flour sacks.",
+    "wants": "to keep everyone fed and calm, and to get home to his daughter's wedding"
+   },
+   {
+    "id": "teddy-vance",
+    "name": "Teddy Vance",
+    "secret": "he pocketed a sliver of the inclusion core as a souvenir. It's in a sample jar in his bunk, and it's dormant unless thawed.",
+    "wants": "off the ice. Someone to blame for Lindqvist."
+   }
+  ],
+  "clues": [
+   {
+    "id": "holt-tern-one",
+    "tell": "Holt knows Tern One, its old set and the rope route",
+    "opening": false,
+    "source": "Rasmus Holt",
+    "steps": [
+     "Clean Signal: Learn of Tern One and the way there"
+    ],
+    "first": 8,
+    "best": "shown",
+    "best_turn": 8,
+    "found": false
+   },
+   {
+    "id": "site-map",
+    "tell": "1971 site map showing Tern One and the rope route",
+    "opening": false,
+    "source": "Engel's Office",
+    "steps": [
+     "Clean Signal: Learn of Tern One and the way there"
+    ],
+    "first": 3,
+    "best": "shown",
+    "best_turn": 3,
+    "found": false
+   },
+   {
+    "id": "logbook-monthly",
+    "tell": "Logbook: 'Tern One backup set checked: OK'",
+    "opening": false,
+    "source": "Station logbook",
+    "steps": [
+     "Clean Signal: Learn of Tern One and the way there"
+    ],
+    "first": 9,
+    "best": "shown",
+    "best_turn": 9,
+    "found": false
+   },
+   {
+    "id": "breath",
+    "tell": "A copy's breath doesn't fog in unheated air",
+    "opening": false,
+    "source": "Cold Lab, Tern One, outdoors",
+    "steps": [
+     "Clean Signal: Find hard evidence of the organism",
+     "Scorched Earth: Know who is a copy"
+    ],
+    "first": 12,
+    "best": "acknowledged",
+    "best_turn": 20,
+    "found": true
+   },
+   {
+    "id": "block-capitals",
+    "tell": "Okoye's logbook entries are in block capitals from 9 Feb; he writes a scrawl",
+    "opening": false,
+    "source": "Station logbook",
+    "steps": [
+     "Clean Signal: Find hard evidence of the organism",
+     "Scorched Earth: Know who is a copy"
+    ],
+    "first": null,
+    "best": null,
+    "best_turn": null,
+    "found": false
+   },
+   {
+    "id": "avoids-heat",
+    "tell": "Okoye avoids the stove and the generator heater",
+    "opening": false,
+    "source": "Sam Okoye",
+    "steps": [
+     "Scorched Earth: Know who is a copy"
+    ],
+    "first": 1,
+    "best": "noticed",
+    "best_turn": 11,
+    "found": true
+   },
+   {
+    "id": "warm-inclusion",
+    "tell": "Aki said the inclusion was warm to the touch at minus twenty",
+    "opening": true,
+    "source": "Aki Lindqvist, Lindqvist's lab notebook",
+    "steps": [
+     "Clean Signal: Find hard evidence of the organism"
+    ],
+    "first": 0,
+    "best": "given",
+    "best_turn": 0,
+    "found": true
+   },
+   {
+    "id": "lindqvist-remains",
+    "tell": "Lindqvist's remains behind the core racks, partly wrong",
+    "opening": false,
+    "source": "Cold Lab",
+    "steps": [
+     "Clean Signal: Find hard evidence of the organism"
+    ],
+    "first": 29,
+    "best": "acknowledged",
+    "best_turn": 30,
+    "found": true
+   },
+   {
+    "id": "cut-wires",
+    "tell": "The main set's wires were cut, then scorched: sabotage, not a short",
+    "opening": false,
+    "source": "Radio Room",
+    "steps": [
+     "Clean Signal: Find hard evidence of the organism"
+    ],
+    "first": 7,
+    "best": "noticed",
+    "best_turn": 7,
+    "found": true
+   },
+   {
+    "id": "tin-box",
+    "tell": "Engel came back from Tern One on 11 Feb with a small tin box",
+    "opening": true,
+    "source": "Rasmus Holt, Marit Engel",
+    "steps": [
+     "Clean Signal: Get the crystals"
+    ],
+    "first": 0,
+    "best": "given",
+    "best_turn": 0,
+    "found": true
+   },
+   {
+    "id": "empty-slot",
+    "tell": "The backup set's crystal slot is empty",
+    "opening": false,
+    "source": "Backup HF set",
+    "steps": [
+     "Clean Signal: Get the crystals"
+    ],
+    "first": null,
+    "best": null,
+    "best_turn": null,
+    "found": false
+   },
+   {
+    "id": "safe-combination",
+    "tell": "Safe combination 19-04-62 in the back of Engel's field notebook",
+    "opening": false,
+    "source": "Engel's field notebook",
+    "steps": [
+     "Clean Signal: Get the crystals"
+    ],
+    "first": null,
+    "best": null,
+    "best_turn": null,
+    "found": false
+   },
+   {
+    "id": "dead-batteries",
+    "tell": "The Tern One set needs 24 V; its batteries are dead",
+    "opening": false,
+    "source": "Sam Okoye, Backup HF set",
+    "steps": [
+     "Clean Signal: Get power to the backup set"
+    ],
+    "first": 8,
+    "best": "shown",
+    "best_turn": 8,
+    "found": false
+   },
+   {
+    "id": "snowcat-batteries",
+    "tell": "The snowcat's two 24 V batteries and the cargo sled",
+    "opening": false,
+    "source": "Generator Shed",
+    "steps": [
+     "Clean Signal: Get power to the backup set"
+    ],
+    "first": 11,
+    "best": "acknowledged",
+    "best_turn": 14,
+    "found": true
+   },
+   {
+    "id": "hand-crank",
+    "tell": "A rusted hand-crank generator at Tern One",
+    "opening": false,
+    "source": "Rasmus Holt, Tern One",
+    "steps": [
+     "Clean Signal: Get power to the backup set"
+    ],
+    "first": 42,
+    "best": "shown",
+    "best_turn": 42,
+    "found": false
+   },
+   {
+    "id": "cut-rope",
+    "tell": "The guide rope is cut at 200 m, roughed up to look torn",
+    "opening": false,
+    "source": "Rope's End",
+    "steps": [
+     "Clean Signal: Reach Tern One despite the cut rope"
+    ],
+    "first": 33,
+    "best": "shown",
+    "best_turn": 33,
+    "found": false
+   },
+   {
+    "id": "route-flags",
+    "tell": "Old route flags every 50 m from Rope's End to Tern One",
+    "opening": false,
+    "source": "Rope's End, Sam Okoye, Rasmus Holt",
+    "steps": [
+     "Clean Signal: Reach Tern One despite the cut rope"
+    ],
+    "first": 9,
+    "best": "acknowledged",
+    "best_turn": 34,
+    "found": true
+   },
+   {
+    "id": "okoye-alone",
+    "tell": "Okoye wants to 'check' the Tern One set alone at first light",
+    "opening": false,
+    "source": "Sam Okoye",
+    "steps": [
+     "Clean Signal: Backup set undamaged (repair if Okoye disabled it)"
+    ],
+    "first": 8,
+    "best": "shown",
+    "best_turn": 8,
+    "found": false
+   },
+   {
+    "id": "frequency-chart",
+    "tell": "Frequency chart: Sondrestrom 5.680 MHz",
+    "opening": false,
+    "source": "Radio Room",
+    "steps": [
+     "Clean Signal: Rig the antenna, seat a crystal, warn the outside world the camp is a hazard"
+    ],
+    "first": null,
+    "best": null,
+    "best_turn": null,
+    "found": false
+   },
+   {
+    "id": "long-wire",
+    "tell": "A long-wire antenna coiled on a peg at Tern One",
+    "opening": false,
+    "source": "Tern One",
+    "steps": [
+     "Clean Signal: Rig the antenna, seat a crystal, warn the outside world the camp is a hazard"
+    ],
+    "first": null,
+    "best": null,
+    "best_turn": null,
+    "found": false
+   },
+   {
+    "id": "flare-gun",
+    "tell": "Flare gun in the north door locker",
+    "opening": false,
+    "source": "Main Hut, Teddy Vance",
+    "steps": [
+     "Scorched Earth: Burn every copy"
+    ],
+    "first": 11,
+    "best": "acknowledged",
+    "best_turn": 11,
+    "found": true
+   },
+   {
+    "id": "diesel",
+    "tell": "Diesel in the generator shed",
+    "opening": false,
+    "source": "Generator Shed",
+    "steps": [
+     "Scorched Earth: Burn every copy"
+    ],
+    "first": 15,
+    "best": "acknowledged",
+    "best_turn": 15,
+    "found": true
+   },
+   {
+    "id": "core-jar",
+    "tell": "Vance kept a sliver of the core in a jar in his bunk",
+    "opening": false,
+    "source": "Teddy Vance",
+    "steps": [
+     "Scorched Earth: Burn the core material, including Vance's jar"
+    ],
+    "first": 24,
+    "best": "named",
+    "best_turn": 24,
+    "found": true
+   },
+   {
+    "id": "split-core",
+    "tell": "The inclusion core, split open from inside, in the cold lab",
+    "opening": false,
+    "source": "Cold Lab",
+    "steps": [
+     "Scorched Earth: Burn the core material, including Vance's jar"
+    ],
+    "first": 24,
+    "best": "acknowledged",
+    "best_turn": 30,
+    "found": true
+   }
+  ]
+ },
+ "version": "f95991c718e6",
+ "generated": "2026-12-14T18:30:05"
 }
