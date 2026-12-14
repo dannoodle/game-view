@@ -1,7 +1,7 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 0,
+ "turn": 1,
  "time": "07:40",
  "players": [
   {
@@ -467,9 +467,30 @@
     "engel-office"
    ],
    "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[kit|Kit]] reckons the storm breaks in a bit over four hours, if [[marit-engel|Engel]]'s forecast holds, and that the Twin Otter (a twin-propeller ski plane from Sondrestrom) could land about forty minutes after that.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
- "clock": [],
+ "clock": [
+  {
+   "turn": 1,
+   "time": "07:40",
+   "elapsed": 0.0,
+   "unit": "min"
+  }
+ ],
  "transcript": [
   {
    "turn": 0,
@@ -481,11 +502,20 @@
   {
    "turn": 1,
    "moves": {
-    "kit": "# Move: Kit, Turn 001\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: Kit, Turn 001\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n\nThink: How long until the storm breaks? What is the Otter?\n\nLook: at the plate of food\n"
+   },
+   "narrations": {
+    "kit": "# Turn 001: Breakfast, Still Steaming\n\n**Think:** *Around midday, if Engel's forecast is any good. Call it a bit over four hours. The Otter's the Twin Otter, the plane out of Sondrestrom: two propellers, skis for the ice, room for all of us. Forty minutes in the air once they can fly, so it could be down here before one.*\n\n**Look:** Fried eggs, the edges gone brown and crisp, on a chipped enamel plate. They're still steaming. Holt has put a fork beside them, and he's already turned back to the stove.\n"
+   }
+  },
+  {
+   "turn": 2,
+   "moves": {
+    "kit": "# Move: roger, Turn 002\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "0c3d3a184789",
- "generated": "2026-12-14T21:51:03"
+ "version": "aebbc6da7943",
+ "generated": "2026-12-14T22:31:25"
 }
