@@ -1,8 +1,8 @@
 {
  "game": "ice_core_tom_g1",
  "title": "Ice Core: Tom, game 1",
- "turn": 43,
- "time": "12:03",
+ "turn": 44,
+ "time": "12:15",
  "players": [
   {
    "id": "kit",
@@ -285,7 +285,7 @@
    "last_seen": {
     "marit-engel": 39,
     "aki-lindqvist": 30,
-    "kit": 43,
+    "kit": 44,
     "rasmus-holt": 43,
     "teddy-vance": 40,
     "sam-okoye": 39
@@ -3408,6 +3408,81 @@
    "links": [],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 44,
+   "text": "[[kit|Kit]] told [[marit-engel|Engel]] he let [[sam-okoye|Sam]] go because he had no choice, and they will deal with him at the landing strip. Engel asked: with what? She did not get the [[crystals|crystal tin]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "sam-okoye",
+    "crystals"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 44,
+   "text": "[[kit|Kit]] fetched the T jerrycan of diesel from the [[sled|sled]] at the hatch @[[tern-one|Tern One]]. No one in sight to the south along the flags.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sled",
+    "tern-one"
+   ],
+   "at": [
+    "tern-one"
+   ],
+   "from": []
+  },
+  {
+   "turn": 44,
+   "text": "[[kit|Kit]] opened the [[hand-crank|hand-crank]] gearbox's filler plug and poured in diesel, thick and cloudy from the cold. Rocking the handle, Kit broke it a quarter turn with a gritty crack; then it locked again.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "hand-crank"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 44,
+   "text": "[[teddy-vance|Vance]] finished the third splice: the [[long-wire|aerial]] is whole and coiled, ready to string outside.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "long-wire"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 44,
+   "text": "[[rasmus-holt|Holt]] is still warming [[marit-engel|Engel]]'s hands.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3667,6 +3742,12 @@
    "turn": 43,
    "time": "12:03",
    "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 44,
+   "time": "12:15",
+   "elapsed": 12.0,
    "unit": "min"
   }
  ],
@@ -4068,11 +4149,20 @@
   {
    "turn": 44,
    "moves": {
-    "kit": "# Move: tom, Turn 044\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: tom, Turn 044\n\n\"10 minutes. I'll get the diesel now, lubricate the kit see if I can work it free. Vance carry on with the radio. Holt keep warming up Engel, you might need to give me a hand loosening the handle when I'm ready. When the radio is ready myself and Vance will go string it up.\nEngel, yes I let him go I had no choice. We'll have to deal with him at the landing strip.\"\n"
+   },
+   "narrations": {
+    "kit": "# Turn 044: Diesel in the Gearbox\n\nEngel's hand stays out a moment longer. Then it drops back into the blanket.\n\n\"At the strip,\" she says. She looks at the open hatch, at the blue. \"With what, Moran?\" She doesn't wait for an answer. Holt takes her hands again and tucks them under his arms, and she lets him.\n\nVance only grunts and bites the wire.\n\nYou go up the ladder. The light outside is enormous after the dark, and the cold comes straight through your mask. The sled sits where it was, the split batteries beside it gone grey with frost, little black pits eaten in the crust. South, the flags march away empty to the smudge of smoke. Nothing moves on the ice.\n\nThe T can is heavy and stiff-handled. You haul it down the ladder one-armed.\n\nThe gearbox has a filler plug on top, square-headed, painted over in army green. Your multitool's pliers slip twice on the paint before it cracks and turns. Under it, a dark hole that smells of old iron.\n\nThe diesel has been sitting out at thirty below. It comes out of the spout thick and cloudy, like cold honey, and you have to hold the can tilted for a long minute while it creeps in. You hear it tick and gurgle down inside the iron. Some of it runs down the outside and pools on the floor, and the room fills with the smell of the station burning.\n\nYou give it a minute. Then you set both hands on a crank handle and lean.\n\nNothing. Then you rock it: push, pull, push. On the fourth push something deep in the box goes *crack*, gritty, like a boot on gravel, and the handle moves. A quarter turn. Then it locks hard again, and won't go further.\n\n\"Done,\" Vance says behind you. He holds up the aerial, three bright splices bound in tape, and starts coiling it over his elbow. \"She's whole. Where's it going up?\"\n\nHolt looks over at the crank, then at you, his hands still full of Engel's.\n\nYour watch says 12:15.\n"
+   }
+  },
+  {
+   "turn": 45,
+   "moves": {
+    "kit": "# Move: tom, Turn 045\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "46c6ef152a2d",
- "generated": "2026-12-14T09:08:49"
+ "version": "d5bdc77ba4cf",
+ "generated": "2026-12-14T13:09:31"
 }

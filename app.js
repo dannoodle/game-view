@@ -1478,6 +1478,15 @@ function renderDebrief(force) {
   const end = D.ended
     ? `<p class="db-end">${D.ended.reason === 'cap' ? `The game stopped at the turn limit, turn ${D.ended.turn}.` : (D.ended.endings || []).length ? `The game ended at turn ${D.ended.turn}: <b>${esc(D.ended.endings.join(' and '))}</b>.` : `The game ended at turn ${D.ended.turn}, in an outcome no ending names.`}</p>`
     : '';
+  // K-54: a player who changed aim is measured against both (Project/Outcomes.md "Changing aim")
+  const aims = (D.aims || []).length ? `<p class="db-end">${D.ended && D.ended.reason !== 'cap' ? `Against the briefing's aim: <b>${D.briefing_won ? 'won' : 'lost'}</b>. ` : ''}`
+    + D.aims.map(a => `${esc(a.player)} played for their own aim from ${turnA(a.from)}: <b>${esc(a.ending)}</b>${D.ended ? (a.reached ? ', reached' : ', not reached') : ''}.`).join(' ') + '</p>' : '';
+  // K-54 step 6: how each question the story asked was answered, and when (answers read from the state each turn)
+  const qs = (D.stakes || []).length ? `<h2>How the questions were answered</h2><div class="db-stakes">${D.stakes.map(s =>
+    `<div class="db-stake"><div class="q">${esc(s.question)}</div><div class="a"><b>${esc(s.answer)}</b>${s.final ? ' <span class="muted small">for good</span>' : ''}</div>`
+    + `<div class="small muted">${s.all_game ? 'all game' : s.changes.map(c => `${esc(c.answer)} from ${turnA(c.turn)}`).join(' → ')}</div>`
+    + '</div>').join('')}</div>`
+    + ((D.curtains || []).length ? `<ul class="db-curtains small">${D.curtains.map(c => `<li>Curtain at ${turnA(c.turn)}: ${esc(c.why)}${c.soft ? ' (you chose whether to go on)' : ''}</li>`).join('')}</ul>` : '') : '';
   const preview = data.debrief.preview ? '<p class="preview">GM preview: this game hasn\'t ended, so players don\'t see this tab yet.</p>' : '';
   const icon = { met: '✓', open: '○', blocked: '✗' };
   const cards = D.endings.map((e, k) => {
@@ -1490,7 +1499,7 @@ function renderDebrief(force) {
     const list = e.steps.length ? `<details><summary>Steps and the ways to do them</summary><ul class="steps">${e.steps.map(s =>
       `<li><span class="ico">${icon[s.status]}</span> ${esc(s.name)}${s.routes.length ? `<ul>${s.routes.map(r => `<li>· ${esc(r.name)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></details>` : '';
     const text = e.text ? `<details><summary>What this ending is</summary><div class="ending-text">${md(e.text)}</div></details>` : '';
-    return `<div class="db-ending${e.reached ? ' reached' : ''}"><h3>${esc(e.name)} <span class="muted small">${esc(e.kind)}</span> ${badge}</h3>${steps}${spark}${peak}${list}${text}</div>`;
+    return `<div class="db-ending${e.reached ? ' reached' : ''}"><h3>${esc(e.name)} <span class="muted small">${e.player ? `${esc(e.player)}'s own aim` : esc(e.kind)}</span> ${badge}</h3>${steps}${spark}${peak}${list}${text}</div>`;
   }).join('');
   const truth = D.truth || D.timeline ? `<h2>What was really going on</h2><div class="db-truth">${D.truth ? md(D.truth) : ''}${D.timeline ? `<h4>Timeline</h4>${md(D.timeline)}` : ''}</div>` : '';
   const secrets = D.secrets.length ? `<h2>What they were hiding</h2><ul class="db-secrets">${D.secrets.map(x => `<li><b>${esc(x.name)}</b>: ${esc(x.secret)}${x.wants ? ` <span class="muted">Wanted: ${esc(x.wants)}</span>` : ''}</li>`).join('')}</ul>` : '';
@@ -1499,8 +1508,8 @@ function renderDebrief(force) {
     + `${c.source ? ` · from ${esc(c.source)}` : ''}${c.steps.length ? ` · points to ${esc(c.steps.join('; '))}` : ''}</div></li>`;
   const clues = D.clues.length ? `<h2>Clues</h2><div class="db-counts">${groups.map(([l, f]) => `<div class="tile"><div class="t-label">${l}</div><div class="t-value">${D.clues.filter(f).length}</div></div>`).join('')}</div>`
     + groups.map(([l, f]) => { const a = D.clues.filter(f); return a.length ? `<h3>${l}</h3><ul class="db-clues">${a.map(clueLi).join('')}</ul>` : ''; }).join('') : '';
-  debriefEl.innerHTML = `${preview}<h2>Debrief</h2>${end}<p class="muted small">Everything that was hidden. Click a turn to read it.</p>`
-    + `<h2>How close you came</h2><div class="db-endings">${cards}</div>${truth}${secrets}${clues}`;
+  debriefEl.innerHTML = `${preview}<h2>Debrief</h2>${end}${aims}<p class="muted small">Everything that was hidden. Click a turn to read it.</p>`
+    + qs + `<h2>How close you came</h2><div class="db-endings">${cards}</div>${truth}${secrets}${clues}`;
 }
 debriefEl.addEventListener('click', e => {
   const t = e.target.closest('[data-turn]');

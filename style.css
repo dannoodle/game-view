@@ -221,6 +221,11 @@ svg.stat-chart .tlbl { fill:var(--ink-soft); font-size:10.5px; }
 #debrief h2 { margin:30px 0 8px; }
 #debrief .db-end { font-size:20px; margin:4px 0 2px; }
 #debrief .preview { border:1px dashed var(--gm); color:var(--gm); border-radius:6px; padding:6px 10px; font-size:13px; }
+.db-stakes { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
+.db-stake { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; }
+.db-stake .q { color:var(--muted); }
+.db-stake .a { font-size:16px; margin:2px 0; }
+.db-curtains { margin:8px 0 0; padding-left:18px; color:var(--muted); }
 .db-endings { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
 .db-ending { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; }
 .db-ending.reached { border-color:var(--s3); box-shadow:0 0 0 1px var(--s3) inset; }
