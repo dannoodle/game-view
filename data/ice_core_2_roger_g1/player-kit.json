@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 4,
- "time": "07:57",
+ "turn": 5,
+ "time": "08:02",
  "players": [
   {
    "id": "kit",
@@ -320,7 +320,7 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 4,
+    "marit-engel": 5,
     "aki-lindqvist": 0,
     "kit": 4,
     "rasmus-holt": 4,
@@ -739,6 +739,51 @@
     "cold-lab"
    ],
    "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[marit-engel|Engel]] admitted she had the key at seven but only knocked. She meant to come to @[[cold-lab|the cold lab]] alone at 08:30, to see that the core was safe before anyone else handled it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "There is a faint wet, slightly sweet smell in the [[cold-lab|cold lab]], like a thawed freezer. It's at the hollow in the core, and also somewhere toward the dark racks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[marit-engel|Engel]] carried a work lamp as far as its cable reaches in @[[cold-lab|the cold lab]]. It lights the first three rows of racks; the rows beyond are still dark and unsearched. She called Aki's name and nothing answered.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -764,6 +809,12 @@
    "turn": 4,
    "time": "07:57",
    "elapsed": 12.0,
+   "unit": "min"
+  },
+  {
+   "turn": 5,
+   "time": "08:02",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -814,11 +865,20 @@
   {
    "turn": 5,
    "moves": {
-    "kit": "# Move: roger, Turn 005\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 005\n\nI look at Engel and decide to ask her outright - \"Why didnt you order a search 1st thing\" ?  and what is rthat smell? Just then the note of the generator drops noticeably and the lights dim to about half brightness a reddish glow is filtering in to the lab. then the emergency ligts flash 3 times\n"
+   },
+   "narrations": {
+    "kit": "# Turn 005: Something Thawed\n\n*(A note from the narrator: you choose what Kit says, does and tries, and the story decides what happens around Kit. So the lights are holding steady for now, there's no red glow, and nobody has flashed the signal.)*\n\n---\n\nEngel doesn't straighten up. For a moment it seems she'll pretend she didn't hear.\n\n\"Because I wanted to look in here first,\" she says. \"By myself, at half past eight, when you were all at work. If I order a search, five people come tramping through and put their hands on it.\" She takes her glasses off, finds frost on them, and puts them back on as they are. \"At seven I thought Aki had fallen asleep over the bench. It has happened before. I had the key in my hand, and I knocked, and I went back to my office.\"\n\nShe looks at the two halves in the cradle.\n\n\"That was a mistake. You may say so, if you like.\"\n\nThe smell is faint. Not much smells of anything at thirty below, which is why you noticed it. There's hot dust, from the lamps, and that's ordinary. Under it is something wet and a little sweet, like a chest freezer after the power's been off.\n\nEngel bends to the hollow in the core and breathes in through her nose. She frowns, and does it again.\n\n\"Here, yes. A little.\" She turns her head, slowly, away from the cradle. \"But it isn't only here.\"\n\nShe's facing the racks.\n\nShe lifts the nearest work lamp off its stand and walks it toward them until the cable pulls tight behind her. The light gets as far as the third row. Silver tubes, labels in Aki's small neat pencil, frost on everything. After that it's just the ends of the shelves, and then not even those.\n\n\"Aki?\" she says. It isn't loud, and nothing answers.\n\nShe stands there with the lamp held out in front of her, at the end of its cable. Then she looks round, at the headlamp on your forehead.\n"
+   }
+  },
+  {
+   "turn": 6,
+   "moves": {
+    "kit": "# Move: roger, Turn 006\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "547c7c28a226",
- "generated": "2026-12-19T10:46:44"
+ "version": "a7d19a5faf68",
+ "generated": "2026-12-19T14:24:46"
 }
