@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 5,
- "time": "08:02",
+ "turn": 6,
+ "time": "08:05",
  "players": [
   {
    "id": "kit",
@@ -320,9 +320,9 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 5,
+    "marit-engel": 6,
     "aki-lindqvist": 0,
-    "kit": 4,
+    "kit": 6,
     "rasmus-holt": 4,
     "teddy-vance": 4,
     "sam-okoye": 4
@@ -784,6 +784,49 @@
     "cold-lab"
    ],
    "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[lab-notebook|Aki's notebook]], last entry: \"13 Feb, 21:40. Warm to the touch at −20. Not the probe. I'm calling Sondrestrom tonight whatever M. says. Sam's on the late sked, he can\". It stops there, mid-sentence. The pencil lay beside it. Earlier entries go back to 8 Feb; Kit hasn't read them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "lab-notebook"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[marit-engel|Engel]] says she refused Aki a call to Sondrestrom on Saturday and again yesterday, and that nobody told her Aki meant to call anyway.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[marit-engel|Engel]] is with [[kit|Kit]] at the bench in @[[cold-lab|the cold lab]]. A work lamp hangs at the racks. She left her own headlamp in her office, and wants to search the back rows with Kit's.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "kit",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -815,6 +858,12 @@
    "turn": 5,
    "time": "08:02",
    "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 6,
+   "time": "08:05",
+   "elapsed": 3.0,
    "unit": "min"
   }
  ],
@@ -874,11 +923,20 @@
   {
    "turn": 6,
    "moves": {
-    "kit": "# Move: roger, Turn 006\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 006\n\nHe's not here is he! What was the last thing he wrote in that notebook ?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 006: Twenty to Ten\n\n\"We have looked at three rows,\" Engel says. \"I don't know who is here and who isn't. Nor do you.\"\n\nBut she hangs the lamp on the end of a shelf, still pointing into the dark, and comes back to the bench.\n\nThe notebook is the small surveyor's kind, with a waterproof cover. Aki writes in pencil because ink freezes. Engel turns it to the light with one gloved finger and finds the last page with writing on it.\n\n\"Last night. Twenty to ten.\" She reads the way she'd read a column of figures. \"'Warm to the touch at minus twenty. Not the probe. I'm calling Sondrestrom tonight, whatever...'\"\n\nShe stops.\n\nThen she lays the book flat on the bench and turns it round, so that you can read it for yourself.\n\n> *13 Feb, 21:40. Warm to the touch at −20. Not the probe. I'm calling Sondrestrom tonight whatever M. says. Sam's on the late sked, he can*\n\nThat's all. There's no full stop, and the rest of the page is blank. The pencil is lying on the bench beside it.\n\n\"'Whatever M. says,'\" says Engel. \"Yes. Well. I said no. On Saturday, and again yesterday.\" She straightens the pencil against the edge of the notebook. \"Nobody told me there was going to be a call.\"\n\nThere are more entries above that one, a few lines for each date, going back to the eighth.\n\nEngel doesn't turn the page. She has gone back to watching the racks. The lamp is swinging a little on its shelf, and the shadows of the tubes slide up the far wall and down again.\n\n\"Your headlamp, Moran,\" she says. \"Mine is on my desk. Either you come with me to the back, or you lend it to me. But I'm not going to stand here and read.\"\n"
+   }
+  },
+  {
+   "turn": 7,
+   "moves": {
+    "kit": "# Move: roger, Turn 007\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "a7d19a5faf68",
- "generated": "2026-12-19T14:24:46"
+ "version": "eb56350d7817",
+ "generated": "2026-12-19T14:34:19"
 }
