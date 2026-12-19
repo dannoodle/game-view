@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 3,
- "time": "07:45",
+ "turn": 4,
+ "time": "07:57",
  "players": [
   {
    "id": "kit",
@@ -169,6 +169,11 @@
    "name": "Main HF set"
   },
   {
+   "id": "lab-notebook",
+   "type": "item",
+   "name": "Aki's lab notebook"
+  },
+  {
    "id": "snowcat",
    "type": "item",
    "name": "Snowcat"
@@ -251,7 +256,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut",
+   "location": "cold-lab",
    "inventory": [
     "Parka",
     "Gloves",
@@ -273,6 +278,7 @@
     "fuel-store",
     "generator-shed",
     "kit",
+    "lab-notebook",
     "main-hut",
     "main-set",
     "marit-engel",
@@ -288,14 +294,15 @@
     "toilet"
    ],
    "last_at": {
-    "marit-engel": "main-hut",
+    "marit-engel": "cold-lab",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
-    "rasmus-holt": "main-hut",
+    "kit": "cold-lab",
+    "rasmus-holt": "crew-quarters",
     "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut",
+    "sam-okoye": "crew-quarters",
     "fuel-store": "main-hut",
-    "drill-site": "main-hut"
+    "drill-site": "main-hut",
+    "lab-notebook": "cold-lab"
    },
    "visited": [
     "boot-room",
@@ -313,18 +320,16 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 3,
+    "marit-engel": 4,
     "aki-lindqvist": 0,
-    "kit": 3,
-    "rasmus-holt": 0,
-    "teddy-vance": 0,
-    "sam-okoye": 0
+    "kit": 4,
+    "rasmus-holt": 4,
+    "teddy-vance": 4,
+    "sam-okoye": 4
    },
    "present": [
-    "marit-engel",
-    "rasmus-holt",
-    "sam-okoye",
-    "teddy-vance"
+    "aki-lindqvist",
+    "marit-engel"
    ]
   }
  },
@@ -604,6 +609,136 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[teddy-vance|Vance]] stays in @[[main-hut|the main hut]] as coordinator. He keeps a list of the rooms, and ticks one off only when two people say they've looked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "Signal to return: three flashes of the emergency lamps, which run down every trench. The switch is by the galley. All watches are set to Kit's; everyone is due back at 08:45.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[rasmus-holt|Holt]] and [[sam-okoye|Okoye]] went to search @[[crew-quarters|the crew quarters]] first, then the other rooms, with the generator shed last.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "sam-okoye",
+    "crew-quarters"
+   ],
+   "at": [
+    "crew-quarters"
+   ],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[sam-okoye|Okoye]] suggested that he take the cold lab with Engel and Kit take the shed. Engel turned him down.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "One lamp is smashed halfway along the trench to the [[cold-lab|cold lab]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "The [[cold-lab|cold lab]] door locks itself when it's pulled shut, and opens from inside without a key. [[marit-engel|Engel]] says it was shut at seven this morning, and that she knocked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[kit|Kit]] and [[marit-engel|Engel]] are in @[[cold-lab|the cold lab]]. The work lamps were on, all aimed at the cradle. The far racks are in the dark and haven't been searched.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "The inclusion core lies in two halves in its cradle in the [[cold-lab|cold lab]]. There are no saw marks, the broken edges lean outward, and the hollow in the middle is empty.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[lab-notebook|Aki's notebook]] is on the bench in @[[cold-lab|the cold lab]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "lab-notebook",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -623,6 +758,12 @@
    "turn": 3,
    "time": "07:45",
    "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 4,
+   "time": "07:57",
+   "elapsed": 12.0,
    "unit": "min"
   }
  ],
@@ -664,11 +805,20 @@
   {
    "turn": 4,
    "moves": {
-    "kit": "# Move: roger, Turn 004\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 004\n\nOkay so Teddy stays put as the coordinator,  let's get this done then we concentrate on the outside once it gets light. Let's be clear and check the rooms off on a list so we know for sure we haven't missed anything. If we find him report back to Teddy and we will flash the emergency lighting to signal everyone to return. Check your watches and keep an eye on the time. I'm going with Engel.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 004: The List\n\n\"So I'm the switchboard,\" Vance says. But he takes the card-score pad off the shelf, pins it flat with a mittened left hand and starts writing. CREW QTRS. PANTRY. TOILET. RADIO. OFFICE. BOOT RM. SHED. LAB. He rules a box beside each. \"Nobody gets a tick unless two people tell me they looked.\"\n\nYou show him the switch by the galley for the emergency lamps, the caged bulbs that run down every trench. Three flashes means come back. He tries it, and the trench mouths blink red.\n\n\"Not by that thing,\" Holt says, when Okoye looks up at the wall clock. Everyone sets their watch to yours instead. 07:51.\n\n\"You sure about the lab, Kit?\" Okoye asks. \"That generator's been sounding off all morning. Shed's your baby. I could take the Doc, and you and Holt go listen to it.\"\n\n\"Moran is coming with me,\" Engel says. \"It's decided.\"\n\n\"Yes, ma'am.\" He grins, holds the curtain to the crew quarters open for Holt, and follows him through. \"Bunks first, old man. Then the rest, and the shed last.\"\n\nThe trench to the cold lab is seventy metres of blue-white wall, and the cold comes up through your soles. Engel walks ahead, her breath streaming back over her shoulder. Halfway along, one of the lamps is smashed. Glass squeaks under your boots.\n\nThe lab door has a spring lock. It shuts behind you and needs no key from the inside.\n\n\"I open it in the mornings, and Aki pulls it shut at night,\" Engel says. She has the key out, but she hasn't used it yet. \"It was shut at seven. I knocked.\"\n\nShe turns the key.\n\nThe work lamps are on. All of them, crowded round the cradle in the middle of the floor and tipped down at it, so that the rest of the room is black. Aki's notebook lies on the bench with a pencil beside it.\n\nThe core is in the cradle, in two halves. You look for saw marks, because that's how a core gets opened, and there aren't any. The broken edges lean outward. Down the middle runs a smooth hollow about the length of your hand, and there's nothing in it.\n\n\"Don't touch that,\" Engel says. She's already bending over it.\n\nBehind her the racks of silver tubes go back, row after row, to where the light gives out. The fans tick over. Nothing else in the room makes a sound.\n"
+   }
+  },
+  {
+   "turn": 5,
+   "moves": {
+    "kit": "# Move: roger, Turn 005\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "9e76598ce51b",
- "generated": "2026-12-19T10:28:01"
+ "version": "547c7c28a226",
+ "generated": "2026-12-19T10:46:44"
 }
