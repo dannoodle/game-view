@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 8,
- "time": "08:23",
+ "turn": 9,
+ "time": "08:33",
  "players": [
   {
    "id": "kit",
@@ -321,12 +321,12 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 8,
+    "marit-engel": 9,
     "aki-lindqvist": 7,
     "kit": 8,
-    "rasmus-holt": 8,
-    "teddy-vance": 8,
-    "sam-okoye": 8
+    "rasmus-holt": 9,
+    "teddy-vance": 9,
+    "sam-okoye": 9
    },
    "present": [
     "marit-engel",
@@ -999,6 +999,91 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[lab-notebook|Aki's notebook]], earlier entries, now all read by [[kit|Kit]]: 8 Feb, inclusion logged at 2,040 m, dark, fibrous, about 4 cm, not mineral. 9 Feb, photographed; sections taken from the clean ice only. 10 Feb, surface −11 °C in a −20 room, same with a second probe. 11 Feb, −8, with the lamps off all night. 12 Feb, −6; \"M.E. says nothing on the radio. I don't like it. Filmed it.\"",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "lab-notebook",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[marit-engel|Engel]] told [[sam-okoye|Okoye]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]] in @[[main-hut|the main hut]] that Aki is dead, that it wasn't the cold, and that nobody is to go in.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "Engel hasn't said what state the body is in, or that the core is split and empty.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[teddy-vance|Vance]] says Aki told him at dinner last night of going back to the lab to get the core called in. He blames [[marit-engel|Engel]] for refusing.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[sam-okoye|Okoye]] wants the lab kept locked and Aki left alone until the plane comes. [[rasmus-holt|Holt]], as the medic, wants to see the body.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "Okoye has seen that [[kit|Kit]] has Aki's notebook. The generator shed is still unsearched.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1048,6 +1133,12 @@
    "turn": 8,
    "time": "08:23",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 9,
+   "time": "08:33",
+   "elapsed": 10.0,
    "unit": "min"
   }
  ],
@@ -1134,11 +1225,20 @@
   {
    "turn": 9,
    "moves": {
-    "kit": "# Move: roger, Turn 009\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 009\n\nLook at the notebook for any hints of what Aki discovered or was looking for\nI think everyone should get a coffee and a seat because Engel has something to say\n"
+   },
+   "narrations": {
+    "kit": "# Turn 009: Five Mugs\n\n\"Coffee first,\" you say. \"Everybody. And sit down, because Engel's got something to say.\"\n\nIt isn't a yes or a no, and Vance knows it. He looks at you a moment longer. Then he lays the pencil across the pad and drags his chair up to the table.\n\nEngel's eyes go to your watch. It isn't half past eight yet. She doesn't argue.\n\n\"The shed can wait,\" Holt tells Okoye, and starts lining up mugs.\n\nIt takes him a few minutes to make a fresh pot. You spend them at the end of the table with Aki's notebook, turning back from the last page.\n\n> *8 Feb. Inclusion logged at 2,040 m. Dark, fibrous, roughly 4 cm. Not mineral.*\n>\n> *9 Feb. Photographed. Took sections from the clean ice either side. Left the dark part alone.*\n>\n> *10 Feb. Surface −11 °C, ambient −20. Probe fault? Swapped probe. Same reading.*\n>\n> *11 Feb. −8. Lamps off all night to be sure it isn't them. It isn't.*\n>\n> *12 Feb. −6. M.E. says nothing on the radio. I don't like it. Filmed it.*\n\nAfter that there's only last night's.\n\n\"That Aki's?\" Okoye asks. He has unzipped his parka and taken the chair at the trench end. Holt puts a mug in front of him, and he nods his thanks.\n\nThen everyone has one, and nobody is talking. Engel stands up to do it.\n\n\"Aki is dead,\" she says. \"Moran and I found the body in the cold lab, behind the last rack. I have locked the door, and nobody is to go in.\"\n\nHolt sits down slowly. Vance doesn't move at all.\n\n\"Aw, no,\" Okoye says. He puts a hand over his eyes and keeps it there. \"Not Aki. Was it the cold?\"\n\n\"No.\"\n\n\"Then what?\" says Vance. \"Aki went back down there last night to get that core called in. Told me so, right at this table. And you'd said no.\" He's on his feet, and his chair has gone over. \"So what happened, Doc?\"\n\n\"I don't know what happened.\"\n\n\"Teddy,\" says Okoye quietly. \"Come on, man. Look at her.\" He wipes his face. \"We keep it locked and we leave Aki be. The plane's coming. Let them send somebody who knows how to do this.\"\n\n\"I know how to do this,\" Holt says. \"I'm the medic. I should see the body.\" He hasn't taken his eyes off Engel. \"If it wasn't the cold, what was it? What did you see?\"\n\nEngel opens her mouth, and nothing comes. She sits down again and turns to you.\n\nSo do the other three.\n"
+   }
+  },
+  {
+   "turn": 10,
+   "moves": {
+    "kit": "# Move: roger, Turn 010\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "85ad856165d4",
- "generated": "2026-12-19T17:45:13"
+ "version": "6c0d3f003192",
+ "generated": "2026-12-19T18:38:11"
 }
