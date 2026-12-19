@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 7,
- "time": "08:17",
+ "turn": 8,
+ "time": "08:23",
  "players": [
   {
    "id": "kit",
@@ -256,7 +256,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "cold-lab",
+   "location": "main-hut",
    "inventory": [
     "Parka",
     "Gloves",
@@ -295,12 +295,12 @@
     "toilet"
    ],
    "last_at": {
-    "marit-engel": "cold-lab",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
-    "kit": "cold-lab",
-    "rasmus-holt": "crew-quarters",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "crew-quarters",
+    "sam-okoye": "main-hut",
     "fuel-store": "main-hut",
     "drill-site": "main-hut",
     "lab-notebook": "cold-lab"
@@ -321,16 +321,18 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 7,
+    "marit-engel": 8,
     "aki-lindqvist": 7,
-    "kit": 7,
-    "rasmus-holt": 4,
-    "teddy-vance": 4,
-    "sam-okoye": 4
+    "kit": 8,
+    "rasmus-holt": 8,
+    "teddy-vance": 8,
+    "sam-okoye": 8
    },
    "present": [
-    "aki-lindqvist",
-    "marit-engel"
+    "marit-engel",
+    "rasmus-holt",
+    "sam-okoye",
+    "teddy-vance"
    ]
   }
  },
@@ -904,6 +906,99 @@
     "cold-lab"
    ],
    "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[kit|Kit]] knows of nothing in camp that could scan a whole body's temperature. Aki's core probe reads one spot at a time, and [[rasmus-holt|Holt]] will have a clinical thermometer in the medical box.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[kit|Kit]] and [[marit-engel|Engel]] agreed to keep everyone out of the [[cold-lab|cold lab]] and to say only that they've checked it. Engel will keep [[aki-lindqvist|Aki]]'s death back until 08:45 and no longer, and won't say they found nothing.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "cold-lab",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[marit-engel|Engel]] pulled the [[cold-lab|cold lab]] door shut and it's locked; she has the key. It's only a spring latch: a pry bar would open it in about five minutes, loudly.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "08:23: [[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]] and [[sam-okoye|Okoye]] are in @[[main-hut|the main hut]]. Six rooms are ticked off; the shed and the lab aren't. Okoye is ready to go to the shed with Holt.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "sam-okoye",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[rasmus-holt|Holt]] says Aki's brass tag is still hanging on LAB on the board in the [[boot-room|boot room]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "boot-room"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[kit|Kit]] told the others that the lab has been checked, and [[marit-engel|Engel]] said they looked at all of it. [[teddy-vance|Vance]] hasn't ticked the box, and asks Kit outright whether Aki is in there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -947,6 +1042,12 @@
    "turn": 7,
    "time": "08:17",
    "elapsed": 12.0,
+   "unit": "min"
+  },
+  {
+   "turn": 8,
+   "time": "08:23",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -1024,11 +1125,20 @@
   {
    "turn": 8,
    "moves": {
-    "kit": "# Move: roger, Turn 008\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 008\n\nThink  Can we get an all over body temperature scan on Aki .... I think we need to keep everyone out of here until we know whats going on, so lets not tell them yet, lets just say that  weve checked the lab ...  Lets get back to the others now\n"
+   },
+   "narrations": {
+    "kit": "# Turn 008: The Box Beside LAB\n\n**Think:** *Not all over, no. Nothing in camp can do a whole body at once. There's the probe Aki used on the cores, which reads one spot at a time, and Holt will have a thermometer in the medical box, but that's made for living people. I could go over Aki bit by bit with the probe. It'd take a few minutes, and I'd have to get right in close.*\n\n---\n\n\"We say we have checked the lab,\" Engel repeats. She tries it over again under her breath, as if it were a phrase in another language. \"Yes. All right. Nobody comes in here, I agree with that. But only until a quarter to nine, when everyone is sitting down. I won't keep it from them longer than that.\"\n\nShe walks back up the rows ahead of you and doesn't look round. At the bench she stops to put her glasses on, and it takes her two tries.\n\n\"If they ask, I'll say that we looked,\" she says. \"I won't say that we found nothing.\"\n\nShe pulls the door shut behind you both, and the lock snaps. She tries the handle, then tries it again. You know that lock. It's only a spring latch, and anyone with a pry bar could be through it in five minutes, though the whole camp would hear.\n\nNeither of you talks in the trench.\n\nAfter the lab, the main hut is so warm it hurts your face. Vance has the pad on his knee. Six of the boxes have ticks in them. Holt and Okoye have just come out of the boot room, and Okoye is already over by the mouth of the shed trench, doing up his parka.\n\n\"That's us down to the shed,\" he says. \"Ten minutes, old man, and then you can get back to your pans.\" Then he sees Engel. \"You okay, Doc? You look frozen.\"\n\n\"It's cold in there,\" Engel says.\n\nHolt doesn't go to join him. He pulls out a chair, looks at Engel until she sits in it, and goes to pour her a coffee.\n\n\"We've checked the lab,\" you tell Vance.\n\n\"Both of you? All of it?\"\n\n\"We looked,\" says Engel. \"All of it.\"\n\nVance puts his pencil to the box beside LAB, and Holt speaks from the stove with his back to the room.\n\n\"Aki's tag is on the board,\" he says. \"I saw it just now, in the boot room. It's still hanging on LAB.\"\n\nThe pencil stops. Vance looks at Engel, who is looking at the table. Then he looks at you.\n\n\"So the tag says Aki's in there,\" he says. \"And you two say you looked. Which is it, Kit? Is Aki in there or not?\"\n"
+   }
+  },
+  {
+   "turn": 9,
+   "moves": {
+    "kit": "# Move: roger, Turn 009\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "a378b923641b",
- "generated": "2026-12-19T14:44:37"
+ "version": "85ad856165d4",
+ "generated": "2026-12-19T17:45:13"
 }
