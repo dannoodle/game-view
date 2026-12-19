@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 6,
- "time": "08:05",
+ "turn": 7,
+ "time": "08:17",
  "players": [
   {
    "id": "kit",
@@ -182,7 +182,7 @@
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
-   "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+   "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Aki's lab notebook\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   }
  ],
  "edges": [
@@ -262,7 +262,8 @@
     "Gloves",
     "Headlamp",
     "Multitool",
-    "Wristwatch"
+    "Wristwatch",
+    "[[lab-notebook|Aki's lab notebook]]"
    ]
   }
  },
@@ -320,9 +321,9 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 6,
-    "aki-lindqvist": 0,
-    "kit": 6,
+    "marit-engel": 7,
+    "aki-lindqvist": 7,
+    "kit": 7,
     "rasmus-holt": 4,
     "teddy-vance": 4,
     "sam-okoye": 4
@@ -827,6 +828,82 @@
     "cold-lab"
    ],
    "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[kit|Kit]] took [[lab-notebook|Aki's notebook]] and is carrying it inside the parka. The entries before the last one are still unread.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "lab-notebook"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[marit-engel|Engel]] says the inclusion was dark and fibrous, like a root, four centimetres long, and still in the core yesterday afternoon. The hollow left in the core is about as long as a hand. No trace of the inclusion turned up in the search.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[kit|Kit]] and [[marit-engel|Engel]] searched all of @[[cold-lab|the cold lab]]. The core hatch in the roof at the far end is barred from the inside under old frost; nobody has used it in weeks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[aki-lindqvist|Aki]] is dead, wedged upright in the gap behind the last rack, row eleven, in @[[cold-lab|the cold lab]]. There is no blood. The parka hangs too flat; half the face is Aki's and the other half is smooth like melted wax, and one hand has no separate fingers.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "aki-lindqvist",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[marit-engel|Engel]] says cold didn't do that to Aki. She is badly shaken, and asks Kit what to tell the others. Nobody outside @[[cold-lab|the cold lab]] knows yet.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -864,6 +941,12 @@
    "turn": 6,
    "time": "08:05",
    "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 7,
+   "time": "08:17",
+   "elapsed": 12.0,
    "unit": "min"
   }
  ],
@@ -932,11 +1015,20 @@
   {
    "turn": 7,
    "moves": {
-    "kit": "# Move: roger, Turn 007\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 007\n\nOkay Im coming too we need to check this area fully and report back. Im going to keep the notebook with me I feel its important. Where is the rest of the content of that core, the bit that he was checking the temperature of?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 007: Row Eleven\n\nThe notebook goes inside your parka. Engel watches it go, opens her mouth, and lets it pass.\n\n\"There is no rest,\" she says, when you ask about the core. \"You've seen where it was. It was dark, it had fibres in it like a root, and it was four centimetres long. I measured it. It was there yesterday afternoon.\" She looks back at the cradle, and at the hollow as long as your hand. She holds her finger and thumb a little way apart, and looks at that too. Then she puts the hand in her pocket.\n\nYou do it properly, with your headlamp leading. Down one side of each row, back up the other, and underneath. Engel reads out the row numbers. Four. Five. Tubes, trays, a broom, a crate of empty sleeves. There's nothing on the floor that could have rolled out of a core.\n\nBy row eight the smell is plain, and she has stopped reading the numbers.\n\nAt the far end is the core hatch, a plywood lid up in the roof. The bar is across it on this side, furred with old frost. Nobody has been through there in weeks.\n\nRow eleven is the last. Behind it there's a gap before the ice wall, about as wide as a person turned sideways. Your light finds a boot, and then the other one.\n\nAki is wedged in there, standing, or held up. The parka has LINDQVIST on the tape. It hangs too flat. There's no blood at all. One side of the face is Aki's, with frost on the lashes. The other side is smooth, like a candle that's run and set again, and the hand below it has no separate fingers.\n\nEngel makes a small sound. She catches hold of the rack, and the tubes chatter in their trays from one end to the other.\n\n\"That isn't the cold,\" she says, when she can. \"I have seen what the cold does.\"\n\nShe doesn't go any closer. Her face has no colour in it. She takes off her glasses and this time she doesn't put them back on.\n\nYour watch says 08:17. Seventy metres up the trench, there's a list with an empty box beside LAB. Everyone is due back at a quarter to nine, unless the lamps call them sooner.\n\n\"They'll have to be told,\" Engel says. \"Vance. Holt. Sam.\" She's still looking into the gap. \"And what exactly do we tell them, Moran?\"\n"
+   }
+  },
+  {
+   "turn": 8,
+   "moves": {
+    "kit": "# Move: roger, Turn 008\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "eb56350d7817",
- "generated": "2026-12-19T14:34:19"
+ "version": "a378b923641b",
+ "generated": "2026-12-19T14:44:37"
 }
