@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 2,
- "time": "07:40",
+ "turn": 3,
+ "time": "07:45",
  "players": [
   {
    "id": "kit",
@@ -121,6 +121,15 @@
    }
   },
   {
+   "id": "tern-one",
+   "type": "location",
+   "name": "Tern One",
+   "pos": {
+    "x": 60.0,
+    "y": -510.0
+   }
+  },
+  {
    "id": "toilet",
    "type": "location",
    "name": "Toilet",
@@ -181,6 +190,11 @@
    "source": "boot-room",
    "target": "skiway",
    "label": "flagged track, 600 m"
+  },
+  {
+   "source": "boot-room",
+   "target": "tern-one",
+   "label": "guide rope, 400 m (an old ruin)"
   },
   {
    "source": "generator-shed",
@@ -270,15 +284,18 @@
     "skiway",
     "snowcat",
     "teddy-vance",
+    "tern-one",
     "toilet"
    ],
    "last_at": {
-    "marit-engel": "engel-office",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut"
+    "sam-okoye": "main-hut",
+    "fuel-store": "main-hut",
+    "drill-site": "main-hut"
    },
    "visited": [
     "boot-room",
@@ -296,14 +313,15 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 0,
+    "marit-engel": 3,
     "aki-lindqvist": 0,
-    "kit": 0,
+    "kit": 3,
     "rasmus-holt": 0,
     "teddy-vance": 0,
     "sam-okoye": 0
    },
    "present": [
+    "marit-engel",
     "rasmus-holt",
     "sam-okoye",
     "teddy-vance"
@@ -495,6 +513,97 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[kit|Kit]] called a full search of the buildings in teams of two. The crew agreed, with everyone to report back in @[[main-hut|the main hut]] at 08:45.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[marit-engel|Engel]] came out of her office into @[[main-hut|the main hut]]. She allows a search of the huts and trenches, but nobody is to go to the [[fuel-store|fuel store]], the [[drill-site|drill site]] or up the north rope before there's light, about 10:00.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut",
+    "fuel-store",
+    "drill-site"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "The [[cold-lab|cold lab]] is locked and [[marit-engel|Engel]] has the only key. She means to search it, and [[sam-okoye|Okoye]] offered to go with her.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab",
+    "marit-engel",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[rasmus-holt|Holt]] counted the old hut up the north rope, [[tern-one|Tern One]], among the places to search, and said there's shelter there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[kit|Kit]] was told in the first week that the roof was gone on [[tern-one|the hut up the north rope]], and to stay out.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[teddy-vance|Vance]] refuses to pair with [[marit-engel|Engel]]. They are five, so one team has to be three or one person stays behind. The teams aren't settled.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -508,6 +617,12 @@
    "turn": 2,
    "time": "07:40",
    "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 3,
+   "time": "07:45",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -540,11 +655,20 @@
   {
    "turn": 3,
    "moves": {
-    "kit": "# Move: roger, Turn 003\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 003\n\nLet's organise a full search of ALL of buildings  in teams of two people and report back to the dining room in 1 hour\n"
+   },
+   "narrations": {
+    "kit": "# Turn 003: Five Into Two\n\n\"About time somebody said it.\" Vance is up before you've finished. He crosses to the stove and stands against the rail with his parka zipped to the chin, holding one hand over the hotplate. \"Every room. Every locker. I'll turn over the bunks myself.\"\n\nHolt slides the pan off the heat. \"Back here at a quarter to nine, then. Everybody, found or not found.\" He counts on his fingers, the way he counts plates. \"Crew quarters, pantry, toilet, radio room, office, boot room. The shed. The cold lab. Outside, the fuel store and the drill site. And Tern One, up the north rope. There's shelter there, if Aki got that far.\"\n\nIn your first week they told you about the hut up the north rope. Roof's gone, stay out.\n\n\"Nobody is going up the north rope,\" Engel says. It comes quickly. She has stepped out of her doorway. \"Nor to the drill site, nor the fuel store. Not before ten, when there's light. The huts and the trenches, yes. I should have ordered it myself.\" She takes a key from her cardigan pocket. \"The cold lab is locked, and this is the only key. I'll look there.\"\n\n\"By yourself?\" Vance says. \"Like hell. Twos, Kit said.\"\n\n\"Then I'll go with the Doc,\" says Okoye from the door. He tucks the rag into his back pocket. \"It's a long cold trench, and I've got my boots on already.\" He tips his head at you. \"And when we find Aki asleep in a cupboard someplace, Kit, you and me are going to talk about my eleven dollars.\"\n\nIt gets half a laugh out of Holt. Vance doesn't join in.\n\n\"Fine by me,\" he says. \"I'm not walking anywhere with her.\"\n\nHolt is still looking at his hand. He has folded down two fingers, then two more, and the thumb is left standing. \"We are five,\" he says. \"So one team is three, or somebody sits here alone and keeps the stove.\"\n\nNobody offers. The wind gets under the eaves and the stovepipe ticks in its collar.\n\nEngel turns the key over in her palm. \"It's your search, Moran. Who goes where?\"\n"
+   }
+  },
+  {
+   "turn": 4,
+   "moves": {
+    "kit": "# Move: roger, Turn 004\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "336443cda37f",
- "generated": "2026-12-19T10:21:11"
+ "version": "9e76598ce51b",
+ "generated": "2026-12-19T10:28:01"
 }
