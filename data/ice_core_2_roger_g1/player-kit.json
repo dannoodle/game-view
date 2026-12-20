@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 10,
- "time": "08:40",
+ "turn": 11,
+ "time": "08:47",
  "players": [
   {
    "id": "kit",
@@ -179,6 +179,11 @@
    "name": "Snowcat"
   },
   {
+   "id": "backup-set",
+   "type": "item",
+   "name": "Backup HF set"
+  },
+  {
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
@@ -271,6 +276,7 @@
   "kit": {
    "known": [
     "aki-lindqvist",
+    "backup-set",
     "boot-room",
     "cold-lab",
     "crew-quarters",
@@ -300,10 +306,12 @@
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "main-hut",
+    "sam-okoye": "radio-room",
     "fuel-store": "main-hut",
     "drill-site": "main-hut",
-    "lab-notebook": "cold-lab"
+    "lab-notebook": "cold-lab",
+    "main-set": "radio-room",
+    "backup-set": "tern-one"
    },
    "visited": [
     "boot-room",
@@ -321,17 +329,16 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 10,
+    "marit-engel": 11,
     "aki-lindqvist": 7,
-    "kit": 10,
-    "rasmus-holt": 10,
-    "teddy-vance": 10,
-    "sam-okoye": 10
+    "kit": 11,
+    "rasmus-holt": 11,
+    "teddy-vance": 11,
+    "sam-okoye": 11
    },
    "present": [
     "marit-engel",
     "rasmus-holt",
-    "sam-okoye",
     "teddy-vance"
    ]
   }
@@ -1173,6 +1180,122 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[kit|Kit]] told the table that Aki was neither crushed nor frozen, and that nobody should go back in the [[cold-lab|cold lab]] without protective kit. Kit wants a message sent asking for a team with hazchem suits to isolate it. What the body looks like still hasn't been said.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[rasmus-holt|Holt]] takes it that Kit thinks it's something a person can catch. He has dropped his demand for the lab key for now, and wants Kit and Engel to wash with hot water and soap.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[marit-engel|Engel]] says she can't say the inclusion is in the lab, only that they didn't find it. She says a call for suits would mean quarantine, with nobody sent until somebody decides what the camp is, and the fuel lasts into March. [[teddy-vance|Vance]] won't have it: he means to be on the plane.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "Nobody at the table owned up to a satellite phone. Okoye has only seen one bolted to a ship.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[rasmus-holt|Holt]] says there's another radio in [[tern-one|Tern One]], 400 metres up the north rope: an old army set, the [[backup-set|backup set]], on its bench. He lived there. The roof is sound, and there are bunks and a heater. He says Okoye looks in on it every month.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "tern-one",
+    "backup-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[sam-okoye|Okoye]] agreed the set is there, but says its batteries are flat and that he wouldn't send anyone up the rope in this weather.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[sam-okoye|Okoye]] left the table for @[[radio-room|the radio room]], to see if anything in the [[main-set|main set]] is worth saving. He's in there alone with the door closed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "radio-room",
+    "main-set"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[kit|Kit]], [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] are at the table in @[[main-hut|the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -1233,6 +1356,12 @@
   {
    "turn": 10,
    "time": "08:40",
+   "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 11,
+   "time": "08:47",
    "elapsed": 7.0,
    "unit": "min"
   }
@@ -1338,11 +1467,20 @@
   {
    "turn": 11,
    "moves": {
-    "kit": "# Move: roger, Turn 011\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 011\n\nIm telling you Holt he's not crushed or frozen . but he is definately dead. we dont go back in that lab until we have protective kit thats why we need to get a message out they need to send a team with hazchem suits and gear to isolate the lab. That inclusion is in that lab and we donnt know what it is or where it is. Does any one have a illicit stellite phone in their personal kit?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 011: Up the North Rope\n\n\"Neither, then,\" says Holt. He turns that over for a while. \"And you want suits. So you think it's something a person can catch.\"\n\nHe looks at your hands, then at Engel's.\n\n\"You didn't touch. Good. You wash anyway, both of you, hot water and the yellow soap. The key can stay where it is. For now.\"\n\nEngel's hand comes out of her pocket, empty.\n\n\"We searched that room to the back wall, Moran,\" she says. \"I can't tell them that it's in there. Only that we didn't find it.\" She straightens her glasses. \"And consider what you're asking for. If I tell Sondrestrom that my laboratory needs men in suits, they don't send a plane to take us home. They send nobody, until some office has decided what we are. That is called quarantine.\"\n\n\"For how long?\" says Vance.\n\n\"The fuel lasts into March.\"\n\n\"No. No way.\" Vance shoves back from the table. \"You say Aki's sick with something, fine, lock the door. I'm still getting on that plane.\"\n\n\"Anyway, a satellite what?\" Okoye is grinning, tiredly. \"A phone? In a kitbag? Man, I've seen one of those. It was bolted to a ship.\"\n\nNobody else is owning up to one either. Vance shakes his head. Engel only looks at you as if you'd asked for a helicopter.\n\n\"If it's another radio you want,\" says Holt, \"there's the one in Tern One.\"\n\nHe says it the way he'd tell you where the spare ladle is. Then he glances at Engel, who is studying the tabletop.\n\nHolt said this morning there was shelter up there. He didn't say there was a radio. In your first week all they told you was *roof's gone, stay out.*\n\n\"The roof is as good as this one,\" Holt says. \"I lived under it. There's a heater, bunks, and the old army set on its bench. Four hundred metres. Sam looks in on it every month. No, Sam?\"\n\n\"Sure, it's there,\" says Okoye easily. \"Batteries are flat as pancakes, though. Thing's older than I am. I wouldn't send a dog up that rope for it, not in this.\" He gets to his feet and stretches. \"Tell you what, let me have another look at ours first. See if there's anything worth saving.\"\n\nHe leaves his coffee and crosses to the radio room. The door closes behind him. After a moment there's the scrape of a stool, then the small click of tools on the bench.\n\n\"So,\" Holt says to you. \"Nobody told you there was a radio.\"\n"
+   }
+  },
+  {
+   "turn": 12,
+   "moves": {
+    "kit": "# Move: roger, Turn 012\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "9e8c0d6efef0",
- "generated": "2026-12-20T09:50:29"
+ "version": "f4a35f2c2b7b",
+ "generated": "2026-12-20T10:14:27"
 }
