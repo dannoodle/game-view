@@ -1,14 +1,14 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 9,
- "time": "08:33",
+ "turn": 10,
+ "time": "08:40",
  "players": [
   {
    "id": "kit",
    "name": "Kit Moran"
   }
  ],
- "version": "cc95d2187f4d",
- "generated": "2026-12-19T18:38:11"
+ "version": "85f767c3b121",
+ "generated": "2026-12-20T09:50:29"
 }

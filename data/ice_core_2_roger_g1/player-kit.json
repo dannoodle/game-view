@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 9,
- "time": "08:33",
+ "turn": 10,
+ "time": "08:40",
  "players": [
   {
    "id": "kit",
@@ -321,12 +321,12 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 9,
+    "marit-engel": 10,
     "aki-lindqvist": 7,
-    "kit": 8,
-    "rasmus-holt": 9,
-    "teddy-vance": 9,
-    "sam-okoye": 9
+    "kit": 10,
+    "rasmus-holt": 10,
+    "teddy-vance": 10,
+    "sam-okoye": 10
    },
    "present": [
     "marit-engel",
@@ -604,7 +604,7 @@
    "text": "[[teddy-vance|Vance]] refuses to pair with [[marit-engel|Engel]]. They are five, so one team has to be three or one person stays behind. The teams aren't settled.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "teddy-vance",
@@ -645,7 +645,7 @@
    "text": "[[rasmus-holt|Holt]] and [[sam-okoye|Okoye]] went to search @[[crew-quarters|the crew quarters]] first, then the other rooms, with the generator shed last.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "rasmus-holt",
@@ -702,7 +702,7 @@
    "text": "[[kit|Kit]] and [[marit-engel|Engel]] are in @[[cold-lab|the cold lab]]. The work lamps were on, all aimed at the cradle. The far racks are in the dark and haven't been searched.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "kit",
@@ -777,7 +777,7 @@
    "text": "[[marit-engel|Engel]] carried a work lamp as far as its cable reaches in @[[cold-lab|the cold lab]]. It lights the first three rows of racks; the rows beyond are still dark and unsearched. She called Aki's name and nothing answered.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "marit-engel",
@@ -819,7 +819,7 @@
    "text": "[[marit-engel|Engel]] is with [[kit|Kit]] at the bench in @[[cold-lab|the cold lab]]. A work lamp hangs at the racks. She left her own headlamp in her office, and wants to search the back rows with Kit's.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "marit-engel",
@@ -926,7 +926,7 @@
    "text": "[[kit|Kit]] and [[marit-engel|Engel]] agreed to keep everyone out of the [[cold-lab|cold lab]] and to say only that they've checked it. Engel will keep [[aki-lindqvist|Aki]]'s death back until 08:45 and no longer, and won't say they found nothing.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "kit",
@@ -990,7 +990,7 @@
    "text": "[[kit|Kit]] told the others that the lab has been checked, and [[marit-engel|Engel]] said they looked at all of it. [[teddy-vance|Vance]] hasn't ticked the box, and asks Kit outright whether Aki is in there.",
    "belief": false,
    "thought": false,
-   "dormant": false,
+   "dormant": true,
    "only": [],
    "links": [
     "kit",
@@ -1084,6 +1084,95 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 10,
+   "text": "In @[[main-hut|the main hut]] [[kit|Kit]] told [[rasmus-holt|Holt]], [[teddy-vance|Vance]] and [[sam-okoye|Okoye]] about the fishy smell, stronger at the back of the lab, that the core wasn't opened in the normal way, and that something is missing from it. [[marit-engel|Engel]] confirmed it: the core is in two pieces, nobody cut it, and the inclusion is gone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "rasmus-holt",
+    "teddy-vance",
+    "sam-okoye",
+    "marit-engel"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "Kit said only that something is way off and that they didn't touch Aki. What the body looks like still hasn't been said. [[rasmus-holt|Holt]] wants it described, or the key so that he can look for himself. [[marit-engel|Engel]] has the key in her cardigan pocket and hasn't answered.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[teddy-vance|Vance]] asked whether all of the inclusion was gone, or a bit of it, and wouldn't say why he asked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[kit|Kit]] wants the aerial back up and a message sent to Sondrestrom before the Otter is sent. Raising the [[mast|mast]] would take at least two people and a good while, Kit reckons, and the wind would have to drop first.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "mast"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[sam-okoye|Okoye]] says an aerial is no use because the [[main-set|main set]] is cooked. Kit hasn't looked at the set. Okoye offered to go out to the mast at ten, when it's light, just him and Kit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[teddy-vance|Vance]] objects to anything that might stop the plane. [[marit-engel|Engel]] asked Kit what exactly they'd tell Sondrestrom.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1139,6 +1228,12 @@
    "turn": 9,
    "time": "08:33",
    "elapsed": 10.0,
+   "unit": "min"
+  },
+  {
+   "turn": 10,
+   "time": "08:40",
+   "elapsed": 7.0,
    "unit": "min"
   }
  ],
@@ -1234,11 +1329,20 @@
   {
    "turn": 10,
    "moves": {
-    "kit": "# Move: roger, Turn 010\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 010\n\nkay so something is way off here, we didnt touch him or hang around in there... There is a strange fishy smell, stronger at the back of the lab... and something is really wrong with the core.. it hasnt been opened in the normal way and something is missing from the ice. We need to get the aerial back up and get a message back to base before they send that Otter...\n"
+   },
+   "narrations": {
+    "kit": "# Turn 010: Nothing to Hang on It\n\n\"Fish?\" says Holt. He's the cook, and he takes it as a question for him. \"There's no fish in that trench. There never has been.\"\n\n\"Moran,\" says Engel, very low. But everyone is looking at her again, and her mouth tightens. \"It's true,\" she says. \"The core is in two pieces, and nobody cut it. The inclusion is gone.\"\n\n\"So it melted,\" says Okoye. \"Ice melts, man.\"\n\n\"The ice didn't melt. Not in that room.\"\n\nVance has picked his chair up off the floor. He stands holding the back of it.\n\n\"Gone,\" he says. \"All of it? Or a bit of it?\"\n\n\"All of it. Why?\"\n\n\"Just asking.\" He sits down, and for once he has nothing to add.\n\nHolt has waited for them to finish. \"That's the core,\" he says to you. \"I asked about Aki. You say something is way off, and you didn't touch. Good. But off how? I have seen people who froze, and I have seen people who were crushed. Tell me which, or tell me neither. Or the Doctor gives me the key, and I go and look for myself.\"\n\nEngel's hand goes to her cardigan pocket and stays there.\n\n\"Can we do the aerial first?\" says Okoye. \"Because Kit's right, it'd be great to have one. But that's twelve metres of steel lying out there in the pitch dark. Ten minutes in this and you can't feel your hands.\" A gust leans on the wall, and he waits for it to pass. \"And say we get it up. There's nothing to hang on it. The set's cooked.\"\n\nHe isn't wrong about the mast. It'd take at least two of you and a good while, and you'd want the wind to drop first. Engel's forecast has it dropping around midday. The set you only know about from him.\n\n\"Tell you what,\" he says. \"Come ten, when there's light, you and me'll go take a look at it. Just us. No sense everybody freezing.\"\n\n\"Hold on.\" Vance's head has come up. \"*Before* they send the Otter? What's that mean, before? That plane's our ride home.\"\n\nNobody answers him. Engel is watching you over the top of her glasses.\n\n\"Suppose that you had a radio, Moran,\" she says. \"Suppose that Sondrestrom is listening. What exactly do you propose to tell them?\"\n"
+   }
+  },
+  {
+   "turn": 11,
+   "moves": {
+    "kit": "# Move: roger, Turn 011\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "6c0d3f003192",
- "generated": "2026-12-19T18:38:11"
+ "version": "9e8c0d6efef0",
+ "generated": "2026-12-20T09:50:29"
 }
