@@ -1,7 +1,7 @@
 {
  "game": "ice_core_2_roger_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 11,
+ "turn": 12,
  "time": "08:47",
  "players": [
   {
@@ -1296,6 +1296,20 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[kit|Kit]] went back over the morning: the two aims (find out what happened to [[aki-lindqvist|Aki]]; decide what Sondrestrom needs to know before the Otter lands, and find a way to tell them), the two radios, and the questions still open.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -1363,6 +1377,12 @@
    "turn": 11,
    "time": "08:47",
    "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 12,
+   "time": "08:47",
+   "elapsed": 0.0,
    "unit": "min"
   }
  ],
@@ -1476,11 +1496,20 @@
   {
    "turn": 12,
    "moves": {
-    "kit": "# Move: roger, Turn 012\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: roger, Turn 012\n\nThink: Help me follow the story. What do I think is going on, and what are my objectives?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 012: Where Things Stand\n\n**Think:** *Right. Stop a minute and get it straight.*\n\n***What I'm trying to do.*** *Two things. Find out what happened to Aki. And before that plane lands, decide what Sondrestrom needs to know and find a way to tell them.*\n\n***The clock.*** *It's 08:47. Light about ten. The storm should break around midday, and the Otter's forty minutes away, so it could be here by twenty to one. They think we've got a dead radio. They've no idea what they'd be landing in.*\n\n***What I've seen.*** *A week ago we pulled up a core with something dark frozen in it. Aki's notebook has it getting warmer every day, in a room that never got above minus twenty. Last night Aki wrote about calling Sondrestrom, on Sam's late sked, whatever Engel said. The writing stops mid-sentence. This morning the core's split from the inside, the dark thing's gone, and Aki's dead behind the last rack. Not frozen, not crushed. Half that face was smooth as candle wax.*\n\n***What I think.*** *Whatever was in that ice, nobody should be near it without proper gear. I can't prove it killed Aki. I don't know where it is now. We searched the lab and didn't find it.*\n\n***The others.***\n- ***Engel** runs the place. She kept the core off the radio, and she's got the only lab key. She backed me up about the core, but she says if we ask for suits they'll quarantine us, and nobody comes.*\n- ***Sam Okoye** runs the radio. He says the set's cooked and we should wait for the plane. I haven't looked at the set myself. He's in there with it now, door shut.*\n- ***Teddy Vance**, the driller, means to be on that plane whatever happens. He asked if all of the thing was gone, or only a bit, and wouldn't say why.*\n- ***Holt** cooks, and he's our medic. He wants to know what state Aki's in. He's the one who told me there's another radio.*\n\n***Ways to call out.***\n- *The main set. Dead, so Sam says, and the mast's down. Putting that up takes two of us and less wind.*\n- *The old army set in Tern One, the hut four hundred metres up the north rope. Holt says the hut's sound. Sam says the batteries are flat. I was always told the roof was gone.*\n\n***Still hanging.***\n- *Did Aki ever make that call, or get as far as asking?*\n- *Why was I told that hut was a ruin?*\n- *What dropped off the generator before breakfast? It's still running fast, and nobody's searched the shed.*\n- *I haven't told the others what Aki looks like, or what's in the notebook. Do I?*\n- *If I do get a radio working, what exactly do I say?*\n\n---\n\n*Holt is still waiting for an answer. No time has passed. What do you do?*\n"
+   }
+  },
+  {
+   "turn": 13,
+   "moves": {
+    "kit": "# Move: roger, Turn 013\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "f4a35f2c2b7b",
- "generated": "2026-12-20T10:14:27"
+ "version": "04b448fbfbb6",
+ "generated": "2026-12-20T15:11:23"
 }
