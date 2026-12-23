@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 31,
- "time": "10:15",
+ "turn": 32,
+ "time": "10:21",
  "players": [
   {
    "id": "kit",
@@ -174,6 +174,11 @@
    "name": "Station logbook"
   },
   {
+   "id": "crystals",
+   "type": "item",
+   "name": "Tin of crystals"
+  },
+  {
    "id": "field-notebook",
    "type": "item",
    "name": "Engel's field notebook"
@@ -182,6 +187,11 @@
    "id": "cold-lab-key",
    "type": "item",
    "name": "Cold lab key"
+  },
+  {
+   "id": "flare-gun",
+   "type": "item",
+   "name": "Flare gun"
   },
   {
    "id": "holt-receiver",
@@ -318,9 +328,11 @@
     "cold-lab",
     "cold-lab-key",
     "crew-quarters",
+    "crystals",
     "drill-site",
     "engel-office",
     "field-notebook",
+    "flare-gun",
     "fuel-store",
     "generator-shed",
     "holt-receiver",
@@ -359,7 +371,9 @@
     "cold-lab-key": "main-hut",
     "lab-notebook": "main-hut",
     "field-notebook": "main-hut",
-    "skidoo-key": "main-hut"
+    "skidoo-key": "main-hut",
+    "crystals": "engel-office",
+    "flare-gun": "boot-room"
    },
    "visited": [
     "boot-room",
@@ -377,11 +391,11 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 30,
+    "marit-engel": 32,
     "aki-lindqvist": 0,
-    "kit": 30,
-    "rasmus-holt": 30,
-    "teddy-vance": 30,
+    "kit": 32,
+    "rasmus-holt": 32,
+    "teddy-vance": 32,
     "sam-okoye": 30
    },
    "present": [
@@ -2777,6 +2791,130 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 32,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] told [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] that Okoye sabotaged the camp to keep them there and make sure the plane came, and that they have to get a message out and warn Sondrestrom.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[rasmus-holt|Holt]] says that what they saw isn't Sam. [[teddy-vance|Vance]] and Holt both see that a true warning means nobody comes for them, with food and fuel into March. Vance says tell them. Holt says send it, though his daughter gets married on 20 March.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[rasmus-holt|Holt]] asked [[marit-engel|Engel]] outright what was in her tin. She admitted it holds four [[crystals|crystals]] from the set at Tern One, which can't transmit without them. She took them so nobody would panic on an open channel.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel",
+    "crystals"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[marit-engel|Engel]] says the [[crystals|crystals]] are in the safe in [[engel-office|her office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals",
+    "engel-office"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[marit-engel|Engel]] offered [[kit|Kit]] the crystals, and to speak to Sondrestrom herself, if he gives his word that nobody destroys the core and that the find goes out under her name, with Aki's. He hasn't answered yet.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[marit-engel|Engel]] picked up her notebooks in @[[main-hut|the main hut]]. [[teddy-vance|Vance]] has shut the trench door and is holding it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "Plywood is cracking and nails are squealing at the far end of the trench, in @[[toilet|the toilet]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "toilet"
+   ],
+   "at": [
+    "toilet"
+   ],
+   "from": []
+  },
+  {
+   "turn": 32,
+   "text": "[[teddy-vance|Vance]] says there is a [[flare-gun|flare gun]] in the locker in [[boot-room|the boot room]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "flare-gun",
+    "boot-room"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2964,6 +3102,12 @@
    "turn": 31,
    "time": "10:15",
    "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 32,
+   "time": "10:21",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -3257,11 +3401,20 @@
   {
    "turn": 32,
    "moves": {
-    "kit": "# Move: daniel, Turn 032\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 032\n\n'What the hell was that'? I say. 'So Sam has sabotaged the place, he meant to keep us here and make sure the plane would come. Now we have to get a message out and warn them'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 032: Four in a Tin\n\nNobody can tell you what it was.\n\n\"It isn't the lad,\" Holt says at last. \"That's all I know. I've fed that boy for two winters, and that's not him.\"\n\nVance pulls the trench door shut and sets his boot against the bottom of it.\n\n\"Hang on,\" he says. \"Warn them? You tell them what we just saw, and they'll keep that plane on the ground. Would you land here?\" He looks down at his hand, opens it and closes it. \"Christ. No. I wouldn't either. All right. Tell them.\"\n\n\"They'll leave us here until somebody decides what we are,\" says Holt. \"The camp has food and fuel into March.\" He takes the tea towel off his shoulder and folds it in half, and in half again. \"My daughter gets married on the twentieth. Send it, Kit.\"\n\nEngel has got down on her knees to pick up her notebooks. She squares the edges against the floor.\n\n\"You asked me why anyone would want us to sit still, Marit,\" Holt says. \"Now you've been told. So I'll ask you one. You came back down the north rope on Friday with a little tin. What's in it?\"\n\nVance's head comes round.\n\nYou can see her think about not answering. Then she stands up, with the books held flat to her chest.\n\n\"Crystals,\" she says. \"Four of them, out of the set at Tern One. They fix the frequency. Without them it can't transmit to anyone.\" She says it to you, not to Holt. \"I didn't want somebody panicking on an open channel. They're in the safe in my office.\"\n\n\"You sat there,\" says Vance. \"All morning, you sat there and let us—\"\n\n\"Yes,\" says Engel. \"I did.\" There are two red spots high on her cheeks. \"You can have them, Kit. I'll speak to Sondrestrom myself, if it helps. They know my voice. But the core is not destroyed, by anyone, whatever happens here. And it goes out under my name, with Aki's. I want your word on both.\"\n\nBefore you can give it or not, something cracks at the far end of the trench. It's a flat, dry sound, and it comes through the shut door quite clearly. Then it comes again, longer, with a squeal of nails in it.\n\n\"That's the ply,\" says Vance. He has put his whole weight on the door. \"There's a flare gun in the boot room locker. Kit?\"\n"
+   }
+  },
+  {
+   "turn": 33,
+   "moves": {
+    "kit": "# Move: daniel, Turn 033\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "10df0a5702d0",
- "generated": "2026-12-23T17:27:01"
+ "version": "a6100eb2e573",
+ "generated": "2026-12-23T17:35:04"
 }
