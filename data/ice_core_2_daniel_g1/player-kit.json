@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 35,
- "time": "10:31",
+ "turn": 36,
+ "time": "10:38",
  "players": [
   {
    "id": "kit",
@@ -227,7 +227,7 @@
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
-   "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Station logbook\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+   "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Station logbook\n- Tin of crystals\n- Skidoo key\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   },
   {
    "id": "main-hut>toilet",
@@ -240,6 +240,19 @@
    "route": [
     "main-hut",
     "toilet"
+   ]
+  },
+  {
+   "id": "toilet>main-hut",
+   "type": "location",
+   "name": "Toilet → Main Hut",
+   "pos": {
+    "x": 165.0,
+    "y": 85.0
+   },
+   "route": [
+    "toilet",
+    "main-hut"
    ]
   }
  ],
@@ -314,14 +327,16 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut",
+   "location": "main-hut>toilet",
    "inventory": [
     "Parka",
     "Gloves",
     "Headlamp",
     "Multitool",
     "Wristwatch",
-    "[[logbook|Station logbook]]"
+    "[[logbook|Station logbook]]",
+    "[[crystals|Tin of crystals]]",
+    "[[skidoo-key|Skidoo key]]"
    ]
   }
  },
@@ -360,15 +375,16 @@
     "snowcat",
     "teddy-vance",
     "tern-one",
-    "toilet"
+    "toilet",
+    "toilet>main-hut"
    ],
    "last_at": {
-    "marit-engel": "main-hut",
+    "marit-engel": "main-hut>toilet",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut",
-    "rasmus-holt": "main-hut",
-    "teddy-vance": "main-hut",
-    "sam-okoye": "toilet",
+    "kit": "main-hut>toilet",
+    "rasmus-holt": "main-hut>toilet",
+    "teddy-vance": "main-hut>toilet",
+    "sam-okoye": "toilet>main-hut",
     "logbook": "main-hut",
     "main-set": "radio-room",
     "tern-one": "radio-room",
@@ -398,12 +414,12 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 35,
+    "marit-engel": 36,
     "aki-lindqvist": 0,
-    "kit": 35,
-    "rasmus-holt": 35,
-    "teddy-vance": 35,
-    "sam-okoye": 30
+    "kit": 36,
+    "rasmus-holt": 36,
+    "teddy-vance": 36,
+    "sam-okoye": 36
    },
    "present": [
     "marit-engel",
@@ -3200,6 +3216,102 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 36,
+   "text": "[[kit|Kit]], [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] jammed the mess table and a bench against the inside of the toilet trench door in the main hut. Nobody was left in the hut.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "[[marit-engel|Engel]] put the tin of [[crystals|crystals]] and the [[skidoo-key|skidoo key]] in [[kit|Kit]]'s parka pocket.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals",
+    "skidoo-key",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "Roped together, [[kit|Kit]], [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] went out by the north door and along the drift @[[main-hut>toilet|on the snow above the toilet trench]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance",
+    "main-hut>toilet"
+   ],
+   "at": [
+    "main-hut>toilet"
+   ],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "[[sam-okoye|Okoye]] broke up through the snow over the toilet. [[kit|Kit]] threw the lamp oil over him and into the hole, and [[teddy-vance|Vance]] fired the [[flare-gun|flare gun]] into it. Okoye caught fire and dropped back down.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "kit",
+    "teddy-vance",
+    "flare-gun"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "[[sam-okoye|Okoye]], burning, went along under the snow to the hut end of the trench, @[[toilet>main-hut|in the toilet trench]], and struck the braced door three times. Then the blows stopped.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "toilet>main-hut"
+   ],
+   "at": [
+    "toilet>main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 36,
+   "text": "The fire is still burning at the hut end of the toilet trench, close against the wall of the [[main-hut|main hut]]. Black smoke is coming out between the planks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3411,6 +3523,12 @@
    "turn": 35,
    "time": "10:31",
    "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 36,
+   "time": "10:38",
+   "elapsed": 7.0,
    "unit": "min"
   }
  ],
@@ -3740,11 +3858,20 @@
   {
    "turn": 36,
    "moves": {
-    "kit": "# Move: daniel, Turn 036\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 036\n\nI say we brace this door quickly now, and get up top, throw the lamp oil as soon as we see movement and hit it with a flare, or send the flare down the hole at least\n"
+   },
+   "narrations": {
+    "kit": "# Turn 036: The Blue Can\n\nIt takes all four of you to walk the mess table to the trench door. Vance tips it on end and jams it under the handle, and Holt wedges a bench behind it. Everything that was on it goes on the floor except the tin and the skidoo key. Engel has caught those. She drops them into the pocket of your parka while you're still getting your arm down the sleeve.\n\nHolt puts the blue can in your hands. In the boot room he passes a rope round all of you, makes it fast to the rail outside, and opens the north door.\n\nThe wind takes your breath away sideways. You go round the hut wall with one glove on the planks, then out along the low hump of drift that covers the trench, counting steps, with the can knocking against your knee. Ahead of you there's Vance's back, and past that there's only white.\n\nAt twenty steps Vance stops dead.\n\nThe snow in front of his boots is moving. It lifts, and cracks across like a crust, and a bare hand comes up through it. Then there's an arm, and a head and one shoulder, caked white. He's turning his face about to find the light.\n\nYou throw. The wind has some of it, but most goes over his hair and shoulders and down into the hole round him. He gets his eyes open. He looks at the can, and then at you.\n\n\"Oh, Kit,\" he says. \"Don't.\"\n\nVance fires.\n\nIt's a flat bang, and then a red light too bright to look at, going down between his chest and the edge of the hole. The oil catches with a thud you feel in your feet. The noise he makes starts as Sam's voice. It doesn't stay Sam's voice, and it doesn't stay one voice. He drops. The hole roars like a stove with its door open.\n\n\"He's down! He's gone down!\" Vance is digging in his pocket with his teeth clenched on his glove.\n\n\"Look,\" says Engel.\n\nThere's a glow under the snow, dull orange, where the trench roof runs shallow beneath the drift. It's moving. It goes by almost under your boots, quick at first, then in jerks, back the way you came. Back to the hut.\n\nYou feel it hit the door. The blow comes up through the ice, and another, and a third with less behind it. The table must be holding.\n\nThere isn't a fourth blow. The glow stays where it is, close up against the hut wall. Black smoke has started to come out between the planks there, and it isn't getting any dimmer.\n"
+   }
+  },
+  {
+   "turn": 37,
+   "moves": {
+    "kit": "# Move: daniel, Turn 037\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "6dd1c63ab689",
- "generated": "2026-12-23T18:03:59"
+ "version": "8fbb61225927",
+ "generated": "2026-12-23T18:14:35"
 }
