@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 37,
- "time": "10:43",
+ "turn": 38,
+ "time": "10:49",
  "players": [
   {
    "id": "kit",
@@ -230,19 +230,6 @@
    "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Station logbook\n- Tin of crystals\n- Skidoo key\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   },
   {
-   "id": "toilet>main-hut",
-   "type": "location",
-   "name": "Toilet → Main Hut",
-   "pos": {
-    "x": 165.0,
-    "y": 85.0
-   },
-   "route": [
-    "toilet",
-    "main-hut"
-   ]
-  },
-  {
    "id": "main-hut>toilet",
    "type": "location",
    "name": "Main Hut → Toilet",
@@ -253,6 +240,19 @@
    "route": [
     "main-hut",
     "toilet"
+   ]
+  },
+  {
+   "id": "toilet>main-hut",
+   "type": "location",
+   "name": "Toilet → Main Hut",
+   "pos": {
+    "x": 165.0,
+    "y": 85.0
+   },
+   "route": [
+    "toilet",
+    "main-hut"
    ]
   }
  ],
@@ -384,7 +384,7 @@
     "kit": "main-hut",
     "rasmus-holt": "main-hut",
     "teddy-vance": "main-hut",
-    "sam-okoye": "toilet>main-hut",
+    "sam-okoye": "main-hut",
     "logbook": "main-hut",
     "main-set": "radio-room",
     "tern-one": "radio-room",
@@ -396,7 +396,8 @@
     "skidoo-key": "main-hut",
     "crystals": "main-hut",
     "flare-gun": "main-hut",
-    "core-jar": "main-hut"
+    "core-jar": "main-hut",
+    "cold-lab": "main-hut"
    },
    "visited": [
     "boot-room",
@@ -414,16 +415,17 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 37,
+    "marit-engel": 38,
     "aki-lindqvist": 0,
-    "kit": 37,
-    "rasmus-holt": 37,
-    "teddy-vance": 37,
-    "sam-okoye": 36
+    "kit": 38,
+    "rasmus-holt": 38,
+    "teddy-vance": 38,
+    "sam-okoye": 38
    },
    "present": [
     "marit-engel",
     "rasmus-holt",
+    "sam-okoye",
     "teddy-vance"
    ]
   }
@@ -3394,6 +3396,73 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 38,
+   "text": "On [[kit|Kit]]'s word [[rasmus-holt|Holt]] opened the toilet trench door in @[[main-hut|the main hut]], with [[teddy-vance|Vance]] covering him with the [[flare-gun|flare gun]], and put the fire out. The extinguisher is empty. The wall is charred a thumb deep but standing.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt",
+    "main-hut",
+    "teddy-vance",
+    "flare-gun"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "[[sam-okoye|Okoye]] is burned to ash, four shirt buttons and a trouser zip, at the trench door of @[[main-hut|the main hut]]. [[rasmus-holt|Holt]] went through it all with a poker and nothing moved. He is putting the ash into the stove.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-hut",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "On the [[holt-receiver|battery receiver]] Sondrestrom said it has heard nothing from Camp Tern, that the storm should break at 12:00, and that the plane takes off then. [[teddy-vance|Vance]] says it is forty minutes' flying, and that somebody has to tell them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "holt-receiver",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 38,
+   "text": "[[marit-engel|Engel]] is standing in @[[main-hut|the main hut]] with her folders under her arm and her back against the door to the [[cold-lab|cold lab]] trench.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut",
+    "cold-lab"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -3617,6 +3686,12 @@
    "turn": 37,
    "time": "10:43",
    "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 38,
+   "time": "10:49",
+   "elapsed": 6.0,
    "unit": "min"
   }
  ],
@@ -3964,11 +4039,20 @@
   {
    "turn": 38,
    "moves": {
-    "kit": "# Move: daniel, Turn 038\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 038\n\n'I should think so Holt, but be cautious, we don't know what else its capable of'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 038: Four Buttons\n\n\"Cautious,\" says Holt. \"Yes.\"\n\nHe sets it up like a man laying a table. Two buckets of meltwater from the galley, by his left foot. Wet tea towels for all three of you, to go over your noses. Vance hauls the bench clear and walks the mess table back a yard, then stands off to one side with the flare gun held out straight in both hands.\n\n\"If it's moving, I say down, and you both get down,\" says Vance.\n\n\"If it's moving,\" says Holt, \"I'll be down already.\"\n\nHe wraps his hand in a towel, lifts the latch and pulls.\n\nThe door comes open with something leaning on it. It slides down the wood and falls across the sill into the hut with hardly any noise at all, and breaks up. Smoke rolls in along the ceiling. Behind the door the frame is alight from the floor to the lintel, and Holt goes at that first, in short bursts, low and then high, until the extinguisher coughs and there's nothing more in it. Then the buckets. The steam comes back at you, scalding, and stinks of burnt wool.\n\nWhen it clears, there's a black, dripping hole with a trench behind it, and the wind coming down from the far end where the roof's gone. The wall is charred as deep as your thumb. It's still a wall.\n\nVance hasn't lowered the gun. All of you are looking at the floor.\n\nIt's ash, mostly, grey and very fine. There's far less of it than there ought to be. There are four shirt buttons in it, and the brass zip off a pair of work trousers, still done up. Holt gets down on one knee with the poker and goes through it slowly from one end to the other, then through what's lying in the trench. Nothing in it moves. He even waits a bit, to see.\n\n\"No,\" he says at last. \"That's all he is.\"\n\nHe fetches the coal shovel and starts putting it in the stove, a little at a time. Nobody has asked him to. On the third shovelful he has to stop and wipe his face with the towel.\n\nIn the galley the receiver has been hissing to itself all this while. Now there's a voice in it, flat and young and careful.\n\n\"Camp Tern, Camp Tern, Sondrestrom. Nothing heard from you. Be advised, weather has your storm breaking at twelve hundred. Aircraft will be wheels up at that time. Hang on, folks. We're coming to get you.\"\n\nThe clock on the wall says a quarter to eleven, and it runs four minutes slow, which makes it ten to. Vance finally lets his arms drop.\n\n\"Forty minutes' flying,\" he says. \"Somebody has to tell them.\"\n\nEngel says nothing. She has her folders under one arm, and at some point while you were all watching the floor she has moved. She's standing with her back against the door to the cold lab trench.\n"
+   }
+  },
+  {
+   "turn": 39,
+   "moves": {
+    "kit": "# Move: daniel, Turn 039\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "39b138123335",
- "generated": "2026-12-23T23:14:37"
+ "version": "be507da80a0b",
+ "generated": "2026-12-23T23:24:50"
 }
