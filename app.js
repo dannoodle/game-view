@@ -1315,7 +1315,7 @@ function gmCost(S, A, ix) {
   const rows = (data.cost || []).filter(r => ix.has(r.turn));
   if (!rows.length) return '';
   return `<h2>Context and cost</h2><p class="muted small">What the narrator and its agents read each turn, from the session logs (Tools/engine/cost.py; recorded at every apply). Every model call re-reads the whole context, so a long session costs more each turn.</p>`
-    + costTiles(rows) + costContext(A, ix, rows) + costAgents(A, ix, rows) + costBrief(A, ix, rows) + costFiles(A, ix, rows) + costQuality(rows);
+    + costTiles(rows) + costContext(A, ix, rows) + costAgents(A, ix, rows) + costBrief(A, ix, rows) + costFiles(A, ix, rows) + costQuality(A, ix, rows);
 }
 
 function costTiles(rows) {
@@ -1336,17 +1336,20 @@ function costTiles(rows) {
     + '</div>';
 }
 
+// A divider before each turn a fresh narrator session applied; labelled where the label has room before the next one.
+function sessionLines(A, idx, T0, y0) {
+  const xs = idx.map(i => A.x(i) - A.cw / 2);
+  return xs.map((xx, k) => `<line x1="${xx}" x2="${xx}" y1="${T0 - 8}" y2="${y0}" class="grid"/>`
+    + ((xs[k + 1] ?? Infinity) - xx >= 74 ? `<text x="${xx + 3}" y="${T0 - 10}" class="axis">new session</text>` : '')).join('');
+}
+
 function costContext(A, ix, rows) {
   const pts = rows.filter(r => r.narrator?.ctx).map(r => ({ r, i: ix.get(r.turn), v: r.narrator.ctx }));
   if (!pts.length) return '';
   const H = 180, T0 = 18, B = 22, y0 = H - B;
   const ticks = niceTicks(Math.max(1, ...pts.map(p => p.v / 1000))), y = v => y0 - v / 1000 / ticks[ticks.length - 1] * (y0 - T0);
   let svg = yGrid(A, ticks, v => y0 - v / ticks[ticks.length - 1] * (y0 - T0), v => `${fmtN(v)}k`);
-  pts.forEach((p, j) => {
-    if (j && !p.r.narrator.new_session && p.r.narrator.session === pts[j - 1].r.narrator.session) return;
-    const xx = A.x(p.i) - A.cw / 2;
-    svg += `<line x1="${xx}" x2="${xx}" y1="${T0 - 6}" y2="${y0}" class="grid"/><text x="${xx + 3}" y="${T0 - 8}" class="axis">new session</text>`;
-  });
+  svg += sessionLines(A, pts.filter((p, j) => !j || p.r.narrator.new_session || p.r.narrator.session !== pts[j - 1].r.narrator.session).map(p => p.i), T0 + 2, y0);
   const d = pts.map((p, j) => `${j && !p.r.narrator.new_session && p.r.narrator.session === pts[j - 1].r.narrator.session ? 'L' : 'M'}${A.x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
   svg += `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   pts.forEach(p => {
@@ -1440,38 +1443,98 @@ function costFiles(A, ix, rows) {
     svg, A.W, H, series.length > 1 ? legend(series.map(([, n, c]) => [n, c])) : '');
 }
 
-// Quality against context: each turn's narrator context (x) against what the second reader found in its draft, and the
-// narrator's self-critique where the changelog has one. Not on the turn axis: the question is the relation.
-function costQuality(rows) {
-  const scatter = (pts, yMax, yFmt, series) => {
-    const W = 520, H = 196, L = 44, R = 16, T0 = 16, B = 34, y0 = H - B;
-    const xt = niceTicks(Math.max(1, ...pts.map(p => p.x / 1000))), x = v => L + v / 1000 / xt[xt.length - 1] * (W - L - R);
-    const yt = niceTicks(yMax), y = v => y0 - v / yt[yt.length - 1] * (y0 - T0);
-    let svg = yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 6}" y="${y(v) + 3}" class="axis" text-anchor="end">${yFmt(v)}</text>`).join('')
-      + xt.map(v => `<text x="${x(v * 1000)}" y="${y0 + 14}" class="axis" text-anchor="middle">${fmtN(v)}k</text>`).join('')
-      + `<text x="${(L + W - R) / 2}" y="${H - 4}" class="axis" text-anchor="middle">narrator context when the turn was applied (tokens)</text>`;
-    series.forEach(([key, , color, hollow]) => pts.forEach(p => {
-      if (p[key] == null) return;
-      svg += hollow   // a ring (the .dot class would paint its stroke in the page colour)
-        ? `<circle cx="${x(p.x)}" cy="${y(p[key])}" r="5" fill="none" stroke="${color}" stroke-width="2" data-turn="${p.turn}" data-tip="${esc(p.tip)}" style="cursor:pointer"/>`
-        : `<circle cx="${x(p.x)}" cy="${y(p[key])}" r="5.5" fill="${color}" class="dot" data-turn="${p.turn}" data-tip="${esc(p.tip)}"/>`;
-    }));
-    return `<div class="chart-scroll"><svg class="stat-chart" viewBox="0 0 ${W} ${H}" style="--w:${W}px" role="img" aria-label="Quality against context">${svg}</svg></div>`;
-  };
-  const rd = rows.filter(r => r.quality?.findings != null && r.narrator?.ctx).map(r => ({ turn: r.turn, x: r.narrator.ctx,
-    findings: r.quality.findings, must: r.quality.must_fix ?? 0,
-    tip: `${turnName(r.turn)}: ${fmtN(r.narrator.ctx)} tokens · second reader: ${r.quality.findings} findings, ${r.quality.must_fix ?? 0} must-fix` }));
-  const cr = rows.filter(r => r.quality?.critique != null && r.narrator?.ctx).map(r => ({ turn: r.turn, x: r.narrator.ctx, c: r.quality.critique,
-    tip: `${turnName(r.turn)}: ${fmtN(r.narrator.ctx)} tokens · self-critique mean ${r.quality.critique}` }));
-  const few = n => n < 5 ? ` Only ${n} turn${n === 1 ? '' : 's'} so far: too few to read a trend.` : '';
-  let body = '';
-  if (rd.length) body += `<div class="sub-label">Second reader's findings on the draft (${rd.length} turn${rd.length === 1 ? '' : 's'}).${few(rd.length)}</div>`
-    + scatter(rd, Math.max(1, ...rd.map(p => p.findings)), fmtN, [['findings', 'Findings', 'var(--s2)', true], ['must', 'Must-fix', 'var(--s2)', false]])
-    + `<div class="chart-legend"><span><span class="swatch" style="background:transparent;box-shadow:inset 0 0 0 2px var(--s2);border-radius:50%"></span>All findings</span><span><span class="swatch" style="background:var(--s2);border-radius:50%"></span>Must-fix</span></div>`;
-  if (cr.length) body += `<div class="sub-label">Narrator's self-critique, mean of its scores (${cr.length} turn${cr.length === 1 ? '' : 's'}).${few(cr.length)}</div>`
-    + scatter(cr, 5, fmtN, [['c', 'Self-critique', 'var(--s1)', false]]);
-  if (!body) body = '<p class="muted small">No turn has a second-reader report or a self-critique yet.</p>';
-  return `<figure class="stat"><figcaption><h3>Does quality fall as context grows?</h3><p class="muted">Each dot is a turn. If findings climb with context, restart the narrator sooner than every 10 turns.</p></figcaption>${body}</figure>`;
+// Quality by turn (K-62): what the second reader and the tracker found in each draft, by kind, and whether the narrator
+// took or rejected each finding (filled or hollow). Session starts are marked, and a table sets the findings against how
+// far into its session the narrator was: if quality falls as context grows, later turns of a session should find more.
+const READER_GROUPS = [['continuity', 'Continuity', 'var(--s1)', ['continuity']], ['know', 'What the character can know', 'var(--s2)', ['perception', 'leak']],
+  ['voice', 'Agency and dialogue', 'var(--s3)', ['agency', 'dialogue']], ['summary', 'Summary', 'var(--s4)', ['summary']]];
+const TRACKER_GROUPS = [['all', 'Tracker finding', 'var(--s1)', null]];
+const groupOf = (groups, kind) => (groups.find(g => !g[3] || g[3].includes(kind)) || groups[groups.length - 1])[0];
+
+// Each session's turns in order: 1 for the first turn a fresh narrator applied.
+function sessionPos(rows) {
+  const pos = new Map();
+  let prev = null, n = 0;
+  rows.forEach(r => {
+    const s = r.narrator?.session;
+    if (!s) return;
+    n = r.narrator.new_session || s !== prev ? 1 : n + 1;
+    prev = s;
+    pos.set(r.turn, n);
+  });
+  return pos;
+}
+
+function findingsChart(A, ix, rows, pos, agent, title, sub, groups) {
+  const has = rows.filter(r => r.quality?.[agent]);
+  if (!has.length) return '';
+  const H = 170, T0 = 22, B = 22, y0 = H - B;
+  const max = Math.max(1, ...has.map(r => r.quality[agent].length));
+  const ticks = niceTicks(max), top = ticks[ticks.length - 1], y = v => y0 - v / top * (y0 - T0);
+  let svg = yGrid(A, ticks, y);
+  svg += sessionLines(A, rows.filter(r => pos.get(r.turn) === 1 && ix.has(r.turn)).map(r => ix.get(r.turn)), T0, y0);
+  const order = { taken: 0, null: 1, rejected: 2 };
+  has.forEach(r => {
+    const i = ix.get(r.turn), f = r.quality[agent];
+    const sorted = [...f].sort((a, b) => groups.findIndex(g => g[0] === groupOf(groups, a.kind)) - groups.findIndex(g => g[0] === groupOf(groups, b.kind))
+      || order[a.verdict] - order[b.verdict]);
+    const step = (y0 - y(1));
+    sorted.forEach((x, k) => {
+      const color = groups.find(g => g[0] === groupOf(groups, x.kind))[2];
+      const b = y0 - k * step - (k ? 2 : 0), tp = y0 - (k + 1) * step, last = k === sorted.length - 1;
+      const d = colPath(A.x(i), A.bw, b, tp, last ? 4 : 0);
+      svg += x.verdict === 'rejected'
+        ? `<path d="${colPath(A.x(i), A.bw - 2, b - 1, tp + 1, last ? 3 : 0)}" fill="none" stroke="${color}" stroke-width="2"/>`
+        : `<path d="${d}" fill="${color}"${x.verdict ? '' : ' fill-opacity="0.4"'}/>`;
+    });
+    const by = groups.map(([g, n]) => {
+      const mine = f.filter(x => groupOf(groups, x.kind) === g);
+      if (!mine.length) return '';
+      const tk = mine.filter(x => x.verdict === 'taken').length, rj = mine.filter(x => x.verdict === 'rejected').length;
+      return `${n.toLowerCase()} ${mine.length}` + (tk || rj ? ` (${[tk && `${tk} taken`, rj && `${rj} rejected`].filter(Boolean).join(', ')})` : '');
+    }).filter(Boolean);
+    const mf = f.filter(x => x.level === 'must-fix').length;
+    const tip = `${turnName(r.turn)}: ${f.length ? `${f.length} finding${f.length === 1 ? '' : 's'}, ${mf} must-fix · ${by.join(' · ')}` : 'clean'}`
+      + (pos.has(r.turn) ? ` · turn ${pos.get(r.turn)} of its session, ${fmtK(r.narrator.ctx)} tokens in context` : '')
+      + (f.some(x => !x.verdict) ? ' · not marked taken or rejected' : '');
+    svg += hitCol(A, i, T0, y0, tip, r.turn);
+  });
+  svg += A.labels(H - 6);
+  const ring = c => `<span><span class="swatch" style="background:transparent;box-shadow:inset 0 0 0 2px ${c}"></span>Rejected</span>`;
+  const leg = `<div class="chart-legend">${groups.map(([, n, c]) => `<span><span class="swatch" style="background:${c}"></span>${esc(n)}</span>`).join('')}`
+    + `${ring('var(--muted)')}</div>`;
+  return figure(title, sub, svg, A.W, H, leg);
+}
+
+function sessionTable(rows, pos) {
+  const read = rows.filter(r => r.quality?.reader && pos.has(r.turn));
+  if (!read.length) return '';
+  const bucket = n => Math.min(n, 4), label = ['', '1st', '2nd', '3rd', '4th or later'];
+  const per = (n, d) => d ? (n / d).toFixed(1) : '–';
+  const out = [1, 2, 3, 4].map(b => {
+    const rs = read.filter(r => bucket(pos.get(r.turn)) === b);
+    if (!rs.length) return '';
+    const f = rs.flatMap(r => r.quality.reader), took = f.filter(x => x.verdict !== 'rejected');
+    const tr = rs.filter(r => r.quality.tracker), tf = tr.flatMap(r => r.quality.tracker).filter(x => x.verdict !== 'rejected');
+    const ctx = rs.reduce((a, r) => a + r.narrator.ctx, 0) / rs.length;
+    return `<tr><td>${label[b]}</td><td>${rs.length}</td><td>${fmtK(ctx)}</td><td>${per(took.length, rs.length)}</td>`
+      + `<td>${per(took.filter(x => x.level === 'must-fix').length, rs.length)}</td><td>${per(took.filter(x => x.kind === 'continuity').length, rs.length)}</td>`
+      + `<td>${f.length ? Math.round((f.length - took.length) / f.length * 100) + '%' : '–'}</td><td>${tr.length ? per(tf.length, tr.length) : '–'}</td></tr>`;
+  }).join('');
+  const head = ['Turn of the session', 'Turns', 'Context (mean)', 'Findings taken, a turn', 'Must-fix taken, a turn', 'Continuity taken, a turn', 'Rejected', 'Tracker findings taken, a turn'];
+  const few = read.length < 10 ? ` Only ${read.length} turn${read.length === 1 ? '' : 's'} checked: too few to read a trend.` : '';
+  return `<figure class="stat"><figcaption><h3>Findings by turn of the session</h3><p class="muted">Means over the turns the second reader checked, grouped by how many turns the narrator's session had applied (1st = a fresh narrator). If quality falls as context grows, the later rows find more, continuity most of all. Findings not marked count as taken; "Rejected" is the share the narrator turned down.${few}</p></figcaption>`
+    + `<table class="session-table"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${out}</table></figure>`;
+}
+
+function costQuality(A, ix, rows) {
+  const pos = sessionPos(rows);
+  const body = findingsChart(A, ix, rows, pos, 'reader', "What the second reader found",
+    'Findings on each turn\'s draft, by kind: filled if the narrator took it, hollow if it rejected it (faded: the turn predates the marks). A turn the reader skipped has no column.', READER_GROUPS)
+    + findingsChart(A, ix, rows, pos, 'tracker', 'What the tracker found',
+      'Where the chapter and the summary disagree about who and what ends up where, and tagged clues the chapter doesn\'t show (K-61): filled if taken, hollow if rejected.', TRACKER_GROUPS)
+    + sessionTable(rows, pos);
+  return body || '<figure class="stat"><figcaption><h3>What the second reader found</h3></figcaption><p class="muted small">No turn has a second-reader report yet.</p></figure>';
 }
 
 // ---------- debrief (after the game; I-16, K-44) ----------

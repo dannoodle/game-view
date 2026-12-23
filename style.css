@@ -319,3 +319,7 @@ svg.chart .tl-now { stroke:var(--gm); stroke-width:1; stroke-dasharray:2 2; }
   .icon-btn { width:38px; height:36px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+.session-table { font-size:12px; border-collapse:collapse; margin-top:6px; }
+.session-table th { text-align:right; font-weight:600; color:var(--muted); padding:3px 8px; border-bottom:1px solid var(--line); vertical-align:bottom; }
+.session-table td { text-align:right; padding:3px 8px; font-variant-numeric:tabular-nums; }
+.session-table th:first-child, .session-table td:first-child { text-align:left; }

@@ -1,0 +1,3238 @@
+{
+ "game": "ice_core_2_daniel_g1",
+ "title": "Ice Core 2 (Camp Tern)",
+ "turn": 30,
+ "time": "10:15",
+ "players": [
+  {
+   "id": "kit",
+   "name": "Kit Moran"
+  }
+ ],
+ "view": "player",
+ "player": "kit",
+ "nodes": [
+  {
+   "id": "boot-room",
+   "type": "location",
+   "name": "Boot Room",
+   "pos": {
+    "x": 0.0,
+    "y": -190.0
+   }
+  },
+  {
+   "id": "cold-lab",
+   "type": "location",
+   "name": "Cold Lab",
+   "pos": {
+    "x": 190.0,
+    "y": 310.0
+   }
+  },
+  {
+   "id": "crew-quarters",
+   "type": "location",
+   "name": "Crew Quarters",
+   "pos": {
+    "x": -240.0,
+    "y": -100.0
+   }
+  },
+  {
+   "id": "drill-site",
+   "type": "location",
+   "name": "Drill Site",
+   "pos": {
+    "x": -600.0,
+    "y": -290.0
+   }
+  },
+  {
+   "id": "engel-office",
+   "type": "location",
+   "name": "Engel's Office",
+   "pos": {
+    "x": 390.0,
+    "y": 30.0
+   }
+  },
+  {
+   "id": "fuel-store",
+   "type": "location",
+   "name": "Fuel Store",
+   "pos": {
+    "x": -540.0,
+    "y": 310.0
+   }
+  },
+  {
+   "id": "generator-shed",
+   "type": "location",
+   "name": "Generator Shed",
+   "pos": {
+    "x": -250.0,
+    "y": 250.0
+   }
+  },
+  {
+   "id": "main-hut",
+   "type": "location",
+   "name": "Main Hut",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "id": "mast",
+   "type": "location",
+   "name": "Mast",
+   "pos": {
+    "x": -620.0,
+    "y": -50.0
+   }
+  },
+  {
+   "id": "pantry",
+   "type": "location",
+   "name": "Pantry",
+   "pos": {
+    "x": 240.0,
+    "y": -100.0
+   }
+  },
+  {
+   "id": "radio-room",
+   "type": "location",
+   "name": "Radio Room",
+   "pos": {
+    "x": -380.0,
+    "y": 40.0
+   }
+  },
+  {
+   "id": "skiway",
+   "type": "location",
+   "name": "Skiway",
+   "pos": {
+    "x": 620.0,
+    "y": -300.0
+   }
+  },
+  {
+   "id": "tern-one",
+   "type": "location",
+   "name": "Tern One",
+   "pos": {
+    "x": 60.0,
+    "y": -510.0
+   }
+  },
+  {
+   "id": "toilet",
+   "type": "location",
+   "name": "Toilet",
+   "pos": {
+    "x": 330.0,
+    "y": 170.0
+   }
+  },
+  {
+   "id": "aki-lindqvist",
+   "type": "character",
+   "name": "Aki Lindqvist"
+  },
+  {
+   "id": "marit-engel",
+   "type": "character",
+   "name": "Marit Engel"
+  },
+  {
+   "id": "rasmus-holt",
+   "type": "character",
+   "name": "Rasmus Holt"
+  },
+  {
+   "id": "sam-okoye",
+   "type": "character",
+   "name": "Sam Okoye"
+  },
+  {
+   "id": "teddy-vance",
+   "type": "character",
+   "name": "Teddy Vance"
+  },
+  {
+   "id": "main-set",
+   "type": "item",
+   "name": "Main HF set"
+  },
+  {
+   "id": "logbook",
+   "type": "item",
+   "name": "Station logbook"
+  },
+  {
+   "id": "field-notebook",
+   "type": "item",
+   "name": "Engel's field notebook"
+  },
+  {
+   "id": "cold-lab-key",
+   "type": "item",
+   "name": "Cold lab key"
+  },
+  {
+   "id": "holt-receiver",
+   "type": "item",
+   "name": "Battery receiver"
+  },
+  {
+   "id": "lab-notebook",
+   "type": "item",
+   "name": "Aki's lab notebook"
+  },
+  {
+   "id": "skidoo-key",
+   "type": "item",
+   "name": "Skidoo key"
+  },
+  {
+   "id": "skidoo",
+   "type": "item",
+   "name": "Working skidoo"
+  },
+  {
+   "id": "snowcat",
+   "type": "item",
+   "name": "Snowcat"
+  },
+  {
+   "id": "kit",
+   "type": "player",
+   "name": "Kit Moran",
+   "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Station logbook\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
+  },
+  {
+   "id": "main-hut>toilet",
+   "type": "location",
+   "name": "Main Hut → Toilet",
+   "pos": {
+    "x": 165.0,
+    "y": 85.0
+   },
+   "route": [
+    "main-hut",
+    "toilet"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "boot-room",
+   "target": "drill-site",
+   "label": "guide rope, 300 m"
+  },
+  {
+   "source": "boot-room",
+   "target": "skiway",
+   "label": "flagged track, 600 m"
+  },
+  {
+   "source": "boot-room",
+   "target": "tern-one",
+   "label": "guide rope, 400 m (an old ruin)"
+  },
+  {
+   "source": "generator-shed",
+   "target": "fuel-store",
+   "label": "hand line outside, 40 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "boot-room",
+   "label": "door, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "crew-quarters",
+   "label": "curtained doorway, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "pantry",
+   "label": "door off the galley, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "toilet",
+   "label": "unheated trench, 15 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "radio-room",
+   "label": "door, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "engel-office",
+   "label": "door, 5 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "generator-shed",
+   "label": "snow trench, 40 m"
+  },
+  {
+   "source": "main-hut",
+   "target": "cold-lab",
+   "label": "snow trench, 70 m"
+  },
+  {
+   "source": "radio-room",
+   "target": "mast",
+   "label": "outside, 15 m"
+  }
+ ],
+ "playerState": {
+  "kit": {
+   "id": "kit",
+   "name": "Kit Moran",
+   "location": "main-hut",
+   "inventory": [
+    "Parka",
+    "Gloves",
+    "Headlamp",
+    "Multitool",
+    "Wristwatch",
+    "[[logbook|Station logbook]]"
+   ]
+  }
+ },
+ "knowledge": {
+  "kit": {
+   "known": [
+    "aki-lindqvist",
+    "boot-room",
+    "cold-lab",
+    "cold-lab-key",
+    "crew-quarters",
+    "drill-site",
+    "engel-office",
+    "field-notebook",
+    "fuel-store",
+    "generator-shed",
+    "holt-receiver",
+    "kit",
+    "lab-notebook",
+    "logbook",
+    "main-hut",
+    "main-hut>toilet",
+    "main-set",
+    "marit-engel",
+    "mast",
+    "pantry",
+    "radio-room",
+    "rasmus-holt",
+    "sam-okoye",
+    "skidoo",
+    "skidoo-key",
+    "skiway",
+    "snowcat",
+    "teddy-vance",
+    "tern-one",
+    "toilet"
+   ],
+   "last_at": {
+    "marit-engel": "main-hut",
+    "aki-lindqvist": "cold-lab",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
+    "teddy-vance": "main-hut",
+    "sam-okoye": "toilet",
+    "logbook": "main-hut",
+    "main-set": "radio-room",
+    "tern-one": "radio-room",
+    "snowcat": "main-hut",
+    "holt-receiver": "main-hut",
+    "cold-lab-key": "main-hut",
+    "lab-notebook": "main-hut",
+    "field-notebook": "main-hut",
+    "skidoo-key": "main-hut"
+   },
+   "visited": [
+    "boot-room",
+    "cold-lab",
+    "crew-quarters",
+    "drill-site",
+    "engel-office",
+    "fuel-store",
+    "generator-shed",
+    "main-hut",
+    "mast",
+    "pantry",
+    "radio-room",
+    "skiway",
+    "toilet"
+   ],
+   "last_seen": {
+    "marit-engel": 30,
+    "aki-lindqvist": 0,
+    "kit": 30,
+    "rasmus-holt": 30,
+    "teddy-vance": 30,
+    "sam-okoye": 30
+   },
+   "present": [
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "turn": 0,
+   "text": "It is Monday 14 February 1983 at Camp Tern on the Greenland ice sheet. A storm has blown for 2 days, with no flights possible.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "[[kit|Kit Moran]] (the player) is the station mechanic, in a second season. Comms upkeep is part of the job; [[sam-okoye|Okoye]] operates the set.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "Crew on station: [[marit-engel|Dr. Marit Engel]] (lead), [[sam-okoye|Sam Okoye]] (radio), [[teddy-vance|Teddy Vance]] (driller), [[rasmus-holt|Rasmus Holt]] (cook/medic).",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "On 7 Feb a core from about 2,000 m came up with a dark inclusion. [[marit-engel|Engel]] ordered that nobody mention it on the radio. [[aki-lindqvist|Aki Lindqvist]] has studied it in @[[cold-lab|the cold lab]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "aki-lindqvist",
+    "cold-lab"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "At dinner last night [[aki-lindqvist|Aki]] said the inclusion was warm to the touch in a minus-twenty room. Nobody has seen Aki since dinner; the bunk wasn't slept in.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "The [[main-set|main radio]] went dead overnight. [[sam-okoye|Okoye]] says the storm brought the mast down and it took the set with it. Camp missed the 07:00 sked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-set",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "The supply flight was due on Saturday 19 February. When camp goes quiet, Sondrestrom sends the Twin Otter as soon as the weather allows, about 40 minutes' flight. [[marit-engel|Engel]] forecasts the storm will break around midday.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "[[marit-engel|Engel]] has forbidden anyone to go outside until there's light to see by.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "The generator is running slightly fast: some time before breakfast a load dropped off it and hasn't come back.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "Breakfast in @[[main-hut|the main hut]]: [[kit|Kit]], [[rasmus-holt|Holt]], [[teddy-vance|Vance]]. [[sam-okoye|Okoye]] came in by the trench from the generator shed and stayed near the door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "rasmus-holt",
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 0,
+   "text": "[[marit-engel|Engel]] stands in the doorway of @[[engel-office|her office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[kit|Kit]] said aloud in @[[main-hut|the main hut]] that everyone should search for Aki at once. [[rasmus-holt|Holt]], [[teddy-vance|Vance]] and [[sam-okoye|Okoye]] heard it there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "main-hut",
+    "rasmus-holt",
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[marit-engel|Engel]] heard it from the doorway of @[[engel-office|her office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[marit-engel|Engel]] objected that it is dark and the storm kills in thirty minutes. [[teddy-vance|Vance]] answered that the snow trenches are roofed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[teddy-vance|Vance]] said [[aki-lindqvist|Aki]] went back to [[cold-lab|the cold lab]] after dinner, muttering about calling Sondrestrom about the core, and reminded [[marit-engel|Engel]] that she had banned any mention of the core on the radio.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "aki-lindqvist",
+    "cold-lab",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[cold-lab|The cold lab]] is locked. [[marit-engel|Engel]] carries its key, a brass key on string, and said she would go herself to secure the samples. [[rasmus-holt|Holt]] said nobody goes anywhere alone today.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab",
+    "marit-engel",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[sam-okoye|Okoye]] said the [[generator-shed|generator shed]] is empty, as he had just come from it, and offered to search the toilet trench and [[boot-room|the boot room]] and check the tag board.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "generator-shed",
+    "boot-room"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 1,
+   "text": "[[marit-engel|Engel]] asked [[kit|Kit]] to say who searches where.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "At [[kit|Kit]]'s request [[sam-okoye|Okoye]] checked the tag board in [[boot-room|the boot room]] and reported that [[aki-lindqvist|Aki]]'s tag is on LAB and everyone else's is on IN.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "boot-room",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[rasmus-holt|Holt]] said that if Aki has been in [[cold-lab|the cold lab]] since after dinner, that is ten hours at minus twenty.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[teddy-vance|Vance]], [[rasmus-holt|Holt]] and [[marit-engel|Engel]] got ready to search the cold lab together. Holt filled a thermos and took the first-aid bag. [[marit-engel|Engel]] said she was not proposing to go alone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[sam-okoye|Okoye]] proposed that he and [[kit|Kit]] search [[crew-quarters|the crew quarters]] and the toilet trench together while the others take the lab.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "kit",
+    "crew-quarters"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[marit-engel|Engel]] waits with the key at the mouth of the lab trench by the galley in @[[main-hut|the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 2,
+   "text": "[[teddy-vance|Vance]] and [[rasmus-holt|Holt]] are getting ready by the table and the stove in @[[main-hut|the main hut]], with [[kit|Kit]]. [[sam-okoye|Okoye]] stands in the main hut's doorway to the boot room, half in the cold.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "main-hut",
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[kit|Kit]] said everyone should stay together and go to [[cold-lab|the cold lab]], and told [[sam-okoye|Okoye]] he could look round the main hut but not go far.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "cold-lab",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[sam-okoye|Okoye]] said he would search the quarters and the pantry, and stayed behind in @[[main-hut|the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]] went down the lab trench together. Halfway along, one bulkhead lamp is smashed: its wire cage bent in on the glass.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "The cold lab door was shut on its night latch, which locks itself when the door closes and opens from inside with the knob. [[marit-engel|Engel]] opened it from outside with her brass key.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "Inside @[[cold-lab|the cold lab]], with [[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]]: the work lamps are on, all aimed at the cradle. Core 83-7 lies in two halves, split outward from inside, and the dark inclusion is gone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab",
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[aki-lindqvist|Aki]] lies dead behind the last core rack, in a parka zipped to the chin. The body lies too flat in places and not flat enough in others. There is no blood anywhere.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[rasmus-holt|Holt]] said: 'I have seen people dead of the cold. This is not that.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[marit-engel|Engel]] put her hand on [[lab-notebook|Aki's notebook]], open on the bench. [[teddy-vance|Vance]] told her to put it down.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "lab-notebook",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 3,
+   "text": "[[kit|Kit]] registers that the core split the way a pipe bursts in a frost: pushed apart from inside.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "In @[[cold-lab|the cold lab]], with [[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]]: Vance said Aki wanted to call Sondrestrom about the find, Engel said no, Aki is now dead in a room she holds the key to, and the first thing she did was go for the notes.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab",
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[teddy-vance|Vance]] tried the inside knob of the lab door: it works the latch freely. He stands at the door, where [[marit-engel|Engel]] would have to pass him, and asked who else has a key.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[marit-engel|Engel]] said nobody else has a key, and asked whether Vance meant to arrest her himself or wait for the plane.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[rasmus-holt|Holt]] covered [[aki-lindqvist|Aki]] with a tarpaulin and said everyone should go back to the main hut together and talk where it's warm.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 4,
+   "text": "[[marit-engel|Engel]] picked up [[lab-notebook|Aki's notebook]] and holds it to her chest. She told [[kit|Kit]] it is evidence and won't be passed round a mess table.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "lab-notebook",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "In @[[cold-lab|the cold lab]], with [[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]]: Kit asked Engel to share the notebook and what she knows about the core, saying nobody was accusing anyone. [[teddy-vance|Vance]] eased off the door and said 'nobody's accusing; so read it.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "cold-lab",
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [
+    "cold-lab"
+   ],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[marit-engel|Engel]] said core section 83-7 held something at 2,040 m that was neither ice nor rock: fibrous, dark, organic as far as she and Aki could tell, frozen about 100,000 years. She asked for radio silence because anything on an open channel is heard by every station, ship and newspaper, and the find would no longer be theirs. She said that is all she knows.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "[[marit-engel|Engel]] read [[lab-notebook|Aki's notebook]] aloud. 8 Feb: inclusion logged at 2,040 m, dark, fibrous, about 4 cm, not mineral. 10 Feb: surface −11 °C at ambient −20; probe swapped, same reading. 12 Feb: −6; 'M.E. says nothing on the radio. I don't like it. Filmed it.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "lab-notebook"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 5,
+   "text": "The last entry, 13 Feb 21:40: 'Warm to the touch at −20. Not the probe. I'm calling Sondrestrom tonight whatever M. says. Sam's on the late sked, he can' and it stops mid-sentence. Engel showed the page to everyone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[marit-engel|Engel]] said nobody goes back into [[cold-lab|the cold lab]]: it stays shut and she keeps the key. The party left [[aki-lindqvist|Aki]] under the tarpaulin; the door latched behind them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab",
+    "aki-lindqvist"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]] walked back up the trench to @[[main-hut|the main hut]]. [[sam-okoye|Okoye]] was waiting at the hut end of the trench with two mugs of tea.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "main-hut",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[kit|Kit]] told [[sam-okoye|Okoye]] that Aki is dead behind the last rack, and not from the cold. Okoye set one mug down on the shelf by the trench door and said Aki had been knitting him socks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[teddy-vance|Vance]] told [[sam-okoye|Okoye]] the notebook says Aki was coming to him on the late sked. Okoye said Aki never came: he made the eleven o'clock sked, it was quiet and fine, he signed off and went to bed, and he would have put the call through.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[rasmus-holt|Holt]] stands with his back to the stove, saying nothing.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 6,
+   "text": "[[sam-okoye|Okoye]] offered [[marit-engel|Engel]] the other mug and asked her for a word in her office, just the two of them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] asked [[sam-okoye|Okoye]] what he wanted with [[marit-engel|Engel]] that he couldn't say in front of everyone. Okoye said he only wanted to check she was all right without everyone watching: 'Nothing that can't wait.'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "sam-okoye",
+    "marit-engel"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[marit-engel|Engel]] took the mug of tea from [[sam-okoye|Okoye]] and held it without drinking. She said she will write down exactly what was found in the lab, in her office with the door shut, and that [[teddy-vance|Vance]] may sit outside if he likes. Vance said he might.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[sam-okoye|Okoye]] moved away from the galley to lean in the boot room doorway, where the draught comes under, and asked Kit, 'We good?'",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 7,
+   "text": "[[rasmus-holt|Holt]] is at the stove, reaching for the urn and a clean mug.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 8,
+   "text": "[[kit|Kit]] recalls that the camp's portable video camera records onto Betamax cassettes, and that all the camp's tapes are kept with the Betamax deck and monitor in [[radio-room|the radio room]]. He doesn't know where Aki kept their tape.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "radio-room"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] asked whether anyone knew where Aki's video tape might be, and said he would check the radio and then the generator.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[marit-engel|Engel]] said Aki filmed the core on 12 Feb with the camp camera, with her and [[sam-okoye|Sam]] there; she does not know where Aki put the tape.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[sam-okoye|Okoye]] said every tape on the station is in [[radio-room|the radio room]] and offered to go through them while Kit looks at the set.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "radio-room"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[marit-engel|Engel]] shut herself into @[[engel-office|her office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[teddy-vance|Vance]] set a chair in front of Engel's office door and sat on it. [[rasmus-holt|Holt]] stayed at the stove. Both are in @[[main-hut|the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "In @[[radio-room|the radio room]], with [[kit|Kit]] and [[sam-okoye|Okoye]]: Okoye is taking the tapes down one by one from the shelf under the window and reading the spines.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room",
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 9,
+   "text": "[[kit|Kit]] examined the [[main-set|main HF set]]: the finals and tubes are sound; the wiring loom is scorched for a hand's width. Under the sleeving the copper ends are bright, flat and square: cut with side cutters, then burned. Thirty leads, all the same; about a day to rewire.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "main-set"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "In @[[radio-room|the radio room]], with [[kit|Kit]] and [[sam-okoye|Okoye]]: Kit agreed the set looked cooked and asked whether anyone else had been in the room. Okoye said only him: it's his room, and nobody comes in unless the western is on.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room",
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[sam-okoye|Okoye]] said he heard the mast go at about three, came in in his socks, found the set smoking, pulled the plug, opened the window a crack, logged it and went back to bed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 10,
+   "text": "[[sam-okoye|Okoye]] went through the tape boxes by their spines (westerns, a musical, the nature film, the cup final) and stacked them, finding nothing marked as Aki's. He suggested Aki kept the tape in the lab or their bunk, and offered to search Aki's bunk.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "In @[[radio-room|the radio room]], [[kit|Kit]] asked [[sam-okoye|Okoye]] for the [[logbook|station logbook]]. Okoye asked what for, held it shut a moment, then opened it at the last page and handed it over. Kit has it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room",
+    "kit",
+    "sam-okoye",
+    "logbook"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "The [[logbook|logbook]] has five lines a day, one per sked. The left-hand page, down to 8 Feb, is in [[sam-okoye|Okoye]]'s fast scrawl; the right-hand page, from 9 Feb, is in small square block capitals.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "logbook",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "The last lines in the [[logbook|logbook]]: 13 Feb 1100, 1500 and 1900, all well; then 14 Feb, mast down 0310. Nothing is written between the last two, or after.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "logbook"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 11,
+   "text": "[[sam-okoye|Okoye]] is at the mess door of @[[radio-room|the radio room]], hand on the latch, offering to search Aki's bunk alone for five minutes, and asked [[kit|Kit]] whether there was something in the book he wanted to ask about.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "radio-room",
+    "kit"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[kit|Kit]] and [[sam-okoye|Okoye]] left the radio room together for @[[main-hut|the main hut]]. Kit brought the [[logbook|logbook]] under his arm and didn't answer Okoye's question about it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye",
+    "main-hut",
+    "logbook"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] told [[teddy-vance|Vance]] and [[rasmus-holt|Holt]] that the radio is useless. He didn't say why, or how long a repair would take.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[sam-okoye|Okoye]] said the set is cooked and the mast is down, that Sondrestrom missed them at seven and will fly the minute the storm blows out, and that all they need do is sit tight. He stands by the curtain to the crew quarters.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[rasmus-holt|Holt]] asked [[sam-okoye|Okoye]] whether there was nothing he could do about it. Okoye said he only talks on the thing. Holt said 'Hm' and looked at Engel's door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[teddy-vance|Vance]] asked [[kit|Kit]] whether he can fix it and how long it will take.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 12,
+   "text": "[[marit-engel|Engel]] opened her door and stands in the doorway of @[[engel-office|her office]], pen in hand. She asked Kit the same thing: how long?",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[kit|Kit]] led [[marit-engel|Engel]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]] and [[sam-okoye|Okoye]] into @[[radio-room|the radio room]] and showed them a cut lead on the [[main-set|main set]]. Okoye came in last and stands against the door frame. Engel shut her office door behind her.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "sam-okoye",
+    "radio-room",
+    "main-set"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[teddy-vance|Vance]] peeled back two more leads and said they were cut, not burned through, then lit afterwards, and that putting them back is more than a day's work.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[sam-okoye|Okoye]] said he found the set smoking, that anybody could come into the radio room because there is no lock, and that he was asleep until the mast went.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[teddy-vance|Vance]] said side cutters did it: there is a pair in his drill box, a pair in the shed and a pair on Kit's multitool. He looked at Engel and said somebody didn't want a call going out.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[marit-engel|Engel]] said she asked for silence on one subject, not to be cut off with a dead colleague. She asked Kit what exactly they should tell Sondrestrom when there is a radio.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 13,
+   "text": "[[teddy-vance|Vance]] would tell Sondrestrom that somebody here killed Aki, and to come and get them out. [[sam-okoye|Okoye]] said they're coming anyway. [[rasmus-holt|Holt]] said he would like to hear Kit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "In @[[radio-room|the radio room]], in front of [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]], [[kit|Kit]] told [[sam-okoye|Okoye]] that his story of a fried set doesn't add up: it was made to look fried, and he would have seen anyone else in there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[sam-okoye|Okoye]] said he made the eleven o'clock sked, turned in, and slept until the mast woke him at three; he saw a smoking set and thought it was the storm.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[sam-okoye|Okoye]] told everyone that [[kit|Kit]] had agreed half an hour ago that the set was cooked and never said it was cut, then asked for the logbook, and that Kit has been strange with him all morning. [[teddy-vance|Vance]] asked Kit whether he knew then.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "kit",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[sam-okoye|Okoye]] opened the door and stands across the sill, one boot in the mess, saying he will go and sit on his bunk. He asked [[marit-engel|Engel]] to come and find him when she has a minute.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 14,
+   "text": "[[rasmus-holt|Holt]] said nobody goes off alone today. [[sam-okoye|Okoye]] asked who is going to stop him.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 15,
+   "text": "In @[[radio-room|the radio room]], [[kit|Kit]] apologised to [[sam-okoye|Okoye]] for misunderstanding the timeline and asked for open talk, all together. Okoye accepted it, came back in and stands against the closed door. Kit never answered [[teddy-vance|Vance]]'s question about when he knew of the cut wires.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room",
+    "kit",
+    "sam-okoye",
+    "teddy-vance"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 15,
+   "text": "[[kit|Kit]] asked [[marit-engel|Engel]] in front of everyone whether she cut the radio. She said no: she forbade one subject and everyone obeyed, and she didn't believe Aki would call until she read the notebook aloud. She was hurt to be asked.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 15,
+   "text": "[[rasmus-holt|Holt]] said there is another radio, an old army set, at [[tern-one|Tern One]], the old hut 400 m up the north rope. He lived there once: it is dry and has a heater. He said [[sam-okoye|Okoye]] looks in on it every month.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "tern-one",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 15,
+   "text": "[[kit|Kit]] recalls that in his first week [[sam-okoye|Sam]] told him the roof was gone from the old hut up the north rope, and to stay out.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 15,
+   "text": "[[sam-okoye|Okoye]] called the Tern One set a museum piece and said they would lose somebody getting there in this storm. [[marit-engel|Engel]] said nothing about it. [[teddy-vance|Vance]] thought everybody knew.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "marit-engel",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 16,
+   "text": "[[kit|Kit]] looked at [[rasmus-holt|Holt]]'s hands in @[[radio-room|the radio room]]: steady, with old oven burns, and soot on the right one from resting it on the [[main-set|main set]]. Nothing else unusual.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt",
+    "radio-room",
+    "main-set"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "In @[[radio-room|the radio room]], in front of [[marit-engel|Engel]], [[teddy-vance|Vance]] and [[rasmus-holt|Holt]], [[kit|Kit]] told [[sam-okoye|Okoye]] that he had said the roof of [[tern-one|Tern One]] was gone. Okoye admitted it: he says he tells all the new men that, to keep them from wandering up the rope. Holt said he never heard him tell anybody that.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "radio-room",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "kit",
+    "sam-okoye",
+    "tern-one"
+   ],
+   "at": [
+    "radio-room"
+   ],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "[[teddy-vance|Vance]] asked [[sam-okoye|Okoye]] why he kept quiet about the other set this morning. Okoye raised his voice: he knew one of them would want to go out in the storm, and he meant to say when it eased.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 17,
+   "text": "[[sam-okoye|Okoye]] offered to go up the rope to [[tern-one|Tern One]] with only [[kit|Kit]], a radio man and a mechanic. [[teddy-vance|Vance]] said he goes where Okoye goes. [[marit-engel|Engel]] said nothing.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "tern-one",
+    "kit",
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[kit|Kit]] gave [[sam-okoye|Okoye]] a playful punch on the arm over the roof story, and told everyone there is no need to rush out: the plane is coming, so get the gear together, warm up the vehicles and put the kettle on. Okoye took it as peace.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "Everyone moved back into @[[main-hut|the main hut]]: [[kit|Kit]], [[marit-engel|Engel]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]] and [[sam-okoye|Okoye]]. Holt put the kettle on the stove.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "teddy-vance",
+    "rasmus-holt",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[sam-okoye|Okoye]] offered to help [[marit-engel|Engel]] box up her papers and samples while Kit sees to the engines. She stands at her office door and hasn't answered yes or no; she said she had not planned to start until later, and looked at Kit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 18,
+   "text": "[[teddy-vance|Vance]] is angry that Kit is dropping the other radio. He took Kit's sleeve and said, low, that he will come to [[generator-shed|the shed]] with him and wants to know what he is playing at.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "generator-shed"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] gathered the mugs and took them to [[rasmus-holt|Holt]] at the stove. The one [[sam-okoye|Okoye]] set down by the trench door an hour ago was still full, skinned with ice. Holt emptied it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "rasmus-holt",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[kit|Kit]] told [[rasmus-holt|Holt]] quietly that he is with him, that he doesn't know what is going on and that they need to be careful and prepared, and asked if he was all right. Holt said no, and thanked him for asking. His daughter is to be married on 20 March.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[rasmus-holt|Holt]] told Kit in confidence that on Friday 11 Feb [[marit-engel|Engel]] walked up the north rope alone and came back after an hour with a little tin, about the size of a tobacco tin, and never mentioned it. There is nothing up that rope but [[tern-one|the old hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "marit-engel",
+    "tern-one"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[marit-engel|Engel]] turned down Okoye's help and shut herself into @[[engel-office|her office]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "engel-office"
+   ],
+   "at": [
+    "engel-office"
+   ],
+   "from": []
+  },
+  {
+   "turn": 19,
+   "text": "[[sam-okoye|Okoye]] waited beside Engel's door in @[[main-hut|the main hut]], then knocked and asked her for one thing that won't take a second. [[teddy-vance|Vance]] is standing by the table, waiting to go to the shed with Kit.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-hut",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[rasmus-holt|Holt]] took two mugs of tea across @[[main-hut|the main hut]] to Engel's door, meaning to drink his there with her. [[sam-okoye|Okoye]] had to stand back from the door to let him by.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "main-hut",
+    "sam-okoye"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[kit|Kit]] and [[teddy-vance|Vance]] went down the trench to @[[generator-shed|the generator shed]] and shut the door. Nobody can hear them over the generator. Vance asked what Kit was playing at, telling everyone to wait for the plane.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "generator-shed"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "In [[generator-shed|the shed]] all three block-heater switches are off, though [[kit|Kit]] leaves them on day and night. The [[snowcat|snowcat]] and both skidoos are stone cold: about 20 minutes to warm.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed",
+    "kit",
+    "snowcat"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "The key to the [[skidoo|working skidoo]] is gone from its hook. [[kit|Kit]] hung it there himself last night. The snowcat's key and the dead skidoo's are in place.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "skidoo",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "The day tank in [[generator-shed|the shed]] hasn't been pumped this morning: there is an hour's fuel in it, or a bit more.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 20,
+   "text": "[[teddy-vance|Vance]] pointed at the empty hook and asked [[kit|Kit]] whether he had lent the key to somebody.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "[[kit|Kit]] knows the day tank feeds the generator. He fills it by hand from the drums in the [[fuel-store|fuel store]] every morning, about a quarter of an hour's work, and hasn't today. It runs dry at about half past ten, and then the generator stops, with the lights and fans.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "fuel-store"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "In @[[generator-shed|the shed]], [[kit|Kit]] told [[teddy-vance|Vance]] that he left the skidoo key on its hook last night, that someone is messing with the camp, that this is why he didn't want everyone rushing outside, and that he doesn't know who they can trust.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed",
+    "kit",
+    "teddy-vance"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "[[teddy-vance|Vance]] accepted Kit's reason for playing along in front of the others. He said nobody switches off three heaters by accident, and turned out his own pockets on the workbench to show he hasn't got the key.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "[[teddy-vance|Vance]] said [[rasmus-holt|Holt]] has an old battery receiver on the galley shelf that can listen but not talk back, and expects him to try it for the weather once he has had his tea.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 21,
+   "text": "[[teddy-vance|Vance]] wants everyone in the main hut to turn out their pockets on the table, [[marit-engel|Engel]] first. He has a hand on the shed door and is waiting for Kit's answer.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[kit|Kit]] agreed with [[teddy-vance|Vance]] that everyone should turn out their pockets, once the fuel is done.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[kit|Kit]] switched all three block heaters back on in @[[generator-shed|the shed]] at about 09:29. The generator dropped back to its usual note.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "generator-shed"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "[[kit|Kit]] and [[teddy-vance|Vance]] went along the hand line to the [[fuel-store|fuel store]] together, freed the frozen pump handle and filled the day tank, taking turns. It's full.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "fuel-store"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "Back in @[[generator-shed|the shed]], [[teddy-vance|Vance]] told [[kit|Kit]] he hasn't slept since Wednesday and doesn't want to be asked about it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed",
+    "teddy-vance",
+    "kit"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 22,
+   "text": "The [[snowcat|snowcat]] in @[[generator-shed|the shed]] is nearly warm. Diesel is dripping from under its engine: a patch the size of a saucer that wasn't there before the heaters went on.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "snowcat",
+    "generator-shed"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "In @[[generator-shed|the shed]], [[kit|Kit]] showed [[teddy-vance|Vance]] the leak and traced it to the [[snowcat|snowcat]]'s fuel line: the nut at the pump is finger-loose, and the lock wire Kit put on in the autumn has been cut with side cutters.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "generator-shed",
+    "kit",
+    "teddy-vance",
+    "snowcat"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "[[kit|Kit]] told [[teddy-vance|Vance]] that the [[snowcat|snowcat]] would have started, run for a few minutes and then died wherever it had got to. The repair is about a quarter of an hour.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "snowcat"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "[[sam-okoye|Okoye]] came to the trench door of @[[generator-shed|the shed]] and stopped on the sill. He saw the hood up and asked what is wrong with the snowcat.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "generator-shed"
+   ],
+   "at": [
+    "generator-shed"
+   ],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "[[sam-okoye|Okoye]] says [[rasmus-holt|Holt]] has picked up Sondrestrom on the old receiver: Delgado, who can't hear them, says a plane is standing by for the first break in the weather and they should be ready.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 23,
+   "text": "By Okoye's account, [[marit-engel|Engel]] has come out of her office to listen in @[[main-hut|the main hut]] with [[rasmus-holt|Holt]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[kit|Kit]] told [[sam-okoye|Okoye]] that the snowcat had just a small leak, and sent him back ahead of them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "Alone with [[teddy-vance|Vance]] in [[generator-shed|the shed]], [[kit|Kit]] called the cut lock wire more sabotage and said he has never seen [[sam-okoye|Okoye]] look so happy. Vance put it down to going home, but agreed it's a lot of teeth for a day when Aki is dead.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "generator-shed",
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[kit|Kit]] and [[teddy-vance|Vance]] came back to @[[main-hut|the main hut]]. Delgado's voice had already faded from the [[holt-receiver|receiver]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "main-hut",
+    "holt-receiver"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "In @[[main-hut|the main hut]], [[teddy-vance|Vance]] had everyone turn out their pockets. [[rasmus-holt|Holt]] had nothing of note. [[marit-engel|Engel]] put down the [[cold-lab-key|cold lab key]], [[lab-notebook|Aki's notebook]] and a [[field-notebook|field notebook]] of her own, and kept two fingers on that one.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel",
+    "cold-lab-key",
+    "lab-notebook",
+    "field-notebook"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[sam-okoye|Okoye]] put the [[skidoo-key|skidoo key]] on the table in @[[main-hut|the main hut]] himself. He says he took it this morning so that nobody would ride for help and die, and that he forgot to say.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "skidoo-key",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 24,
+   "text": "[[teddy-vance|Vance]] asked [[sam-okoye|Okoye]] about the heaters and the fuel line, in front of everyone. Okoye asked what fuel line, and reminded [[kit|Kit]] that he had called it a small leak.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] told [[marit-engel|Engel]], [[rasmus-holt|Holt]], [[teddy-vance|Vance]] and [[sam-okoye|Okoye]] that the [[snowcat|snowcat]]'s leak was made on purpose and would have stranded whoever drove it, and that with the heaters it means someone didn't want them using the vehicles either.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance",
+    "sam-okoye",
+    "snowcat"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[marit-engel|Engel]] asked why anybody would want them to stay where they are, when a plane is coming to take them away. Nobody had an answer.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[sam-okoye|Okoye]] says he took the key and never touched the [[snowcat|snowcat]]. He told everyone that [[kit|Kit]] had smiled and called it a small leak, and asked what else Kit hasn't told them.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "snowcat",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[rasmus-holt|Holt]] says nobody is to go off alone any more today. He put a hot coffee in front of [[sam-okoye|Okoye]], who moved it aside.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[marit-engel|Engel]] is gathering up her notebooks and the cold lab key, and means to lock herself in her office for ten minutes to think.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[sam-okoye|Okoye]] wants to go to the [[toilet|toilet]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "toilet"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 25,
+   "text": "[[teddy-vance|Vance]] stands in front of the door to the toilet trench in @[[main-hut|the main hut]] and says he will go along with [[sam-okoye|Okoye]]. Okoye asked [[kit|Kit]] to call him off.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "main-hut",
+    "sam-okoye",
+    "kit"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "[[kit|Kit]] told [[teddy-vance|Vance]] to let [[sam-okoye|Okoye]] go, and signed with a look that they need to talk without him. Vance, [[rasmus-holt|Holt]] and [[marit-engel|Engel]] all understood.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "sam-okoye",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "[[sam-okoye|Okoye]] went alone through the door to @[[main-hut>toilet|the toilet trench]], in his jumper.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-hut>toilet"
+   ],
+   "at": [
+    "main-hut>toilet"
+   ],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "[[marit-engel|Engel]] stopped at her office door in @[[main-hut|the main hut]] with the key in the lock, to hear what [[kit|Kit]] has to say. [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] are at the table with him. Holt gives them three or four minutes.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "main-hut",
+    "kit",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 26,
+   "text": "The [[toilet|toilet]]'s bolt is stiff and loud enough to hear in the main hut. [[teddy-vance|Vance]] hasn't heard it go home.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "toilet",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 27,
+   "text": "[[kit|Kit]] didn't hear the [[toilet|toilet]] bolt either, and [[sam-okoye|Okoye]] has had time to get there.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "toilet",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[kit|Kit]] opened the trench door quietly, and found someone standing just behind it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[sam-okoye|Okoye]] was behind the door in @[[main-hut>toilet|the toilet trench]]. He hadn't gone on to the cubicle.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "main-hut>toilet"
+   ],
+   "at": [
+    "main-hut>toilet"
+   ],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[teddy-vance|Vance]] is at Kit's shoulder in @[[main-hut|the main hut]], by the open trench door.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "In the trench light, at fifteen below, Kit's breath and [[teddy-vance|Vance]]'s showed white. Kit could see [[sam-okoye|Okoye]] perfectly clearly while he talked. Okoye's bare hands were steady.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 28,
+   "text": "[[sam-okoye|Okoye]] admitted he had stopped to listen, and says he heard only [[teddy-vance|Vance]] talking about a bolt. He wants to come back in. [[kit|Kit]] is standing in the doorway, in his way.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "teddy-vance",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "[[kit|Kit]] asked [[sam-okoye|Okoye]] whether he didn't need the toilet any more. Okoye said he'd gone off the idea.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "[[kit|Kit]] saw that [[sam-okoye|Okoye]]'s breath doesn't show when he talks, at fifteen below in the trench.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "[[sam-okoye|Okoye]] saw from [[kit|Kit]]'s face that something was wrong, and pulled the neck of his jumper up over his mouth and nose. He said, very low, that it's him.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 29,
+   "text": "In @[[main-hut|the main hut]], [[teddy-vance|Vance]], at Kit's shoulder, asked why Okoye isn't shaking. [[rasmus-holt|Holt]] has come partway across the room and is asking what is wrong.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "teddy-vance",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[kit|Kit]] blew out a cloud of breath and asked [[sam-okoye|Okoye]] to do the same. Okoye refused.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[teddy-vance|Vance]] dragged [[sam-okoye|Okoye]]'s collar down. When Okoye shouted, no breath showed. [[kit|Kit]], Vance, [[rasmus-holt|Holt]] and [[marit-engel|Engel]] all saw it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye",
+    "kit",
+    "rasmus-holt",
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[teddy-vance|Vance]] let go of [[sam-okoye|Okoye]] as if burned: he says something moved under the wool.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "sam-okoye"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[sam-okoye|Okoye]] put out the light in the trench and shut himself in @[[toilet|the toilet]]. The bolt went home.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "sam-okoye",
+    "toilet"
+   ],
+   "at": [
+    "toilet"
+   ],
+   "from": []
+  },
+  {
+   "turn": 30,
+   "text": "[[kit|Kit]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]] and [[marit-engel|Engel]] are at the trench door in @[[main-hut|the main hut]]. Engel has dropped her notebooks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "rasmus-holt",
+    "marit-engel",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  }
+ ],
+ "clock": [
+  {
+   "turn": 1,
+   "time": "07:45",
+   "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 2,
+   "time": "07:49",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 3,
+   "time": "07:58",
+   "elapsed": 9.0,
+   "unit": "min"
+  },
+  {
+   "turn": 4,
+   "time": "08:06",
+   "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 5,
+   "time": "08:13",
+   "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 6,
+   "time": "08:21",
+   "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 7,
+   "time": "08:25",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 8,
+   "time": "08:25",
+   "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 9,
+   "time": "08:37",
+   "elapsed": 12.0,
+   "unit": "min"
+  },
+  {
+   "turn": 10,
+   "time": "08:41",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 11,
+   "time": "08:45",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 12,
+   "time": "08:49",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 13,
+   "time": "08:56",
+   "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 14,
+   "time": "08:59",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 15,
+   "time": "09:05",
+   "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 16,
+   "time": "09:05",
+   "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 17,
+   "time": "09:08",
+   "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 18,
+   "time": "09:13",
+   "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 19,
+   "time": "09:18",
+   "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 20,
+   "time": "09:24",
+   "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 21,
+   "time": "09:28",
+   "elapsed": 4.0,
+   "unit": "min"
+  },
+  {
+   "turn": 22,
+   "time": "09:46",
+   "elapsed": 18.0,
+   "unit": "min"
+  },
+  {
+   "turn": 23,
+   "time": "09:53",
+   "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 24,
+   "time": "10:04",
+   "elapsed": 11.0,
+   "unit": "min"
+  },
+  {
+   "turn": 25,
+   "time": "10:09",
+   "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 26,
+   "time": "10:11",
+   "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 27,
+   "time": "10:11",
+   "elapsed": 0.0,
+   "unit": "min"
+  },
+  {
+   "turn": 28,
+   "time": "10:12",
+   "elapsed": 1.0,
+   "unit": "min"
+  },
+  {
+   "turn": 29,
+   "time": "10:13",
+   "elapsed": 1.0,
+   "unit": "min"
+  },
+  {
+   "turn": 30,
+   "time": "10:15",
+   "elapsed": 2.0,
+   "unit": "min"
+  }
+ ],
+ "transcript": [
+  {
+   "turn": 0,
+   "moves": {},
+   "narrations": {
+    "kit": "# Turn 000: A Shade Fast\n\n## Briefing\n\n**Camp Tern, Greenland ice sheet. Monday 14 February 1983.**\n\nYou are **Kit Moran**, the station mechanic, in your second season on the ice. You keep the machines alive: the generator, the snowcat, the skidoos and the drill rig. The radio is part of that job too. Sam Okoye operates the set, but when it breaks, you fix it.\n\n**The situation.** A storm has pinned the camp down for two days. Outside it's −35 °C, you can see a few metres, and thirty minutes without shelter will kill you. Overnight, two things went wrong. The main radio died, and Aki Lindqvist, the core technician, vanished.\n\n**What you know that matters.**\n- A week ago the drill brought up a core from 2,000 metres with a dark knot of something frozen inside it. Dr. Engel, the station lead, called it an *inclusion* and ordered that nobody mention it on the radio. Aki has been studying it in the cold lab ever since, and at dinner last night said the thing was *warm to the touch*, in a room kept at minus twenty.\n- The supply flight isn't due until Saturday. But when Camp Tern goes quiet, Sondrestrom doesn't wait. They'll send the Twin Otter as soon as the weather allows, expecting an emergency. Engel's forecast is that the storm breaks around midday, and it's a forty-minute flight.\n\n**Your aim.** Find out what happened to Aki. And before that plane lands, decide what Sondrestrom needs to know, and find a way to tell them. You've lived with the other four in a few prefab huts all winter. Not all of them may be telling you the truth.\n\nYou can try anything. Looking, asking and examining are quick; travel, repairs and searches take real time. Three kinds of question are free and take no time; start a line of your move with **Look:** for what you can see at a glance, **Think:** for what you know or remember, or **GM:** to ask what something in the story means. Say what you're after: a line starting **Plan:** tells the narrator what you intend or suspect, and nobody in the story hears it.\n\n---\n\nThe generator is running a shade fast.\n\nNobody else at the table has noticed. You have, because keeping it alive is your job and this is your second winter of listening to it. Some time before breakfast a load came off the line. It hasn't come back on.\n\nThe wall clock says 07:40, four minutes slow as always. Outside it's black, and the wind leans on the hut like something trying the door.\n\n\"Lindqvist's bunk wasn't slept in,\" Vance says. His elbows are planted either side of a full plate. \"Nobody's seen Aki since dinner.\"\n\n\"Nobody goes outside until there's light to see by.\" Engel is in the doorway of her office with her arms folded. \"I'm not losing two people.\"\n\n\"Then we call it in,\" Holt says from the stove. \"Someone is missing. We tell Sondrestrom.\"\n\n\"Can't.\" Okoye has come up the trench from the generator shed. He stops just inside the door and stays there, wiping his hands on a rag. \"Mast came down in the night and the set went with it. She's dead, man. Fried. We already missed the seven o'clock.\" He finds you across the room and gives you a tired grin. \"Which is kind of the good news. Camp goes quiet, they don't wait for Saturday. They send the Otter the minute this blows out. We sit tight, we stay warm, we go home.\"\n\nVance nods. It's the first thing anyone has agreed on in a week.\n\nHolt looks as if he might add something. He looks at Engel instead, then turns an egg that didn't need turning, and sets the plate in front of you.\n\nSomewhere under the floor the ice cracks, one long low groan that comes up through your boots. Everybody waits for it to finish.\n\n*What do you do?*\n"
+   }
+  },
+  {
+   "turn": 1,
+   "moves": {
+    "kit": "# Move: Kit, Turn 001\n\nSay that I think we should all search immediately as Aki might be needing help\n"
+   },
+   "narrations": {
+    "kit": "# Turn 001: Who Has the Key\n\nThe groan dies away under the floor.\n\n\"We search,\" you say. \"Now. All of us. If Aki's hurt somewhere, every hour counts.\"\n\nHolt sets the pan off the heat before you've finished. He doesn't argue. He just starts untying his apron.\n\n\"Search where, exactly?\" Engel hasn't moved from the doorway. \"It's black out there. Thirty minutes and we're carrying two people in, not one.\"\n\n\"Who said outside?\" Vance shoves his chair back, and it scrapes the boards. \"The trenches are roofed. And Aki went back to the lab after dinner. I heard them. Aki was muttering about calling Sondrestrom about the core.\" He looks straight at Engel. \"And you told us all not to say a word about it on the radio.\"\n\nFor a moment the only sound is the wind working at the wall.\n\n\"The lab is locked,\" Engel says.\n\n\"Yeah. And you've got the key.\"\n\nShe takes it out of her cardigan pocket, a single brass key on a loop of string, and closes her hand round it. \"Then I'll go. The samples need securing anyway.\"\n\n\"Not alone, you won't,\" Holt says quietly, folding the apron over the rail. \"Nobody goes anywhere alone today.\"\n\n\"Yeah, course. Kit's right.\" Okoye is still by the door, the rag balled in his fist. He's quick, almost cheerful. \"Shed's empty, I've just come from there. Nothing in it but the genny. I'll do the toilet trench and the boot room, and check the tag board on the way.\" The brass tags by the north door, one each, hung on IN, SHED, LAB or OUT. He's already half turned to go.\n\nThe generator drones on under everything, still that shade too fast.\n\nEngel looks at you over the heads of the others, the key in her fist.\n\n\"Well, Moran? You started this. Who goes where?\"\n"
+   }
+  },
+  {
+   "turn": 2,
+   "moves": {
+    "kit": "# Move: daniel, Turn 002\n\nCheck the tags now Okoye before anyone goes anywhere, seems Aki was last in the lab - what do the tags say?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 002: One Tag on LAB\n\n\"Sam. Check the tags first, before anyone goes anywhere.\"\n\n\"On it.\" Okoye ducks through into the boot room and leaves the door open behind him. Cold rolls in along the floor, around your ankles, and the hut's warm fug thins at once. You hear his boots on the grating and the brass tags chime against their nails as he runs a hand along the board.\n\nA pause, longer than reading five names should take.\n\n\"Aki's on LAB.\" His voice comes back flat. Then, lighter: \"Rest of us are all IN. Nobody's been out.\"\n\nHe comes back to the doorway and stays there, half in the cold.\n\nNobody says anything for a moment. Holt is the one who does the sum out loud, quietly, the way he'd read a thermometer.\n\n\"Since after dinner. Ten hours at minus twenty. If they're hurt in there, we're already late.\"\n\nEngel looks down at the key in her hand as if it had got heavier.\n\n\"Then that's where we go.\" Vance is already on his feet, reaching for the parka over the back of his chair. \"Now. And not one person on their own with that door.\" He doesn't look at Engel when he says it. He doesn't have to.\n\nEngel lifts her chin. \"I'm not proposing to go alone, Mr. Vance.\" She turns to the coat hooks by her office door for her own parka.\n\nHolt is filling a thermos from the urn without being asked, and reaching down the first-aid bag from the shelf above the stove.\n\n\"Hey, Kit.\" Okoye, from the doorway. He's pulling his gloves on. \"Four of us in that lab's just tripping over each other. You and me do the quarters and the toilet trench, yeah? Quicker. If Aki crawled in somewhere warm, we'll find them. Then we catch the others up.\" He gives you the grin he wears every time he swears it's you who owes him the eleven dollars from New Year's cards.\n\nBy the galley, at the mouth of the lab trench, Engel has stopped with the key in her hand, waiting to see who comes.\n"
+   }
+  },
+  {
+   "turn": 3,
+   "moves": {
+    "kit": "# Move: daniel, Turn 003\n\nThis looks serious I say we all stick together right now and go to the lab but if you want to stay look around here Sam you can but don't go far.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 003: Behind the Last Rack\n\n\"No splitting up. We all go to the lab, now.\" You look at Okoye. \"You want to look round here, Sam, fine. Don't go far.\"\n\nSomething in his face lets go a notch. \"Sure, man. Quarters, pantry. I'll shout if I find anything.\" He's already stepping back from the doorway as the rest of you go.\n\nThe lab trench is seventy metres of blue-white tunnel, roofed with plywood and drift. Your headlamp, the one you wear for night work on the engines, picks out the frost on the walls. Halfway along, one of the bulkhead lamps is smashed. Not blown: the wire cage is bent in on the glass, and the glass is on the floor. Your breath hangs in front of you, and so does everyone else's: four ragged plumes moving down the trench together.\n\nThe lab door is shut on its night latch, the kind that locks itself when the door swings to and opens from inside with a turn of the knob. Engel's fingers are slow with the cold. It takes her two goes with the brass key.\n\nInside, the work lamps are still on. Every one of them is aimed at the same place: the cradle on the bench that holds core 83-7, the section with the dark knot in it. The core is still there, in two halves. You've seen pipes burst in a hard frost. They split like this, the edges curled outward, pushed from inside. The dark knot isn't in either half.\n\n\"Aki?\" Holt says. His voice doesn't carry. The racks of silver tubes swallow it.\n\nVance finds the boot. It sticks out past the end of the last rack, toe up.\n\nHolt gets there first, on his knees with the lamp. You see past his shoulder.\n\nIt is Aki's parka, zipped to the chin. It lies too flat in some places and not flat enough in others. There is no blood. You look for it, the way you'd look for the leak under an engine, and there isn't any. Not anywhere.\n\nHolt stays kneeling for a long moment. When he speaks, it's very quiet.\n\n\"I have seen people dead of the cold. This is not that.\"\n\nBehind you, Engel has stopped by the bench. Aki's notebook is lying open there, and her hand is already on it.\n\nVance is looking at her hand. \"Put that down.\"\n"
+   }
+  },
+  {
+   "turn": 4,
+   "moves": {
+    "kit": "# Move: daniel, Turn 004\n\n'What is it Vance?'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 004: The Knob on the Inside\n\n\"What is it, Vance?\"\n\nHe doesn't take his eyes off Engel. \"Aki wanted to call Sondrestrom about that thing.\" He points his chin at the split core. \"Engel said no. Now Aki's dead in a room she's got the key to. And the first thing she does, before anyone's even covered Aki up, is go for the notes.\"\n\nEngel's hand stays flat on the notebook. Her breath comes short and white. \"And what is it you imagine is written in here, Mr. Vance?\"\n\n\"Don't know. That's why it's coming out where we can all hear it.\"\n\nHe steps back to the door. He doesn't open it. He tries the knob on the inside, the brass one that works the latch, turning it back and forth. It turns sweetly, a little stiff with the cold. Then he leans on the frame. He isn't quite blocking her, but he is where she'd have to pass him.\n\n\"Who else has a key to this door, Doctor?\"\n\n\"Nobody.\" Her chin comes up. \"Is that what you want? Then yes, nobody. Shall I hand myself in to you, or will you wait for the plane?\"\n\nBehind you, Holt has found a tarpaulin folded on the bottom shelf of a rack. He shakes it out, and it cracks in the cold like a sail. He lays it over Aki, gently, from the boots up, and tucks it at the shoulder the way you'd tuck a sleeping child. When he stands his knees crack too.\n\n\"Not here,\" he says. \"Not in front of Aki. We go back, all of us, together, and we talk where it's warm.\"\n\nNobody moves. The work lamps hum. Your own breath, and theirs, hangs in the light over the split core.\n\nEngel lifts the notebook off the bench and holds it against her chest, both arms round it.\n\n\"This is evidence,\" she says, to you, not to Vance. \"Which is exactly why it doesn't get passed around a mess table.\"\n\nVance doesn't move from the door.\n"
+   }
+  },
+  {
+   "turn": 5,
+   "moves": {
+    "kit": "# Move: daniel, Turn 005\n\nAki is dead for goodness sake and who knows what did that to them. I think we all need to know what is in that book and just what you know about the core Engel. No one is accusing you or anyone else of anything we are all here together, looking out for each other. No secrets right?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 005: Whatever M. Says\n\nFor a while nobody answers. Vance's jaw works. Then he lets his weight come off the door frame, not much, an inch.\n\n\"Fine. Nobody's accusing.\" He folds his arms. \"So read it.\"\n\nEngel looks at you, not at him. You can see her deciding: the notebook against her chest, the tarpaulin over Aki, the lamps all still pointed at nothing.\n\n\"The core,\" she says at last. \"Section 83-7. At two thousand and forty metres there was something in the ice that was not ice and not rock. Fibrous. Dark. Organic, Aki thought, and I thought so too.\" Her voice is the one she uses for seminars, very level. \"Frozen, as far as anyone can tell, for about a hundred thousand years. I asked for silence because an open channel is heard by every station and every ship and every newspaper from here to Reykjavik. The moment it goes out on the air, it isn't ours any more.\" She stops. \"That is the whole of it. That is what I know.\"\n\nHolt says nothing. He is watching her the way he watches a pan.\n\nShe opens the notebook. Aki's hand is small and neat, in pencil because ink freezes. She reads it out flatly, the way you'd read a gauge.\n\n\"Eighth of February. *Inclusion logged at two thousand and forty metres. Dark, fibrous, roughly four centimetres. Not mineral.*\n\n\"Tenth. *Surface minus eleven, ambient minus twenty. Probe fault? Swapped probe. Same reading.*\n\n\"Twelfth. *Minus six.*\" A pause. Her own initials are next, and she reads them anyway. \"*M.E. says nothing on the radio. I don't like it. Filmed it.*\"\n\nVance breathes out through his nose. Engel turns the page.\n\n\"Thirteenth. Twenty-one forty.\" Her voice changes very slightly. \"*Warm to the touch at minus twenty. Not the probe. I'm calling Sondrestrom tonight whatever M. says. Sam's on the late sked, he can—*\"\n\nShe stops. She turns the notebook round and holds it out so you can all see.\n\nThe line just ends. There's no full stop. The pencil trails off the end of the last word.\n\nThe late sked is the eleven o'clock call to Sondrestrom. Sam always takes it.\n"
+   }
+  },
+  {
+   "turn": 6,
+   "moves": {
+    "kit": "# Move: daniel, Turn 006\n\nThanks Engel, lets get back and tell Sam what's going on. We should leave poor Aki here, I don't think any of use should come back in here again.\n"
+   },
+   "narrations": {
+    "kit": "# Turn 006: A Mug for Marit\n\nEngel closes the notebook. \"Nobody comes back in here,\" she says. \"The lab stays shut, and I keep the key.\" Nobody argues.\n\nHolt is last out. He touches the tarpaulin once at the shoulder before he goes. The door swings to behind him and the latch clicks home.\n\nYou walk back four abreast where the trench allows it, single file where it doesn't. Nobody talks. Past the smashed lamp, past the frost, toward the yellow square of the hut.\n\nOkoye is waiting at the hut end of the trench, as if he'd heard you coming a long way off. He has a mug of tea in each hand, steaming.\n\n\"There you are.\" He looks at your faces one after another, and his own face changes. \"Oh, no. Oh, man.\"\n\nYou tell him. Aki is behind the last rack, dead, and it wasn't the cold.\n\nHe takes it standing. He sets one mug down on the shelf by the trench door, very carefully, as if it might break. \"They were knitting me socks,\" he says. \"Said my feet were a disgrace to the service.\" He wipes his mouth with the back of his glove. \"Jesus. Aki.\"\n\nVance hasn't taken his parka off. \"Notebook says Aki was coming to you. Last night. On the late sked.\"\n\nOkoye looks at him, and then at you. \"Never came. I did the eleven o'clock, it was quiet, all fine, I signed off and went to bed.\" He shakes his head slowly. \"If they'd come, man, I'd have put the call through. You know I would.\"\n\nHolt has gone to the stove and stands with his back to it. He doesn't say anything.\n\nOkoye turns to Engel. He holds out the other mug, still steaming, and stays close at her elbow, his voice dropped low and kind.\n\n\"Marit.\" Her first name; hardly anyone here uses it. \"You look done in.\" He nods at the door of her office. \"Can I have a word? Just us.\"\n"
+   }
+  },
+  {
+   "turn": 7,
+   "moves": {
+    "kit": "# Move: daniel, Turn 007\n\n\"You ok Sam? whats this about? we're all in this together, we can't afford secrets now. What is there to say you can't say in front of the rest of us?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 007: Nothing That Can't Wait\n\nOkoye's head turns. For half a second there's nothing on his face at all, and then the grin is there, tired and crooked.\n\n\"Whoa. Kit.\" He lifts his free hand, palm out. \"No secrets, man, I swear. She just walked out of that lab white as a sheet. I wanted to check she was all right without everyone stood round watching her.\" He shrugs. \"That's all. Nothing that can't wait.\"\n\nHe holds the mug out a little further, and Engel takes it. She wraps both hands round it, notebook tucked under her arm, and doesn't drink.\n\n\"There's nothing secret about tea, Kit,\" she says. Her voice is steady again. \"But thank you.\" She looks round at the four of you: Vance in his parka, Holt at the stove, Okoye, you. \"Since we're doing everything in public now, I'll say it in public. I'm going to write down exactly what we found in there, while it's exact. Times, positions, all of it. In my office. With the door shut, because I can't think with people in my ear.\" A glance at Vance. \"You may sit outside it if you like.\"\n\n\"Might do,\" says Vance.\n\nOkoye has moved away from Engel's elbow while she talks, back past the galley toward the boot room door, where the draught comes under. He leans on the frame there and folds his arms. He looks at you.\n\n\"We good?\"\n\nBehind him the wall clock says twenty-one minutes past eight. It runs four slow. Somewhere down the trench the generator drones on, still that shade fast.\n\nAt the stove, Holt reaches for the urn and a clean mug and doesn't say anything at all.\n"
+   }
+  },
+  {
+   "turn": 8,
+   "moves": {
+    "kit": "# Move: daniel, Turn 008\n\nThink: Aki's notes said they filmed it, what would they have filmed it on? where might the film be?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 008: Filmed It\n\n**Think:** *The camp's portable video kit, the shoulder camera and its recorder. I've changed the batteries on it often enough. It records onto Betamax cassettes, the same as the deck in the radio room, and every tape we own lives in there, under the tea towel with the deck and the monitor: the western, the musical, the cup final, the half a nature film. Aki could have kept the tape in the lab, or in their bunk, or put it in with the others. I don't know which.*\n"
+   }
+  },
+  {
+   "turn": 9,
+   "moves": {
+    "kit": "# Move: daniel, Turn 009\n\n'Aki's note said they filmed it, we need to know what we might be dealing with here. Does anyone know where that video tape might be? can we find it?'\n'I'll check out the radio now to see what it will take to get a message out, and I need to check on the generator too'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 009: Thirty Leads\n\n\"Aki filmed it on the twelfth,\" Engel says, from her office doorway. \"With the camp camera. I was there. So was Sam.\" She looks at Okoye. \"Where Aki put the tape afterwards, I have no idea.\"\n\n\"Me neither.\" Okoye pushes off the boot room door frame. \"But look, every tape on this station's in the radio room. I'll go through them while you look at the set, Kit. Two birds.\"\n\nEngel goes into her office. The door shuts behind her. Vance drags a chair from the mess table, sets it square in front of her door and sits on it with his arms folded. Holt watches all of it from the stove.\n\nThe radio room smells of burnt insulation. The main set's case is open, the way it was left, the inside smoked brown. Your repair kit is where you keep it on the shelf: soldering iron, a coil of hookup wire, the multimeter with the cracked face. Okoye goes past you to the tape shelf under the window and starts taking boxes down one at a time, turning them over, reading the spines.\n\nYou get your headlamp on the chassis and start at the back.\n\nThe finals look fine. The tubes are whole and the sockets clean. It's the wiring loom that's gone: the leads from the power supply to the exciter, the exciter to the finals, all of it scorched black for a hand's width. You pull a blackened lead out to the light and slide the charred sleeving back with your thumbnail.\n\nUnder the soot, the copper end is bright and flat and square. A short doesn't leave an end like that. Heat melts copper into a bead. This one was cut, clean, with side cutters, and the burn came afterwards. You check another, and another. You count thirty of them, the same all the way along. Rewiring all thirty is a day's work, near enough.\n\nBehind you, a tape box clicks shut.\n\n\"Western, western, musical.\" Okoye's voice is easy. \"How's she look, man? Cooked, right?\"\n"
+   }
+  },
+  {
+   "turn": 10,
+   "moves": {
+    "kit": "# Move: daniel, Turn 010\n\n'She does. Anyone been in here apart from you?'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 010: Cup Final\n\n\"Nah. Just me.\" Okoye doesn't look round. He's reading spines under the bulb over the shelf. \"It's my room, man. Nobody comes in here unless the western's on.\"\n\nHe sets a box on the pile at his elbow.\n\n\"I heard her go about three. The mast, I mean, this big crack and a bang, and the whole wall shook. Came in in my socks and she was smoking. Stank like this.\" He waves a hand at the open case without turning. \"Pulled the plug, opened the window a crack, went back to bed. Wasn't much else to do in the dark. Logged it, though.\" A little laugh. \"Always log it.\"\n\nThe window is shut now, frosted on the inside, thick in the corners.\n\nHe takes down the next box. \"Nature film. The half of it.\" It goes on the pile. Then the next. \"Cup final.\" He turns it over in his gloves, looks at the spine, sets it down with the others. \"Musical. God help us.\"\n\nOutside the door, back in the mess, a chair scrapes and Vance says something you can't make out. Holt answers him, low.\n\nOkoye straightens up and puts his hands in the small of his back, the pile of boxes beside him, the shelf half empty.\n\n\"Nothing marked Aki. Nothing marked anything.\" He finally turns round, and the grin is rueful. \"Maybe they kept it in the lab, man. Or their bunk. You want me to try their bunk?\"\n"
+   }
+  },
+  {
+   "turn": 11,
+   "moves": {
+    "kit": "# Move: daniel, Turn 011\n\nI believe sam might have sabotaged the radio. Ask him for the log book\n"
+   },
+   "narrations": {
+    "kit": "# Turn 011: Five Lines a Day\n\n\"The logbook?\" Okoye looks at the desk, where it's lying beside the headset, and then at you. \"Sure. What for?\"\n\nHe gets to it before you do. He picks it up and holds it shut against his parka for a moment, one glove flat on the cover.\n\n\"It's only skeds, man. Weather and all's well.\" Then he finds the last page himself, turns the book round and puts it in your hands, open. \"There. Last line. Told you I logged it.\"\n\nYou tilt it to the bulb. Five radio calls to Sondrestrom a day, five lines a day, and a week of them across the two pages.\n\nThe left-hand page runs down to the eighth. It's in Okoye's writing, the fast scrawl you know from the scoresheets he keeps when the two of you play cards, sliding off the ruled lines, half the words missing their ends.\n\nThe right-hand page starts on the ninth. It's in block capitals, small and square, every one sitting on its line. They go on like that down to the last entry:\n\n*13 FEB 1100. ALL WELL.*\n\n*13 FEB 1500. ALL WELL.*\n\n*13 FEB 1900. ALL WELL.*\n\n*14 FEB. MAST DOWN 0310.*\n\nUnder that the page is blank.\n\n\"See?\" says Okoye. \"Ten past three.\"\n\nHe has moved while you were reading. He's at the door to the mess now, with his hand on the latch and the pile of tapes left where he stacked it.\n\n\"So, Aki's bunk. I'll go and turn it over, you stay here with your wires. Five minutes.\" He doesn't lift the latch yet. He nods at the book. \"Unless there's something in there you want to ask me about.\"\n"
+   }
+  },
+  {
+   "turn": 12,
+   "moves": {
+    "kit": "# Move: daniel, Turn 012\n\nI need to tell the others the radio is useless. Gesture to Sam to follow and head back to the Main Hut\n"
+   },
+   "narrations": {
+    "kit": "# Turn 012: How Long\n\nYou tip your head at the mess. Okoye waits a second longer, in case there's something you want to ask about the book. Then he lifts the latch.\n\n\"Sure, man. After you.\"\n\nThe logbook comes with you, under your arm. After the radio room the mess smells almost good, coffee and wet wool. Holt is at the stove, pouring tea into a clean mug. Vance is where you left him, on the chair in front of Engel's door, boots planted, arms folded. They both look up.\n\nYou tell them. The radio's useless.\n\nVance's face doesn't change much. \"Useless how? Useless till lunch, or useless?\"\n\n\"She's cooked,\" says Okoye, behind you. \"And the mast's down on top of that.\" He comes round the far side of the table, the long way, and stops by the curtain to the crew quarters. \"But look, they missed us at seven. They'll be in the air the minute this blows out. All we've got to do is sit tight and keep warm.\"\n\n\"With Aki lying down there,\" says Vance.\n\n\"I know, man. I know.\"\n\nHolt puts the pot back on the stove. He looks across the room at Okoye for rather a long time.\n\n\"And you, Sam? There is nothing you can do about it?\"\n\n\"Me? I just talk on the thing.\" Okoye spreads his gloves. \"Kit's the one with the soldering iron.\"\n\n\"Hm,\" says Holt. His eyes go to Engel's door and stay there a moment. Then he picks up the mug he's poured and wipes the bottom of it with his cloth.\n\n\"So ask Kit,\" says Vance. He leans forward, elbows on his knees. \"Can you fix it? How long?\"\n\nBehind him a line of light opens down the edge of the office door. Vance hears it and stands, and the chair legs shriek on the boards. Engel is in the doorway with her pen still in her hand and ink on her thumb.\n\n\"Yes,\" she says to you, over Vance's shoulder. \"I should like to know that too. How long?\"\n"
+   }
+  },
+  {
+   "turn": 13,
+   "moves": {
+    "kit": "# Move: daniel, Turn 013\n\nGuys come with me I'll show you, I need to show you something. Gesture for them to follow to the radio\n"
+   },
+   "narrations": {
+    "kit": "# Turn 013: Bright Copper\n\nVance is moving before you've finished. Holt puts the mug he poured down on the table and comes after him, drying his hands. Engel caps her pen, pulls the office door shut behind her and tries the handle.\n\nOkoye holds the radio room door for everyone. He comes in last and stays there, his back against the frame.\n\nWith five of you in it there's hardly room to turn round. You put your headlamp on the back of the set. The lead you pulled out earlier is still sticking up from the loom with its sleeving pushed back, and you hold it in the light where they can see the end.\n\nVance bends down until his nose is nearly on it. He has spliced a lot of winch cable in his time. He licks his thumb, rubs the soot off the lead beside it, peels that one back too, and then a third.\n\n\"That's not burned through,\" he says. \"That's been cut.\"\n\nNobody says anything. The wind leans on the window.\n\n\"All of these?\" He runs his finger along the loom. \"Christ. That's all day to put back. That's more than all day.\"\n\n\"Cut?\" says Okoye, from the door. The grin has gone. \"No. Come on. I found her smoking, man, I stood right there.\"\n\n\"Then somebody cut her and lit her after.\" Vance straightens up. \"Who comes in here?\"\n\n\"Anybody. There's no lock on it. I was dead asleep till the mast went.\" Okoye rubs his jaw with the back of his glove. \"What would you even do that with?\"\n\n\"Side cutters. There's a pair in my drill box and a pair in the shed. There's a pair on Kit's multitool.\" Vance says it like a man reading a list. He isn't looking at you. He's looking at Engel. \"Somebody didn't want a call going out.\"\n\n\"I asked for silence on one subject,\" says Engel. She has gone very white around the mouth. \"I did not ask to be shut up in a storm with a dead colleague and no radio. Do use your head, Mr. Vance.\"\n\nShe looks at the cut ends a while longer, then at you.\n\n\"And when there is a radio,\" she says, \"what exactly do you propose we tell them?\"\n\n\"That somebody here killed Aki,\" says Vance, \"and to come and get us out.\"\n\n\"They're coming anyway,\" says Okoye quietly.\n\nHolt hasn't spoken. He has one hand on top of the dead set, as if it were a horse. \"I would like to hear Kit,\" he says.\n"
+   }
+  },
+  {
+   "turn": 14,
+   "moves": {
+    "kit": "# Move: daniel, Turn 014\n\n'Sam the mast is one thing but you said the set was fried, and now we see its just been made to look like it was fried' if someone other than you was in here you would have seen them, doesn't add up\n"
+   },
+   "narrations": {
+    "kit": "# Turn 014: One Boot in the Mess\n\nVance's head comes round. For the first time this morning he isn't looking at Engel.\n\n\"Seen who?\" says Okoye. \"I was in my bunk, Kit. I did the eleven o'clock, I turned in, the mast woke me at three. That's four hours. You could've marched a band through here.\" His voice is still warm, but it's coming quicker. \"I walk in, she's smoking, she stinks, the mast's down. What would you think? I thought storm. I'm not a mechanic. I said what it looked like.\"\n\n\"You're the radio man,\" says Vance.\n\n\"I talk on it, Teddy. I don't take the back off.\"\n\nEngel is watching Okoye with her pen held quite still. She doesn't say anything in his defence. He sees that, and something in his face closes up.\n\n\"Okay,\" he says. \"Okay. So let's do adding up.\" He looks at you, and he looks sorry about it. \"You had your head in that set half an hour ago, man, with me stood right here. I asked you, is she cooked? And you said she was. You never said cut. You asked who'd been in here, and then you asked for my book.\" He nods at the log under your arm. \"You've been strange with me all morning. If you thought it was me, why not just say it?\"\n\nIt's very quiet. You can hear the generator through two walls.\n\n\"That right, Kit?\" says Vance. \"You knew then?\"\n\n\"Let him answer,\" says Holt.\n\n\"No, it's fine. I'm not going to stand here and be looked at.\" Okoye reaches behind him, and the door swings open on the mess. \"I'm going to go and sit on my bunk. You all talk about it. Talk about me, I don't mind.\" He steps back over the sill, one boot in the mess and one still in the radio room, and his eyes go past you. \"Marit. You know me. Come and find me when you've got a minute, yeah?\"\n\nEngel's lips part. She looks at him, and then at you.\n\nHolt takes his hand off the set. \"Nobody goes off alone today,\" he says. \"I said that already.\"\n\nOkoye keeps hold of the door. \"So who's going to stop me, Rasmus?\"\n"
+   }
+  },
+  {
+   "turn": 15,
+   "moves": {
+    "kit": "# Move: daniel, Turn 015\n\nI'm sorry Sam I guess I misunderstood the time line, but I think its best we can have open conversations all together. Someone did this to the radio, Engel you didn't want a message going out either did you, did you do this?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 015: The Other One\n\nOkoye looks at you for a while. Then his shoulders come down.\n\n\"Yeah. Okay,\" he says. \"It's all right, man. It's a rotten morning.\" He brings his boot back over the sill and lets the door swing to behind him. He stays up against it.\n\nVance's eyes are still on you. \"You never said if you knew,\" he says. But then he hears what you're asking Engel, and he turns round to look at her with everybody else.\n\nIt takes her a moment to see that you mean the question.\n\n\"No,\" she says. \"I did not.\" It comes out quite flat. \"I have been careful of your good opinion this morning, Kit. I see I needn't have been.\" Two spots of colour have come up in her face. \"I forbade one subject. I had no need to break anything to do it. Mr. Okoye did as I asked, and so did all of you, and if I had wanted the radio silent altogether I had only to say so.\"\n\n\"Aki wasn't going to do as you asked,\" says Vance.\n\n\"No. And I didn't believe it until I read it aloud to you.\"\n\nNobody has an answer to that. Holt has been rubbing soot off his fingers with his cloth, one at a time.\n\n\"And the other one?\" he says.\n\nEngel's head turns.\n\n\"The other radio. At Tern One.\" He says it to the room, but he looks at Engel first, and then at Okoye. \"I have waited all morning for somebody to say it. If a man wants this camp to be quiet, he must think of that one also.\"\n\nYou know there's an old hut up the north rope. In your first week Sam told you about it: the roof's gone, stay out. You've never been. Nobody has ever told you there was a radio in it.\n\n\"It's an old army set,\" Holt says to you, because of your face. \"I lived in that hut before these ones were built. It is dry, it has a heater. Four hundred metres. Sam looks in on it every month.\"\n\n\"In *that*?\" Okoye tips his head at the window, where the snow is going past sideways. \"It's a museum piece, Rasmus. You'd lose somebody getting there.\"\n\nEngel has put the cap back on her pen. It was already on. She takes it off and does it again.\n\n\"Hang on,\" says Vance slowly. \"Kit, you didn't know? I thought everybody knew.\"\n"
+   }
+  },
+  {
+   "turn": 16,
+   "moves": {
+    "kit": "# Move: daniel, Turn 016\n\nLook at Holt's hands\n"
+   },
+   "narrations": {
+    "kit": "# Turn 016: A Cook's Hands\n\n**Look:** Big, square, red hands, with old pale burns across the knuckles from oven doors. They're steady. There's soot on the fingers and palm of the right one, the one he laid on top of the set a few minutes ago, and some of it has gone onto the cloth. The left is clean. Apart from the soot there's nothing on them you haven't seen every day at the stove.\n"
+   }
+  },
+  {
+   "turn": 17,
+   "moves": {
+    "kit": "# Move: daniel, Turn 017\n\n'Sam, you told me the roof was gone'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 017: What You Tell the New Man\n\n\"Gone?\" says Holt. He turns his head and looks at Okoye, and he goes on looking.\n\nOkoye opens his mouth and shuts it. Then he gives a short laugh, down his nose.\n\n\"Yeah. I did. First week, right?\" He rubs the back of his neck. \"I tell all the new guys that. You tell a man there's a hut up the rope with a stove and a bed in it, first quiet Sunday he goes for a look. Then the wind gets up and it's me and Rasmus out there with a sled. So the roof's gone. Stay out. It works, man. You stayed out.\"\n\n\"I never heard you tell anybody that,\" says Holt.\n\n\"You never asked.\"\n\n\"And this morning?\" says Vance. \"That was the first week. You've had since breakfast. We're all standing round here crying about a dead radio, and you've got another one up the road, and you say sit tight?\"\n\n\"Because I knew you'd do this!\" It's the first time today he's raised his voice, and he hears it himself. He brings it down. \"Because one of you would want to go. In that. I've done that rope a dozen times and I wouldn't do it blind for fun. I was going to say when it eased off. I was, Kit.\"\n\nHe's talking to you now, not to Vance. He looks tired, and about as honest as a man can look.\n\nEngel hasn't moved. She's studying the frost on the window as if there were print on it.\n\n\"Fine,\" says Vance. \"It's said now. So who's going?\"\n\n\"If somebody's got to, it's me,\" says Okoye. \"I know the rope, I know the set.\" He pushes himself up off the door and nods at you. \"Me and Kit. Radio man and a mechanic. That's all it needs. The rest of you stay in the warm.\"\n\n\"No,\" says Vance. \"I go where you go, pal.\"\n\nThey both look at you.\n"
+   }
+  },
+  {
+   "turn": 18,
+   "moves": {
+    "kit": "# Move: daniel, Turn 018\n\nGive Sam a playful punch on the arm with 'roof gone'\n'No need for us to rush out, as Sam said the plane is coming. Lets get prepared for pickup get our gear together. Get vehicles warmed up. Put the kettle on'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 018: Put the Kettle On\n\nYour knuckles thump into his parka. Okoye looks down at his arm, then at you, and the grin comes up slowly, as if it isn't sure it's been invited.\n\n\"Roof gone,\" he says. \"Yeah, all right. I had that coming.\" He shoves you back, lightly, with two fingers. \"Listen to the man. Plane's coming. Nobody has to be a hero before lunch.\"\n\n\"You're joking,\" says Vance.\n\nHe's saying it to you.\n\n\"There's a radio up there. You've just had us in here looking at cut wires, and now it's *put the kettle on*?\"\n\nHolt looks at you for a long moment, his head a little on one side. Then he folds the cloth over his shoulder.\n\n\"I will put the kettle on,\" he says. He goes past Okoye and out into the mess, and one by one the rest of you follow him, because the room is too small to stay angry in. He fills the big kettle and sets it on the hot end of the stove. He doesn't hum.\n\nOkoye keeps to the far side of the table. He's quicker on his feet than he's been all morning. \"Okay. Gear. I can have my bag done in five minutes. Marit, you've got all those papers to box up, and the samples. That's a two-man job. I'll give you a hand, yeah? Let Kit get on with his engines.\"\n\nEngel stands at her office door with her fingers on the handle. She hasn't said yes. She hasn't said no, either.\n\n\"I had not planned to start on that until later,\" she says, and she looks over at you as she says it.\n\nSomething closes on your sleeve. It's Vance. He has come round behind you, and he has his back to the others and his voice down as far as it goes, which isn't very far.\n\n\"I'll come to the shed with you,\" he says. \"Warm up your vehicles. And you can tell me what the hell you're playing at.\"\n"
+   }
+  },
+  {
+   "turn": 19,
+   "moves": {
+    "kit": "# Move: daniel, Turn 019\n\nPick up some cups and take them to Holt, saying quietly 'What you just said, I'm with you but it was getting tense in there, I don't know what really going on here and we need to be careful and prepared. Are you ok?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 019: The Little Tin\n\n\"Shed. Two minutes,\" Vance mutters, and lets go of your sleeve. He stays where he is, watching you collect crockery as if you'd lost your mind.\n\nThere are three mugs on the table and one on the shelf by the trench door, where Okoye set it down when you told him about Aki. That one's still full to the brim. The cold off the door has put a skin of ice on it.\n\nHolt takes them from you at the stove, two in each hand. He tips the full one into the slop bucket and it goes in with a crack. The kettle has begun to roar, and you keep your voice under it.\n\nHe listens to all of it with his eyes on the mugs.\n\n\"No,\" he says. \"I am not all right. But it is kind of you to ask. Nobody has, today.\" He rinses a mug, slowly. \"My daughter is married on the twentieth of March. I've been thinking about that all morning, so as not to think about Aki.\"\n\nAcross the room Engel says, clearly, \"When I want help, Mr. Okoye, I shall ask for it.\" Her office door shuts.\n\n\"No rush, Marit,\" Okoye tells the door. He leans on the wall next to it and folds his arms.\n\nHolt watches him over your shoulder. He picks up the cloth.\n\n\"So. Careful and prepared. Good. Then I'll tell you a thing, and you can put it where it belongs, because I can't.\" His lips hardly move. \"On Friday Marit walked up the north rope. By herself. She was gone an hour, and when she came back she had a little tin with her, so big.\" He shows you with finger and thumb, down against his apron: a tobacco tin, about. \"She saw me at the window. She never said a word about it. I thought, well, she's the boss. But there's nothing up that rope except the old hut.\"\n\nHe puts a dry mug down on the board, and then another.\n\n\"And when I spoke of the radio just now, she looked at me as if I had trodden on her foot.\"\n\nBehind you there's a soft knock, two knuckles on wood. \"Marit?\" says Okoye, very gently. \"Just one thing. It won't take a second.\"\n"
+   }
+  },
+  {
+   "turn": 20,
+   "moves": {
+    "kit": "# Move: daniel, Turn 020\n\nThank Holt and Follow Vance's invitation to the the shed\n"
+   },
+   "narrations": {
+    "kit": "# Turn 020: Three Switches\n\nYou thank him.\n\n\"Go,\" says Holt. He's already filling a mug. \"Marit has drunk nothing hot today. I'll take it to her, and I'll drink mine there as well.\" He sets off across the floor with one in each hand, and Okoye has to stand back from the door to let him through.\n\nVance doesn't talk in the trench. He walks in front, his shoulders brushing the snow on both sides, and the drone gets louder until you feel it in your teeth.\n\nThe shed is the one place in camp that's properly warm. It smells of oil and hot dust. The generator hammers away in its cage, and past it the snowcat and the two skidoos sit in the bay under the lamps. Vance drags the door shut, puts his mouth near your ear and shouts.\n\n\"Right! Nobody can hear us! What was all that? Plane's coming, put the kettle on? You don't believe that any more than I do!\"\n\nYou came to warm the engines, and your eyes have gone to the wall.\n\nThere's a row of three switches there for the block heaters, the electric elements that keep the engines from freezing solid when they're parked. You leave them on day and night. All three are down. You stand beside the snowcat and no warmth comes off it at all. It's stone cold. It'd take twenty minutes to get any heat into it, or into either of the skidoos.\n\nThree heaters is a fair load. Behind you the generator runs on, that shade too fast.\n\nNext to the switches are the key hooks. SNOWCAT has its key. SKIDOO 2 has its key, with the red tag you put on it when the engine died. It's waiting for a part. SKIDOO 1 is a bare hook. You hung that key there yourself last night.\n\nUnder the hooks is the chalkboard with your rounds on it. PUMP DAY TANK is at the top, not ticked. In the sight glass the fuel is down near the bottom. There's an hour left in the tank, or a bit more.\n\nVance has stopped shouting. He has followed your eyes along the wall, and he's a man who works with machines too. He puts one thick finger on the empty hook and sets it swinging.\n\n\"You lend that to somebody?\" he says.\n"
+   }
+  },
+  {
+   "turn": 21,
+   "moves": {
+    "kit": "# Move: daniel, Turn 021\n\nSay 'No I left the key there last night and now the block heaters are down. Someone is messing with this place. Thats why I didn't want us rushing outside until we have have a better idea what's going on, I don't know who we can trust.'\nThink: What does pump day tamk mean to me?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 021: Empty Pockets\n\n**Think:** *The day tank is the small tank on the shed wall that feeds the generator. Every morning I go along the hand line to the fuel store and pump it full from the drums, by hand. A quarter of an hour, if the pump handle isn't frozen. It's my job, and today I haven't done it. When the tank runs dry the generator stops, and that's the lights and the fans gone. Half past ten or so, going by the glass.*\n\n---\n\nYou have to put it into his ear a piece at a time, over the engine. He listens with his head down. When you get to the block heaters he looks along the three switches, and then at the snowcat, and he goes over and lays his bare palm on its hood. He takes it away again and wipes it on his trousers.\n\n\"Nobody does that by accident!\" he shouts. \"One, maybe! You knock one with your elbow!\"\n\nHe comes back and stands close.\n\n\"All right. So you weren't going soft on us. You could've said.\" He thinks about it. \"No. You couldn't, could you? Not with everybody stood there.\"\n\nThen the rest of what you said reaches him.\n\n\"Don't know who you can trust. That mean me?\"\n\nHe doesn't wait to hear. He pulls his pockets out, one after another, and slaps what's in them down on your workbench: a steel tape, a stub of pencil, half a bar of chocolate gone white with age, a snapshot of his boy with the corners worn round. He turns the snapshot face up, and leaves it with the rest. He unzips his parka and holds it open to show you the lining.\n\n\"No key. There. That's me.\"\n\nThe pencil starts to creep across the bench with the shaking of the engine. He catches it before it drops.\n\n\"And Holt'll have us sat round that receiver of his next!\" He means the old battery set on the galley shelf. \"Soon as he's had his tea! Wire out the window, trying to get the weather! Fat lot of good, it can't talk back!\"\n\nHe's shoving it all into his pockets again, the snapshot first.\n\n\"It's a key, Kit. It's this big. Somebody's walking about with it, or they've stuck it under a mattress. So we go back in there and everybody does what I just did. Out on the table, the lot. Engel first.\" He gets one hand on the door and looks round at you. \"You going to tell me that's a bad idea?\"\n"
+   }
+  },
+  {
+   "turn": 22,
+   "moves": {
+    "kit": "# Move: daniel, Turn 022\n\n'I think thats a great idea. Lets get the heaters on now and can you help me pump the day tank?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 022: The Hand Pump\n\nVance lets go of the door.\n\n\"Fuel first,\" he shouts. \"Then pockets.\"\n\nYou push the three switches up, one after another. The lamps dip and steady. In its cage the generator takes the weight and drops back to the note you're used to, the one you can sleep through.\n\nIt's forty metres to the fuel store with one glove on the hand line and your head down. The wind gets in at every seam. You can see the line, your own arm, and now and then Vance's back.\n\nThe store is a pit in the snow with a tarpaulin for a roof, and the tarpaulin cracks like a whip the whole time you're in there. The pump handle has frozen solid. Vance hits it twice with the heel of his hand, swears at it, and hangs off it until it gives. After that you take turns, a hundred strokes each, because by a hundred you can't feel your fingers, and it's your turn again before they've come back. The diesel comes up slow and thick. You can feel it dragging through the hose. Nobody talks. Vance's breath freezes on his collar until it's white to the ears.\n\nWhen you get back to the shed the sight glass is full to the top mark. It's a quarter to ten. You chalk a tick next to PUMP DAY TANK, out of habit, and your hand hurts all the way up as the blood comes back into it.\n\nVance has got himself up against the heater, steaming.\n\n\"Best quarter of an hour I've had all day,\" he shouts. \"How's that for a rotten day?\" He works his fingers. \"I've not slept since Wednesday. Don't ask me about it. It's good to hit something, that's all.\"\n\nThe heaters have been on for as long as you've been gone. You pull a glove off and put your hand on the snowcat's hood, and there's a little warmth in it now. Give it five more minutes.\n\nThen you smell diesel. You both stink of it, but this is stronger down by the snowcat's front end, and there's a dark patch on the floor under the engine, about the size of a saucer. It wasn't there when you went out. While you're looking at it, another drop falls into the middle.\n\nVance has seen you stop.\n\n\"What?\" he shouts. \"What is it now?\" He's already doing up his parka to go back to the hut.\n"
+   }
+  },
+  {
+   "turn": 23,
+   "moves": {
+    "kit": "# Move: daniel, Turn 023\n\nShow Vance the leak and investigate where it is coming from\n"
+   },
+   "narrations": {
+    "kit": "# Turn 023: Lock Wire\n\nYou point. Vance comes over, crouches with a grunt, puts a finger in the patch and smells it.\n\n\"That's fuel.\"\n\nYou fetch the lamp off the bench, lift the snowcat's hood and start at the bottom, because a leak always shows lowest. The drip hangs from the engine mount. Above that there's a wet streak down the block, and you follow it up with your fingertips, wiping as you go, until you get to a place where it's dry above and wet below. It's the nut that joins the fuel line to the pump.\n\nYou put two fingers on it and it turns. It should take a spanner and some swearing.\n\nThere's a bit of wire that goes through that nut and round the pipe, to stop it shaking loose. You twisted it on yourself in the autumn. Both ends are still there, sticking up like whiskers, and the middle is gone. You hold the lamp close. The ends are pinched flat and bright.\n\nVance has his cheek almost against yours to see.\n\n\"Side cutters,\" he says, right in your ear. He isn't shouting now. \"What would it have done?\"\n\nIt would have started, and you tell him so. It would have run nicely for a few minutes on what was in the pump. Then it'd have sucked air and stopped, wherever you'd got to by then, and cold diesel doesn't drip, so you'd never have seen why. It isn't hard to put right. Nut up, bleed the air out, new wire: a quarter of an hour.\n\n\"Wherever we'd got to,\" says Vance. He looks at the big bay door, and goes on looking at it.\n\nCold air runs across the floor and round your ankles. The trench door is open.\n\n\"Hey!\" Okoye is on the sill with one hand on the frame, grinning all over his face. \"Leave that! They're calling us! Holt's got Sondrestrom on that old receiver of his! It's Delgado, the kid on their radio desk! He can't hear us, he's just talking and hoping, but they've got a plane standing by, first break in the weather! He says be ready!\"\n\n\"Shut that door!\" Vance bawls at him. \"You're letting the heat out!\"\n\nOkoye doesn't come in, and he doesn't shut it. \"Marit's come out and everything! Come on, you'll miss him!\" Then he sees the hood up, and the lamp in your hand, and he tips his head to one side.\n\n\"What's wrong with the cat?\" he calls.\n\nVance straightens up slowly. He looks at Okoye, and then he looks at you, and for once in his life he waits.\n"
+   }
+  },
+  {
+   "turn": 24,
+   "moves": {
+    "kit": "# Move: daniel, Turn 024\n\n\"Just a small leak, go Sam, shut the door, we are coming' I plan to point out the cut wire further evidence of sabotage to Vance and say what's up with Sam's stupid grin, I've never seen him look so happy. Then go back for the pocket check\n"
+   },
+   "narrations": {
+    "kit": "# Turn 024: Turn Out Your Pockets\n\n\"Small leak!\" Okoye gives you a thumbs up. \"Two minutes, or I'm having your seat!\" The door bangs shut behind him.\n\nVance lets out his breath.\n\nYou hold the lamp to the wire again and tell him what you make of it: that's no accident either, and it goes with the radio. Then you ask him about that stupid grin. You've never seen Sam look so happy.\n\nVance chews on it.\n\n\"He's going home,\" he says in your ear. \"I was near enough grinning myself, till I looked at that nut again.\" He wipes his finger down his trousers. \"But Aki's lying dead in there. I'll give you that. It's a lot of teeth for today.\"\n\nBy the time you've come up the trench the voice has gone. The receiver stands on the galley counter with its wire run out through a crack in the window, and there's nothing in it but a noise like frying. Holt has his ear down to it. Engel is beside him, her arms wrapped round herself. Okoye has sat down on the far end of the table, swinging one foot.\n\n\"You missed Delgado,\" he says. \"He said it twice and faded out.\"\n\n\"Never mind him,\" says Vance. He goes to the table and empties his pockets on it for the second time this morning. Tape, pencil, chocolate, snapshot. \"There's a key gone off Kit's hooks. Everybody does this. Now. Doctor first.\"\n\n\"I beg your pardon?\" says Engel.\n\n\"It is only pockets, Marit,\" says Holt. He unties his apron and lays things down in a row: matches, a thermometer, a folded handkerchief, a corkscrew. \"There. Now I'm lighter.\"\n\nEngel looks at Vance for long enough to make it plain what she thinks of him. Then she sets out in front of her the brass key to the cold lab, her glasses, Aki's notebook, and a small field notebook of her own. She keeps two fingers on that last one. \"Satisfied?\"\n\nVance opens his mouth, and something clinks on the wood at the far end.\n\n\"Is it this one?\" says Okoye.\n\nIt's a small steel key on a loop of cord, with a brass disc. SKIDOO 1.\n\nNobody says anything. The receiver fries away to itself.\n\n\"Aw, come on, don't look like that. I took it this morning, when I was down there.\" He pushes it along the table towards you with one finger. \"Radio's dead, mast's down, and I know you people. Somebody was going to jump on that thing and go for help, and we'd have found them in June. I was going to say. Then there was Aki, and it went right out of my head.\" He turns his palms up. \"Same as me telling you that roof was gone. I'm a worrier. Sue me.\"\n\n\"And the heaters?\" says Vance. \"You worried about them and all? And the fuel line?\"\n\nOkoye's foot stops swinging.\n\n\"What fuel line?\" he says. He isn't asking Vance. He's looking at you, and he's still smiling. \"You said it was a small leak.\"\n"
+   }
+  },
+  {
+   "turn": 25,
+   "moves": {
+    "kit": "# Move: daniel, Turn 025\n\nSay flatly to the room, It is a small leak but the cause was deliberate and it would have left anyone outside driving the cat abandoned outside. Now that along with the heaters - someone didn't want us using the vehicles either\n"
+   },
+   "narrations": {
+    "kit": "# Turn 025: Hot Coffee\n\nIt goes very quiet. Holt reaches behind him without looking and turns the receiver down.\n\n\"How far would it have got?\" he says.\n\nA few minutes' drive, you tell him. A couple of hundred metres, say.\n\nHolt nods slowly. He has walked in weather like this, and he doesn't say anything else about it.\n\n\"But to what end?\" says Engel. She isn't being sharp now. She has gone a bad colour. \"Suppose you're right. Somebody wishes us to stay exactly where we are. Why? There is an aeroplane coming to take us away.\"\n\nNone of them has an answer to that.\n\n\"Ask him,\" says Vance. \"He was down there. He's just said so.\"\n\n\"I took a key!\" says Okoye. \"One key, and there it is! I never touched the cat. I wouldn't know where to start, Teddy, I can't change a plug.\" He turns to you, and he looks properly hurt. \"Two minutes ago it was a small leak and go on ahead, Sam. You could have asked me. You just stood there and smiled at me. What else haven't you told them?\"\n\nEngel's eyes come round to you, and stay there a moment.\n\nHolt has poured a coffee. He carries it down the length of the table and sets it in front of Okoye, close enough to steam in his face. \"Drink that,\" he says. \"Then we talk, all of us, sitting down. Nobody is going off alone any more today.\"\n\n\"Thanks, Rasmus.\" Okoye moves the mug a few inches to one side.\n\n\"I shall be in my office,\" says Engel. She hasn't gone yet. She's gathering up her things: the glasses, the brass key, Aki's notebook, her own. \"I want ten minutes of quiet to think.\"\n\n\"Marit,\" says Holt.\n\n\"With the door locked, Mr. Holt.\"\n\nOkoye watches her tuck the notebooks under her arm. Then he slides down off the table and tugs his jumper straight.\n\n\"Well, I need the can,\" he says. \"Is that allowed? Or do I put my hand up?\"\n\nVance has got to the head of the toilet trench before him. He stands in front of the door with his arms folded, and he fills it.\n\n\"Course it's allowed,\" he says. \"I'll come and hold your coat.\"\n\nIt's the sort of thing they'd have laughed at last week. Okoye stops in front of him.\n\n\"Kit,\" he says quietly. \"Tell him, will you?\"\n"
+   }
+  },
+  {
+   "turn": 26,
+   "moves": {
+    "kit": "# Move: daniel, Turn 026\n\n'Vance, let him go' offer a subtle expression that we need to talk without Sam\n"
+   },
+   "narrations": {
+    "kit": "# Turn 026: The Bolt\n\n\"Vance,\" you say. \"Let him go.\"\n\nVance stares at you over the top of Okoye's head. \"You what?\"\n\nYou hold his eye. You let yours go to Okoye's back, and round the room to the others, and then to him again. It isn't much. It takes him a second or two, and you can see the moment it gets there, because he starts to nod and turns it into scratching his neck.\n\n\"Suit yourself,\" he says loudly. He steps away from the door. \"Mind you don't freeze to the seat.\"\n\n\"Thank you,\" says Okoye. He says it to you. He looks at you a little longer than he needs to, and he glances back at Vance, who is studying the ceiling. Vance has never been any good at cards.\n\nThen he goes, in his jumper, with his hands pushed up his sleeves. The cold comes in round your shins while the door's open. It swings shut after him.\n\nNobody moves. The clock ticks over the galley. The wind leans on the wall and lets go again.\n\nEngel has got as far as her office door with the notebooks held against her chest. She saw the look too. She has her key in the lock, and she hasn't turned it.\n\n\"Well?\" she says, very low. \"I take it that was meant for all of us.\"\n\nHolt has put himself between her and the table without seeming to hurry. The coffee he poured is still standing where Okoye pushed it. He picks up the mug, feels the side of it, and puts it down again.\n\n\"He'll be three or four minutes,\" he murmurs. \"Not more, in that cold. What is it, Kit?\"\n\n\"About bloody time,\" says Vance. He's trying to whisper, and it comes out like a saw. He comes in close to the table, and then he stops, and turns his head toward the trench door.\n\nThere's a big iron bolt on the inside of the toilet, and it's stiff. Everyone in camp swears at it. When somebody shoots it home, you hear it in here.\n\nVance holds up one finger.\n\n\"Did you hear the bolt?\" he says.\n"
+   }
+  },
+  {
+   "turn": 27,
+   "moves": {
+    "kit": "# Move: daniel, Turn 027\n\nthink: did I hear th bolt?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 027: No Bolt\n\n**Think:** *No. I heard the trench door swing shut behind him, and after that the clock and the wind. It's only fifteen metres down there and he's had time to walk it. I'd have heard that bolt. I always do.*\n"
+   }
+  },
+  {
+   "turn": 28,
+   "moves": {
+    "kit": "# Move: daniel, Turn 028\n\nShake my head at Vance and quietly open the trench door\n"
+   },
+   "narrations": {
+    "kit": "# Turn 028: Behind the Door\n\nYou shake your head.\n\nVance's face closes up. He comes after you as softly as a man his size can. You cross to the trench door in four steps, take the handle, lift it so the hinge won't squeal, and pull.\n\nOkoye is right there.\n\nHe's standing with his arms at his sides, so close to the door that it nearly brushes his jumper as it goes. He isn't leaning on anything. He hasn't jumped, either. For a second he only looks at you, and there's nothing on his face at all, like a man waiting for a kettle. Behind him the trench runs back to the toilet under its one bare bulb. The cubicle door is standing open. The light in there isn't on.\n\nThe cold rolls over your feet. It's fifteen below in the trench, and the bulb shows up every breath you let go. It goes out in front of you, white, and hangs there between you and him. Another one comes past your ear, a big one, from Vance.\n\nThen Okoye sees the two of you looking, and smiles.\n\n\"Okay. Busted,\" he says. \"I got two steps and it went so quiet in there. What would you do? You'd stop and listen as well.\"\n\nThe last of your breath thins out and goes while he's saying it, and there's nothing between the two of you but the light. You can see him perfectly clearly.\n\n\"You were listening at the door,\" says Vance over your shoulder.\n\n\"You were talking about me behind it! So we're even.\" He laughs. He spreads his bare hands to show there's nothing in them. They're quite steady. \"Didn't hear a thing, anyway, if it helps. Only you, Teddy, going on about a bolt.\"\n\nBack in the room Holt has stopped moving. You can't hear Engel at all.\n\n\"Come on, Kit,\" says Okoye. \"Let me in. It's freezing out here.\"\n\nHe takes a step towards the warm. You're in the doorway.\n"
+   }
+  },
+  {
+   "turn": 29,
+   "moves": {
+    "kit": "# Move: daniel, Turn 029\n\nYou don't need the toilet anymore?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 029: Fifteen Below\n\n\"What?\" says Okoye.\n\nHe looks back along the trench at the dark cubicle, as if you'd reminded him it was there.\n\n\"Oh. No. I've gone off the idea.\" He turns round again, with a rueful sort of face. \"You try it, with Teddy counting the seconds. It'll keep. I'll go when the big man's having his lunch.\"\n\n\"I wasn't counting,\" says Vance. It comes out in a cloud.\n\nYou haven't moved. Your own breath goes up past your eyes, and thins, and goes up again. You've lived in this cold for two winters and you'd stopped seeing it, the way you stop hearing the generator. Everybody smokes when they talk out here.\n\nOkoye isn't smoking.\n\nHe's saying something about his feet, about how he only came out in his indoor boots, more fool him. The words come one after another, quick and friendly, and the air in front of them stays as clear as glass.\n\nHe gets to the end of the sentence, and he looks at your face, and sees something there.\n\nIt's a very small stop. Then he coughs. He hunches his shoulders, hooks two fingers in the neck of his jumper and pulls the wool up over his mouth and nose.\n\n\"Freezing,\" he says through it.\n\n\"Then why aren't you shaking?\" says Vance. He's looking at Okoye's bare hands.\n\nBehind you a floorboard gives. Holt has come a little way across the room. \"What is it?\" he says. \"Kit? What are you all standing there for?\"\n\nOkoye doesn't answer either of them. Over the edge of the wool his eyes haven't left yours. When he speaks it's so low that you don't think it's meant for Vance at all.\n\n\"Kit,\" he says. \"Come on, man. It's me.\"\n"
+   }
+  },
+  {
+   "turn": 30,
+   "moves": {
+    "kit": "# Move: daniel, Turn 030\n\nI have noticed Sam's breath doesn't seem to fog, I huff a cloud of foggy breath 'Sam just do this for me' and I blow out again to show him\n"
+   },
+   "narrations": {
+    "kit": "# Turn 030: Do This for Me\n\nYou huff out a breath, from low down, the way you'd steam up a window. It rolls away from you in a fat white cloud.\n\n\"Sam,\" you say. \"Just do this for me.\"\n\nAnd you blow again to show him. It drifts across the gap and breaks up against the front of his jumper.\n\nOkoye watches the cloud go. He doesn't let go of the wool.\n\n\"What is this?\" he says through it. \"I'm not doing party tricks, Kit. I'm cold. Let me in.\"\n\n\"It's only breathing,\" says Vance slowly. He has gone very still behind you. \"Go on. Blow.\"\n\n\"Teddy—\"\n\nVance's arm comes past your head. He gets a fistful of jumper under Okoye's chin and drags the collar down.\n\n\"Get off me!\" Okoye shouts, right into both your faces, with his mouth wide open. Nothing comes out of it but the noise.\n\nYou feel Vance stop breathing. When he starts again it goes past your ear in rags.\n\n\"Where is it?\" he says. \"Where's his breath?\"\n\nHolt is at your other shoulder now. He looks at Okoye's mouth for as long as it takes to be sure, and then he says something quietly in Danish.\n\n\"Let me see,\" says Engel. She has come across the room, and Holt gives her the space.\n\n\"See what?\" says Okoye. \"Marit, tell them! Tell them to let me in!\" Your four breaths are smoking in the doorway, and he hasn't got one. There's a small hard sound, which is Engel's notebooks landing on the floor.\n\nNobody shouts any more. Okoye's face has let go of whatever it was doing. He looks from one to the next of you, and he comes back to you last.\n\n\"I'd have paid you the eleven dollars,\" he says.\n\nThen Vance makes a noise you've never heard from him and snatches his hand back. He holds it against his chest and stares at it. \"It moved,\" he says. \"Under the wool. I had hold of him, and it moved.\"\n\nOkoye goes backwards. He doesn't turn round to do it. He's at the bulb in two strides that are too long for him, and he puts his hand up and closes it. There's a pop. The light from the hut reaches a couple of metres past your feet, and beyond that the trench is black.\n\nYou hear his boots on the packed snow, quick and light, going away from you.\n\nThen, at the far end, the toilet bolt goes home.\n"
+   }
+  },
+  {
+   "turn": 31,
+   "moves": {
+    "kit": "# Move: daniel, Turn 031\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+   },
+   "narrations": {}
+  }
+ ],
+ "version": "70b41895aad0",
+ "generated": "2026-12-22T23:26:10"
+}
