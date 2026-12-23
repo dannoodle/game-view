@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 33,
- "time": "10:26",
+ "turn": 34,
+ "time": "10:29",
  "players": [
   {
    "id": "kit",
@@ -199,6 +199,11 @@
    "name": "Battery receiver"
   },
   {
+   "id": "core-jar",
+   "type": "item",
+   "name": "Sample jar (core sliver)"
+  },
+  {
    "id": "lab-notebook",
    "type": "item",
    "name": "Aki's lab notebook"
@@ -327,6 +332,7 @@
     "boot-room",
     "cold-lab",
     "cold-lab-key",
+    "core-jar",
     "crew-quarters",
     "crystals",
     "drill-site",
@@ -373,7 +379,8 @@
     "field-notebook": "main-hut",
     "skidoo-key": "main-hut",
     "crystals": "main-hut",
-    "flare-gun": "main-hut"
+    "flare-gun": "main-hut",
+    "core-jar": "crew-quarters"
    },
    "visited": [
     "boot-room",
@@ -391,11 +398,11 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 33,
+    "marit-engel": 34,
     "aki-lindqvist": 0,
-    "kit": 33,
-    "rasmus-holt": 33,
-    "teddy-vance": 33,
+    "kit": 34,
+    "rasmus-holt": 34,
+    "teddy-vance": 34,
     "sam-okoye": 30
    },
    "present": [
@@ -3028,6 +3035,80 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 34,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] said that all trace of it means every bit, and asked [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] whether there is any more of it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "[[teddy-vance|Vance]] owned up to a [[core-jar|sample jar]] with a thumb-joint-sized piece broken off core 83-7, with some of the dark in it, kept for his son. He says it is in a sock in his kitbag under his bunk in [[crew-quarters|the crew quarters]], against the cold outside wall. He last looked on Friday, and it was frozen solid.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "core-jar",
+    "crew-quarters"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "[[marit-engel|Engel]] admitted that one more core section was cut and is stuck in the barrel at the bottom of the borehole at [[drill-site|the drill site]], two kilometres down, with a second dark piece in it. She had told Vance to say nothing. It can't come up unless somebody winches it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "drill-site"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "[[marit-engel|Engel]] says that is all she knows of, apart from what got out of the ice.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 34,
+   "text": "The digging over the [[toilet|toilet]] is getting faster and sounds higher up.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "toilet"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3227,6 +3308,12 @@
    "turn": 33,
    "time": "10:26",
    "elapsed": 5.0,
+   "unit": "min"
+  },
+  {
+   "turn": 34,
+   "time": "10:29",
+   "elapsed": 3.0,
    "unit": "min"
   }
  ],
@@ -3538,11 +3625,20 @@
   {
    "turn": 34,
    "moves": {
-    "kit": "# Move: daniel, Turn 034\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 034\n\nSomehow Sam was infected, so yeah all trace unless you want us all to end up like Sam. Do you know is there anymore of it? anyone?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 034: Something for the Boy\n\nHolt shakes his head. Engel opens her mouth and shuts it again.\n\n\"Yeah,\" says Vance.\n\nHe says it to the flare gun.\n\n\"When 83-7 came up, a bit had broken off the end. About like that.\" He shows you the top joint of his thumb. \"It had some of the dark in it. I put it in a sample jar. It was for my boy, he's nuts about monsters, and I thought—\" He stops. \"It's in my kitbag, under my bunk, in a sock. I stood here this morning and had all your pockets out on that table, and it was in there the whole time.\"\n\nNobody says anything. Holt has shut his eyes.\n\n\"Is it frozen?\" says Engel.\n\n\"It's hard up against the outside wall. You get frost on the blankets down there. It was solid when I looked.\"\n\n\"When did you look?\"\n\nVance has to think, and you can see that he doesn't like the answer. \"Friday,\" he says.\n\nAll four of you look at the curtain across the crew quarters. It's a brown army blanket on a wire, and it hangs perfectly still.\n\n\"And you can take that look off your face,\" Vance says to Engel, too loudly. \"Tell Kit about the other one. Go on. The next length down, the one you told me to leave in the hole and keep my mouth shut about.\"\n\n\"There is one more section,\" Engel says to you. It costs her something, and she gets it over with quickly. \"It was cut, and the barrel stuck. It's still at the bottom of the borehole, two kilometres down. I saw the broken face where 83-7 came away from it. The dark goes on into it. A second piece.\" She wets her lips. \"It's as cold down there as it has ever been. It can't come up unless somebody winches it.\"\n\n\"Is that all of it?\" says Holt.\n\n\"That's all I know of. There's the one that got out of the ice, and I don't know how much of that is...\" She doesn't finish. She nods at the door he's leaning on.\n\nHolt puts his ear back to the wood. In the quiet you can all hear it. The thumps are coming closer together now, and they sound further up.\n"
+   }
+  },
+  {
+   "turn": 35,
+   "moves": {
+    "kit": "# Move: daniel, Turn 035\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "9d4fe95fee46",
- "generated": "2026-12-23T17:45:40"
+ "version": "551bf194f170",
+ "generated": "2026-12-23T17:57:42"
 }
