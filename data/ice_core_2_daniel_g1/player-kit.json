@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 36,
- "time": "10:38",
+ "turn": 37,
+ "time": "10:43",
  "players": [
   {
    "id": "kit",
@@ -230,19 +230,6 @@
    "body": "# Player: Kit\n\n- **Character:** Kit Moran, station mechanic (second season at Camp Tern)\n\n## Inventory\n- Parka\n- Gloves\n- Headlamp\n- Multitool\n- Wristwatch\n- Station logbook\n- Tin of crystals\n- Skidoo key\n\n## Relationships\n- Engel: respects her, but she's distant\n- Okoye: a friend; they play cards\n- Vance: a work buddy, with a hot temper\n- Holt: fond of him\n\n## Stated goals\n- (none yet)\n"
   },
   {
-   "id": "main-hut>toilet",
-   "type": "location",
-   "name": "Main Hut → Toilet",
-   "pos": {
-    "x": 165.0,
-    "y": 85.0
-   },
-   "route": [
-    "main-hut",
-    "toilet"
-   ]
-  },
-  {
    "id": "toilet>main-hut",
    "type": "location",
    "name": "Toilet → Main Hut",
@@ -253,6 +240,19 @@
    "route": [
     "toilet",
     "main-hut"
+   ]
+  },
+  {
+   "id": "main-hut>toilet",
+   "type": "location",
+   "name": "Main Hut → Toilet",
+   "pos": {
+    "x": 165.0,
+    "y": 85.0
+   },
+   "route": [
+    "main-hut",
+    "toilet"
    ]
   }
  ],
@@ -327,7 +327,7 @@
   "kit": {
    "id": "kit",
    "name": "Kit Moran",
-   "location": "main-hut>toilet",
+   "location": "main-hut",
    "inventory": [
     "Parka",
     "Gloves",
@@ -379,11 +379,11 @@
     "toilet>main-hut"
    ],
    "last_at": {
-    "marit-engel": "main-hut>toilet",
+    "marit-engel": "main-hut",
     "aki-lindqvist": "cold-lab",
-    "kit": "main-hut>toilet",
-    "rasmus-holt": "main-hut>toilet",
-    "teddy-vance": "main-hut>toilet",
+    "kit": "main-hut",
+    "rasmus-holt": "main-hut",
+    "teddy-vance": "main-hut",
     "sam-okoye": "toilet>main-hut",
     "logbook": "main-hut",
     "main-set": "radio-room",
@@ -396,7 +396,7 @@
     "skidoo-key": "main-hut",
     "crystals": "main-hut",
     "flare-gun": "main-hut",
-    "core-jar": "crew-quarters"
+    "core-jar": "main-hut"
    },
    "visited": [
     "boot-room",
@@ -414,11 +414,11 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 36,
+    "marit-engel": 37,
     "aki-lindqvist": 0,
-    "kit": 36,
-    "rasmus-holt": 36,
-    "teddy-vance": 36,
+    "kit": 37,
+    "rasmus-holt": 37,
+    "teddy-vance": 37,
     "sam-okoye": 36
    },
    "present": [
@@ -3312,6 +3312,88 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 37,
+   "text": "[[kit|Kit]], [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] went back in by the north door, took off the rope in the boot room, and are in @[[main-hut|the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "[[kit|Kit]] checked his parka pocket: the [[skidoo-key|skidoo key]] is there, and all four [[crystals|crystals]] are in their tin, one stamped 5680.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "skidoo-key",
+    "crystals"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "At [[kit|Kit]]'s word [[teddy-vance|Vance]] fetched the [[core-jar|sample jar]] from his kitbag, still frozen solid, and dropped it into the lit stove in @[[main-hut|the main hut]]. The glass cracked, and something in it whistled for longer than ice should, then stopped.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "teddy-vance",
+    "core-jar",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "[[marit-engel|Engel]] tried to hold [[teddy-vance|Vance]]'s wrist to save the piece in the jar, and couldn't. She called it the only clean piece they can reach.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 37,
+   "text": "The trench door in @[[main-hut|the main hut]] is blistering, with smoke coming in round the frame. [[rasmus-holt|Holt]] has the extinguisher. He says the wall will go in five minutes or less, and that he must open the door to put the fire out, with whatever is left of Okoye lying against the other side.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "rasmus-holt"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -3529,6 +3611,12 @@
    "turn": 36,
    "time": "10:38",
    "elapsed": 7.0,
+   "unit": "min"
+  },
+  {
+   "turn": 37,
+   "time": "10:43",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -3867,11 +3955,20 @@
   {
    "turn": 37,
    "moves": {
-    "kit": "# Move: daniel, Turn 037\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 037\n\nHead back to the main hut and tell vance to find his sample quickly it needs to go in the fire. Check I have the skidoo key and crystals in my pocket\n"
+   },
+   "narrations": {
+    "kit": "# Turn 037: The Sock\n\nYou have to shout it twice before Vance understands you. Then he looks at the smoke, and at you, and starts pulling the others along the rope towards the north door.\n\nIn the boot room Holt gets the knots off with his teeth. You pull a glove off and go into your pocket. The skidoo key is there, down in the seam, and so is the tin. You thumb up the lid to be sure. Four crystals, and one of them says 5680.\n\nThe main hut has a brown haze hanging at head height. The table is still jammed under the handle of the trench door, with the bench behind it. The paint on the door has come up in blisters, and smoke is feeding in all the way round the frame.\n\n\"Kitbag,\" Vance says to himself. \"Kitbag, kitbag.\" He goes through the curtain to the bunks. You hear things being thrown.\n\nEngel walks straight past the smoke to her office. Holt takes the red extinguisher off its bracket by the galley and stands in front of the door with it, not using it yet.\n\nVance comes back holding a grey wool sock by the neck. He tips it, and a sample jar slides into his palm, furred white with frost. Whatever is inside knocks against the glass like a pebble.\n\n\"Still solid,\" he says. He rubs the frost with his thumb, then stops himself. \"I told him I'd bring him something from the bottom of the ice.\"\n\nHe crosses to the galley and hooks the lid off the stove.\n\n\"Teddy, no.\" Engel is in her office doorway with her arms full of folders. She lets them fall and gets both hands round his wrist. \"It's frozen. It is doing no harm to anybody. That is the only clean piece we can reach.\"\n\n\"Aki thought it was doing no harm.\"\n\nShe hangs on. He's a good deal bigger than she is, and he just turns his hand over. The jar drops in among the coals. The glass cracks almost at once. There's a spit of steam, then a thin, rising whistle, like a kettle a long way off, and it goes on longer than a piece of ice that size should take. Then it stops.\n\nVance puts the lid back. Engel gets down on her knees and starts picking up her papers, and doesn't look at either of you.\n\n\"Kit,\" says Holt. He has laid his bare palm on the wall beside the trench door, and he takes it away quickly. \"This wall will go in five minutes, maybe less. I can put it out. But I'd have to have the door open to do it, and whatever's left of him is lying against the other side.\" He settles the extinguisher on his hip. \"Has he had long enough?\"\n"
+   }
+  },
+  {
+   "turn": 38,
+   "moves": {
+    "kit": "# Move: daniel, Turn 038\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "8fbb61225927",
- "generated": "2026-12-23T18:14:35"
+ "version": "39b138123335",
+ "generated": "2026-12-23T23:14:37"
 }
