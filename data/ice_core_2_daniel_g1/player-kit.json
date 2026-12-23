@@ -1,7 +1,7 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 30,
+ "turn": 31,
  "time": "10:15",
  "players": [
   {
@@ -2763,6 +2763,20 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 31,
+   "text": "[[kit|Kit]] recalls that the [[toilet|toilet]] has one door and no window. It's a plywood box sunk in the snow, with a ply roof and packed snow above it: slow, noisy work to dig out of, but he couldn't swear it can't be done.",
+   "belief": false,
+   "thought": true,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit",
+    "toilet"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -2944,6 +2958,12 @@
    "turn": 30,
    "time": "10:15",
    "elapsed": 2.0,
+   "unit": "min"
+  },
+  {
+   "turn": 31,
+   "time": "10:15",
+   "elapsed": 0.0,
    "unit": "min"
   }
  ],
@@ -3228,11 +3248,20 @@
   {
    "turn": 31,
    "moves": {
-    "kit": "# Move: daniel, Turn 031\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 031\n\nThink: Is there any other way out of the toilet he might escape?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 031: Plywood and Snow\n\n**Think:** *Not by any door. There's one way in, down this trench, and no window. But it's only a plywood box sunk in the snow: ply walls, a ply roof, and packed snow on top of that up to the surface. Nobody's ever had a reason to try it. With bare hands it'd be slow, cold, noisy work, but I couldn't swear it can't be done.*\n"
+   }
+  },
+  {
+   "turn": 32,
+   "moves": {
+    "kit": "# Move: daniel, Turn 032\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "70b41895aad0",
- "generated": "2026-12-22T23:26:10"
+ "version": "10df0a5702d0",
+ "generated": "2026-12-23T17:27:01"
 }
