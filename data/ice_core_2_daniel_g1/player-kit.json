@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 34,
- "time": "10:29",
+ "turn": 35,
+ "time": "10:31",
  "players": [
   {
    "id": "kit",
@@ -398,11 +398,11 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 34,
+    "marit-engel": 35,
     "aki-lindqvist": 0,
-    "kit": 34,
-    "rasmus-holt": 34,
-    "teddy-vance": 34,
+    "kit": 35,
+    "rasmus-holt": 35,
+    "teddy-vance": 35,
     "sam-okoye": 30
    },
    "present": [
@@ -3109,6 +3109,97 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 35,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] said they have to stop Okoye, and asked [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] whether the [[flare-gun|flare gun]] will do it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance",
+    "flare-gun"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[teddy-vance|Vance]] says a flare burns for about seven seconds and would do for a man up close, but might only stick and fizz in somebody soaked with snow.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[rasmus-holt|Holt]] says Okoye hasn't come near his stove all week, and that every hot drink he gave him he has poured away again full.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[rasmus-holt|Holt]] says there is a blue can of lamp oil, about half full, under the galley sink in @[[main-hut|the main hut]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "[[marit-engel|Engel]] warned that a burning Okoye could end up in the hut with them. [[teddy-vance|Vance]] says to do it either down the trench, through the toilet door, or on the surface over the [[toilet|toilet]] when he comes out. [[rasmus-holt|Holt]] says nobody goes alone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "teddy-vance",
+    "toilet",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 35,
+   "text": "Something heavy, a slab of snow by the sound of it, came down at the [[toilet|toilet]] end, and the digging paused.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "toilet"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3314,6 +3405,12 @@
    "turn": 34,
    "time": "10:29",
    "elapsed": 3.0,
+   "unit": "min"
+  },
+  {
+   "turn": 35,
+   "time": "10:31",
+   "elapsed": 2.0,
    "unit": "min"
   }
  ],
@@ -3634,11 +3731,20 @@
   {
    "turn": 35,
    "moves": {
-    "kit": "# Move: daniel, Turn 035\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 035\n\nOk look we have got to stop Sam, reckon the flare gun will do it?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 035: Lamp Oil\n\nVance turns the gun over and looks at it as if he's never been asked to read the label.\n\n\"It'll go through a parka,\" he says. \"Burns for about seven seconds, and you can't put it out by rolling on it. Up close, it'd do for you or me.\" He sniffs. \"But he's been lying in snow. Wet wool, wet hair. It might just stick in him and fizz.\"\n\n\"He won't come near my stove,\" says Holt.\n\nHe's still got his ear to the door, and he says it slowly, like a man going back over his shelves.\n\n\"All this week. He'd stand in the doorway to talk to me, half in the cold. I thought, he's young, he runs hot. And every cup I gave him, I've poured away again full. Tea, coffee. This morning's too.\" He looks at Vance's gun. \"So I don't know what it does to him. But I know he doesn't like it.\"\n\nNobody says anything to that. Then Holt jerks his head at the galley.\n\n\"There's lamp oil under the sink. The blue can, about half full. If you want a thing to burn, you give it something to burn with.\"\n\n\"So somebody has to get close enough to throw it,\" says Engel. She has backed up until the mess table is behind her. \"And then he's on fire, and he's as strong as he is, and he is in here with us. Has anybody thought about that?\"\n\n\"Then not in here,\" says Vance. \"Either I go down that trench and we have the door off him while he's got his head up a hole, or we get our coats on and stand on top and wait for him to stick it out.\" He rubs his jaw with the back of the hand that's holding the gun. \"I don't love it either way. In the trench there's nowhere to jump to. Up top you can't see your own feet.\"\n\n\"Nobody goes alone,\" says Holt. \"Either way.\"\n\nSomething heavy comes down at the far end, a whole slab by the sound of it, and the door bumps in its frame against his shoulder. When the noise stops, the digging doesn't start again straight away.\n\n\"Kit,\" says Vance, very quietly. \"Trench or roof?\"\n"
+   }
+  },
+  {
+   "turn": 36,
+   "moves": {
+    "kit": "# Move: daniel, Turn 036\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "551bf194f170",
- "generated": "2026-12-23T17:57:42"
+ "version": "6dd1c63ab689",
+ "generated": "2026-12-23T18:03:59"
 }
