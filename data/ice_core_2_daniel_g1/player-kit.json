@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 38,
- "time": "10:49",
+ "turn": 39,
+ "time": "10:57",
  "players": [
   {
    "id": "kit",
@@ -417,7 +417,7 @@
    "last_seen": {
     "marit-engel": 38,
     "aki-lindqvist": 0,
-    "kit": 38,
+    "kit": 39,
     "rasmus-holt": 38,
     "teddy-vance": 38,
     "sam-okoye": 38
@@ -3463,6 +3463,91 @@
     "main-hut"
    ],
    "from": []
+  },
+  {
+   "turn": 39,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] asked for opinions: burn the camp and bury it, or board the plane and report it carefully through the proper channels, which is what he proposed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[teddy-vance|Vance]] wants Sondrestrom told before noon, not after they have boarded, because nobody can be sure they aren't carrying it. He would burn [[cold-lab|the cold lab]] now.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[rasmus-holt|Holt]] also wants them told first, thinks they then won't come, and won't burn the camp at thirty-five below.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[marit-engel|Engel]] says burning the camp hides nothing while there is a piece down the borehole. She wants the core crated, kept frozen and studied.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "[[marit-engel|Engel]] offered to go up to [[tern-one|Tern One]] and tell Major Pruitt, the duty officer, everything, if [[kit|Kit]] gives his word that nobody touches [[cold-lab|the cold lab]] meanwhile and she keeps its key.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "tern-one",
+    "kit",
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 39,
+   "text": "The wind has dropped for the first time in two days, in lulls. [[rasmus-holt|Holt]] says it will come and go before the storm breaks.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3692,6 +3777,12 @@
    "turn": 38,
    "time": "10:49",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 39,
+   "time": "10:57",
+   "elapsed": 8.0,
    "unit": "min"
   }
  ],
@@ -4048,11 +4139,20 @@
   {
    "turn": 39,
    "moves": {
-    "kit": "# Move: daniel, Turn 039\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 039\n\nCall everyone in close, 'Ok I want your opinions on what happens next, this thing wants to get on that plane and out of here. Maybe we have stopped it? But Aki is still out there with the core and the drill site is still there. Maybe we could burn this place to the ground, leave no trace and secrets stay buried? Maybe we have neutralised the threat so now we can report through the proper channels and it can be studied? I propose we get on that plane and report this properly, carefully'\n"
+   },
+   "narrations": {
+    "kit": "# Turn 039: Show of Hands\n\nThey come in round the mess table, near enough to hear each other over the draught from the burnt door. Vance sits on the edge of it with the flare gun across his knees. Engel comes last, and only as far as the corner. She has stayed between the rest of you and the cold lab door.\n\n\"On the plane,\" says Vance. \"And report it when? When we're sat in Sondrestrom with a coffee?\" He shakes his head. \"I want to go home, Kit. I've got a boy. But you heard that jar. That was a bit the size of my thumb, frozen solid for a week, and it *screamed*. I don't know what's on my boots. I don't know what I've been breathing. I'm not finding out in a tin can with two pilots who think they're picking up a busted radio.\"\n\n\"Do you feel wrong?\" asks Holt.\n\n\"No. Did Sam?\"\n\nNobody has an answer to that.\n\n\"So we tell them first,\" Vance says. \"Before noon. If they still want to come after that, fine, I'll carry their bags.\"\n\n\"They won't come,\" says Holt. He's wiping the soot off his fingers, one at a time. \"But I think the same. Those are somebody's lads in that plane. They should be asked.\" He looks up at the roof beams. \"And I won't burn the camp. It's thirty-five below. If we burn it and nobody lands, we've done his work for him.\"\n\n\"Burn the lab, though,\" says Vance. \"That I'd do now.\"\n\n\"And bury what, exactly?\" Engel's voice is quite level. \"There is a piece at the bottom of that hole. You can burn every plank here and it'll still be there. In ten years somebody else drills, and nobody has told them.\" She turns to you. \"You said studied, and proper channels. That's the first sense I've heard today. I'd have the core crated and kept frozen, and it goes to people who know how to handle it.\"\n\n\"On the same plane as us?\" says Holt.\n\nShe takes a moment too long. \"In time,\" she says. \"On whatever they send.\"\n\n\"There it is,\" says Vance.\n\n\"I will make the call,\" Engel says, over him. \"Major Pruitt is the duty officer at Sondrestrom. He knows me, and he'll believe it from me when he might not from you. I'll tell him all of it: Aki, Sam, what I kept back. But I want your word that nobody touches that lab while I'm up at Tern One doing it. And I want the key to stay with me.\"\n\n\"Course you do,\" says Vance.\n\nHolt lifts a hand, and it isn't to quiet them. He's listening.\n\nThe draught has dropped. For two days there's been a roar on the walls, and it has sunk to something more like breathing. Down at the far end of the burnt trench, where there was only blowing snow, there's a patch of plain grey daylight. You can see the edge of the hole, and a bit of sky. Then a gust comes over and wipes it out.\n\n\"It's early,\" says Holt. \"It'll come and go like that for a bit, before it breaks.\"\n\nIt's three minutes to eleven. They're all looking at you.\n"
+   }
+  },
+  {
+   "turn": 40,
+   "moves": {
+    "kit": "# Move: daniel, Turn 040\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "be507da80a0b",
- "generated": "2026-12-23T23:24:50"
+ "version": "0830fac51842",
+ "generated": "2026-12-23T23:36:28"
 }
