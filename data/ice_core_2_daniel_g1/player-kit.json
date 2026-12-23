@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 32,
- "time": "10:21",
+ "turn": 33,
+ "time": "10:26",
  "players": [
   {
    "id": "kit",
@@ -372,8 +372,8 @@
     "lab-notebook": "main-hut",
     "field-notebook": "main-hut",
     "skidoo-key": "main-hut",
-    "crystals": "engel-office",
-    "flare-gun": "boot-room"
+    "crystals": "main-hut",
+    "flare-gun": "main-hut"
    },
    "visited": [
     "boot-room",
@@ -391,11 +391,11 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 32,
+    "marit-engel": 33,
     "aki-lindqvist": 0,
-    "kit": 32,
-    "rasmus-holt": 32,
-    "teddy-vance": 32,
+    "kit": 33,
+    "rasmus-holt": 33,
+    "teddy-vance": 33,
     "sam-okoye": 30
    },
    "present": [
@@ -2915,6 +2915,119 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 33,
+   "text": "In @[[main-hut|the main hut]], [[kit|Kit]] told [[marit-engel|Engel]], [[rasmus-holt|Holt]] and [[teddy-vance|Vance]] that all trace of the thing has to be destroyed, after what it did to Aki and Sam, and asked Engel whether she really wants her name on it.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "kit",
+    "marit-engel",
+    "rasmus-holt",
+    "teddy-vance"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[marit-engel|Engel]] gave up having her name on the find. She says Aki kept a lamp on the core every night for a week because she wanted better photographs, and that she doesn't know where the dark piece went.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[marit-engel|Engel]] fetched the tin of [[crystals|crystals]] from her safe and put it on the mess table in @[[main-hut|the main hut]] for [[kit|Kit]] to take, next to the [[skidoo-key|skidoo key]]. She will still talk to Sondrestrom.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "crystals",
+    "main-hut",
+    "kit",
+    "skidoo-key"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[marit-engel|Engel]] won't help burn what is in [[cold-lab|the cold lab]], and says she will stand in the door if Kit tries it before Sondrestrom has had its say.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[teddy-vance|Vance]] fetched the [[flare-gun|flare gun]] and is back in @[[main-hut|the main hut]] with it: one cartridge loaded, five in his pocket.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "flare-gun",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[teddy-vance|Vance]] asked [[kit|Kit]] whether all trace means every bit, even something small, and glanced at the curtain to [[crew-quarters|the crew quarters]].",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "teddy-vance",
+    "kit",
+    "crew-quarters"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 33,
+   "text": "[[rasmus-holt|Holt]] is holding the trench door in @[[main-hut|the main hut]]. He hears snow falling inside the toilet and says Okoye is digging up through the roof: a metre and a half of packed snow, perhaps ten minutes for him.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "main-hut"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
   }
  ],
  "clock": [
@@ -3108,6 +3221,12 @@
    "turn": 32,
    "time": "10:21",
    "elapsed": 6.0,
+   "unit": "min"
+  },
+  {
+   "turn": 33,
+   "time": "10:26",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -3410,11 +3529,20 @@
   {
    "turn": 33,
    "moves": {
-    "kit": "# Move: daniel, Turn 033\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 033\n\nGet the gun Vance and check its loaded. I say the only way we get out of here is if all trace of this thing is destroyed, after what its done to Aki and Sam we can't allow that on the mainland. We don't even know what happened to the core. Engel you really want your name on this?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 033: One in the Pipe\n\nVance doesn't need telling twice. Holt puts his shoulder where Vance's was, and the big man crosses the hut in about four strides. You hear the locker lid bang back against the boot room wall.\n\nEngel hasn't moved.\n\n\"I wanted it on the core,\" she says. \"Not on him.\" She looks at the trench door, and for once she doesn't seem to be choosing her words. \"Aki put a lamp on it every night for a week, because I wanted better photographs. I don't know where it went, Kit. I looked into that ice and it was empty, and I told myself that was a question for later.\"\n\nAnother crack from the trench. She flinches, and then she's angry that she did.\n\nShe walks into her office and leaves the door wide open. From where you are you can see her back, and her elbow moving as she works the dial. It takes her two tries. When she comes out she puts a flat tobacco tin on the mess table in front of you, next to the skidoo key.\n\n\"Leave my name off, then,\" she says. \"Take them. I'll still talk to Sondrestrom. But I won't help you burn what's in that lab, and if you try it before they've had their say, I'll stand in the door. You may as well know that now.\"\n\n\"Nobody's burning anything this minute,\" says Holt, from the door.\n\nVance is back. He has the flare gun broken open over his forearm, and he tilts it so that you can see the brass end of a cartridge sitting in the barrel.\n\n\"One in, five in my pocket,\" he says. \"It's one shot and then I'm fumbling for the next.\" He snaps it shut. Then he doesn't seem to know where to look. \"All trace, you said. You mean every bit of it? Even if it was only small?\"\n\nHis eyes go to the curtain across the crew quarters, and come away again.\n\n\"Quiet,\" says Holt.\n\nThe cracking has stopped. What comes down the trench now is softer: a thump, and a slither, and another thump, like somebody shovelling a path.\n\n\"That's snow coming down on the floor in there,\" Holt says. \"He isn't trying to get back in to us. He's going up.\" He thinks about it with his cheek almost against the wood. \"There's a metre and a half on that roof, packed hard. A man with his hands, I'd say an hour.\" He looks round at you. \"Him, I don't know. Ten minutes?\"\n"
+   }
+  },
+  {
+   "turn": 34,
+   "moves": {
+    "kit": "# Move: daniel, Turn 034\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "a6100eb2e573",
- "generated": "2026-12-23T17:35:04"
+ "version": "9d4fe95fee46",
+ "generated": "2026-12-23T17:45:40"
 }
