@@ -1,8 +1,8 @@
 {
  "game": "ice_core_2_daniel_g1",
  "title": "Ice Core 2 (Camp Tern)",
- "turn": 39,
- "time": "10:57",
+ "turn": 40,
+ "time": "11:02",
  "players": [
   {
    "id": "kit",
@@ -224,6 +224,16 @@
    "name": "Snowcat"
   },
   {
+   "id": "backup-set",
+   "type": "item",
+   "name": "Backup HF set"
+  },
+  {
+   "id": "hand-crank",
+   "type": "item",
+   "name": "Hand-crank generator"
+  },
+  {
    "id": "kit",
    "type": "player",
    "name": "Kit Moran",
@@ -344,6 +354,7 @@
   "kit": {
    "known": [
     "aki-lindqvist",
+    "backup-set",
     "boot-room",
     "cold-lab",
     "cold-lab-key",
@@ -356,6 +367,7 @@
     "flare-gun",
     "fuel-store",
     "generator-shed",
+    "hand-crank",
     "holt-receiver",
     "kit",
     "lab-notebook",
@@ -415,11 +427,11 @@
     "toilet"
    ],
    "last_seen": {
-    "marit-engel": 38,
+    "marit-engel": 40,
     "aki-lindqvist": 0,
-    "kit": 39,
-    "rasmus-holt": 38,
-    "teddy-vance": 38,
+    "kit": 40,
+    "rasmus-holt": 40,
+    "teddy-vance": 40,
     "sam-okoye": 38
    },
    "present": [
@@ -3548,6 +3560,108 @@
    ],
    "at": [],
    "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[kit|Kit]] told the others he wants them all home and the world kept safe, even if that means destroying the find, and asked how they can be sure they are still themselves.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "kit"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "At the burnt trench door of @[[main-hut|the main hut]], [[teddy-vance|Vance]], [[rasmus-holt|Holt]], [[kit|Kit]] and [[marit-engel|Engel]] each breathed out in front of the others. All four breaths showed.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "main-hut",
+    "teddy-vance",
+    "rasmus-holt",
+    "kit",
+    "marit-engel"
+   ],
+   "at": [
+    "main-hut"
+   ],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[marit-engel|Engel]] says the breath test shows who they are, not whether they carry a trace of it. Being sure would take a laboratory, weeks and other people. [[rasmus-holt|Holt]] says to tell Sondrestrom what they have seen and what they don't know, and ask for that.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "Sondrestrom called for the 11:00 sked on the [[holt-receiver|battery receiver]] and heard nothing back. They are listening out.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "holt-receiver"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[rasmus-holt|Holt]] says the [[backup-set|set at Tern One]] needs 24 volts and its own batteries are dead, so they must bring power. He wouldn't rely on the [[hand-crank|hand crank]] there.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt",
+    "backup-set",
+    "hand-crank"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "The wind has dropped and the sky is showing. [[rasmus-holt|Holt]] gives the lull fifteen to twenty minutes.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "rasmus-holt"
+   ],
+   "at": [],
+   "from": []
+  },
+  {
+   "turn": 40,
+   "text": "[[marit-engel|Engel]] has the [[cold-lab|cold lab]] key in her hand and is still waiting for [[kit|Kit]]'s word that the lab will be left alone.",
+   "belief": false,
+   "thought": false,
+   "dormant": false,
+   "only": [],
+   "links": [
+    "marit-engel",
+    "cold-lab",
+    "kit"
+   ],
+   "at": [],
+   "from": []
   }
  ],
  "clock": [
@@ -3783,6 +3897,12 @@
    "turn": 39,
    "time": "10:57",
    "elapsed": 8.0,
+   "unit": "min"
+  },
+  {
+   "turn": 40,
+   "time": "11:02",
+   "elapsed": 5.0,
    "unit": "min"
   }
  ],
@@ -4148,11 +4268,20 @@
   {
    "turn": 40,
    "moves": {
-    "kit": "# Move: daniel, Turn 040\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
+    "kit": "# Move: daniel, Turn 040\n\n'Let me put it plain, I want us to go home, you all deserve that. And I want to keep the world safe from whatever it is we have discovered out here. If that means destroying it then so be it, but how can we be sure? And how can we be sure we are still ourselves? well the breath test worked before right?\n"
+   },
+   "narrations": {
+    "kit": "# Turn 040: Four Breaths\n\n\"It worked on him,\" says Vance.\n\nHe's off the table before anyone else has moved. He goes and plants himself in the burnt doorway, where the cold is coming up the trench, and turns round to face you all. He looks like a man about to have his photograph taken.\n\n\"Go on, then. Watch.\"\n\nHe blows. It comes out thick and white and rolls up over the charred lintel. He does it again, and then a third time, harder than he needs to. Then he puts a hand on the wall for a moment with his head down.\n\n\"Next,\" he says.\n\nHolt goes. His is slower, a long grey plume with a cough at the end of it. You take your turn beside him, and yours smokes as well as anybody's. All three of you turn round.\n\nEngel hasn't left her corner. \"You needn't look like that,\" she says. She crosses the hut with her folders held tight against her, stands on the wet black boards and breathes out through her mouth, twice. It hangs in front of her face. When it's gone, her eyes are very bright.\n\n\"Four,\" says Holt. \"Good.\"\n\n\"Good,\" says Vance. He laughs, too loudly, and wipes his nose on his sleeve.\n\n\"It tells you that we are who we were,\" Engel says. \"It doesn't tell you what's on our boots, or how small a piece is enough. You asked how we can be sure, Kit. From in here, we can't. It would take a laboratory, and weeks, and people who aren't us.\" She looks at the stove. \"I don't say that to save the core. It would be just as true if you burned it.\"\n\n\"So we ask for that,\" says Holt. \"We tell them what we've seen, and what we don't know. Then going home is a thing they can work on. It might be slow.\" He looks at the place on his shoulder where the tea towel usually is. \"Slow is all right.\"\n\nIn the galley the receiver clears its throat.\n\n\"Camp Tern, Camp Tern, this is Sondrestrom, eleven hundred sked. How do you read?\"\n\nNobody breathes. It gives you a full half minute of hiss.\n\n\"Camp Tern, nothing heard. We'll listen out for you.\"\n\n\"They're sitting there with the headphones on,\" says Vance. \"Right now.\"\n\n\"The set up at Tern One wants twenty-four volts,\" Holt says to you. \"Its own batteries were finished years ago. There's a little generator you turn by hand, but I wouldn't trust my life to it. So whatever we do, we bring it power.\"\n\nBehind him, down the trench, the grey patch at the far end has turned white, and then a thin, cold blue. The wind has gone right down. You can hear the generator, forty metres off, as clear as if you were standing over it.\n\n\"That won't last,\" says Holt. \"Quarter of an hour. Twenty minutes, if it's kind.\"\n\n\"And the lab?\" says Engel. She has the key in her hand. \"I asked you for your word.\"\n"
+   }
+  },
+  {
+   "turn": 41,
+   "moves": {
+    "kit": "# Move: daniel, Turn 041\n\n<!-- What you do and say, in free text, as long or short as you like.\n     Saying what you're after helps the narrator read you right: what you noticed, what you think is going on, what you plan.\n     Free lines take no time; put each on its own line:\n     Look: what can I see at a glance?   Think: what do I know or remember?   GM: what does a word in the story mean?\n     Plan: what I intend or suspect (for the narrator only: nobody in the story hears it). -->\n"
    },
    "narrations": {}
   }
  ],
- "version": "0830fac51842",
- "generated": "2026-12-23T23:36:28"
+ "version": "cecc5123d105",
+ "generated": "2026-12-23T23:45:57"
 }
